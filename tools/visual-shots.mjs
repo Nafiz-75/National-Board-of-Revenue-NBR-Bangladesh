@@ -21,9 +21,9 @@ for (const w of WIDTHS) {
   for (const pg of PAGES) {
     await p.goto(`http://concept.local/${pg}`, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
-    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 140)); } window.scrollTo(0, 0); });
     await p.waitForTimeout(900);
-    const f = `${OUT}/${pg.replace(/\//g, '_')}_${w}.png`;
+    const f = `${OUT}/${pg.replace(/[/?&=]/g, '_')}_${w}.png`;
     await p.screenshot({ path: f, fullPage: true });
     console.log(f, await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth));
   }

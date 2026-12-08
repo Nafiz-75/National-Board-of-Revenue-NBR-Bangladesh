@@ -14,6 +14,10 @@ JOBS = {
   'port-carrier': ('straddle-carrier-from-port-of-chittagong-05.jpg', (0, .05, 1, .95), (560, 960, 1600)),
   'airport': ('hazrat-shahjalal-international-airport-dhaka-02.jpg', (0, .3, 1, .95), (560, 960)),
   'nbr-bhaban': ('national-board-of-revenue-bhaban.jpg', (.485, 0, .83, .6), (480, 720)),   # building + gate sign, no campaign posters
+  # 2026-12-09 additions (3000 px source downloads)
+  'nbr-hero': ('hi/national-board-of-revenue-bhaban.jpg', (.47, 0, .84, .42), (720, 1100)),
+  'laptop': ('hi/typing-on-a-laptop-unsplash.jpg', (0, .05, 1, 1), (720, 1200)),
+  'payments': ('hi/hands-typing-on-a-laptop-during-work-hours-in-a-mo.jpg', (0, .2, 1, .72), (560, 960)),
 }
 for name, (f, (l, t, r, b), widths) in JOBS.items():
     im = Image.open(os.path.join(SRC, f)).convert('RGB')

@@ -15,12 +15,6 @@
    },
    {
     "tag": "A",
-    "text": "এই প্রকল্প সম্পর্কে",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
     "text": "জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও কাস্ট",
     "visibleFocus": true,
     "onScreen": true
@@ -63,49 +57,19 @@
    },
    {
     "tag": "A",
-    "text": "বিআইএন",
+    "text": "টিআইএন",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "ব্যাগেজ",
+    "text": "কর পরিশোধ",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "এসআরও ১৪৭",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "ধাপে ধাপে সেবা গাইড২৪২৩",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "সরকারি অনলাইন সিস্টেম, এক তালিকায়২৯২৭",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "আইন, এসআরও ও আদেশ (নমুনা)৭১৯৬৭৮",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "মাঠ অফিসের ঠিকানা১২৪১১৭",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "৩৩৩",
+    "text": "ভ্যাট",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -117,43 +81,49 @@
    },
    {
     "tag": "A",
-    "text": "সব সেবা দেখুন →",
+    "text": "সব সেবা দেখুন",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "আয়কর রিটার্ন দাখিলঅনলাইনে, etaxnbr.gov.bd০১",
+    "text": "আয়কর রিটার্ন দাখিলঅনলাইনে, etaxnbr.gov.bd",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "টিআইএন নিবন্ধনই-টিআইএন, ১২ সংখ্যার নম্বর০২",
+    "text": "টিআইএন নিবন্ধনই-টিআইএন, ১২ সংখ্যার নম্বর",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "ভ্যাট নিবন্ধন (বিআইএন)দোকান বা ব্যবসার জন্য০৩",
+    "text": "ভ্যাট নিবন্ধন (বিআইএন)দোকান বা ব্যবসার জন্য",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "কর পরিশোধএ-চালান ও ই-পেমেন্ট০৪",
+    "text": "কর পরিশোধএ-চালান ও ই-পেমেন্ট",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "ব্যাগেজ রুলসবিদেশ থেকে কী আনা যায়০৫",
+    "text": "ব্যাগেজ রুলসবিদেশ থেকে কী আনা যায়",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "আমদানি-রপ্তানি শুল্কায়নঅ্যাসাইকুডা ও বিএসডব্লিউ০৬",
+    "text": "আমদানি-রপ্তানি শুল্কায়নঅ্যাসাইকুডা ও বিএসডব্লিউ",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ছবির উৎস ও লাইসেন্স",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -184,6 +154,36 @@
    {
     "tag": "A",
     "text": "কর ও শুল্ক পরিশোধএ-চালান ও অনলাইন পেমেন্টের সরকারি",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "সাহায্য, অভিযোগ ও তথ্য অধিকারহটলাইন, অভিযোগ প্রতিক",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "সব বিজ্ঞপ্তি",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "সব বিজ্ঞপ্তি",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "LMP - ACCESS - Restructuring",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "দেখুন PDF: LMP - ACCESS - Restructuring",
     "visibleFocus": true,
     "onScreen": true
    }
@@ -219,13 +219,7 @@
    },
    {
     "tag": "A",
-    "text": "জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও কাস্ট",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "BUTTON",
-    "text": "খুঁজুন",
+    "text": "সাহায্য ও সহায়তা",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -237,37 +231,55 @@
    },
    {
     "tag": "A",
+    "text": "জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও কাস্ট",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "খুঁজুন",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "এনবিআর সম্পর্কে",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "BUTTON",
     "text": "সেবা",
     "visibleFocus": true,
     "onScreen": true
    },
    {
-    "tag": "A",
-    "text": "প্রজ্ঞাপন ও নোটিশ",
+    "tag": "BUTTON",
+    "text": "আইন ও নীতি",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "আইন, বিধি ও ফরম",
+    "text": "ই-রিটার্ন",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "অনলাইন সিস্টেম",
+    "text": "ই-পেমেন্ট",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "অফিস ও যোগাযোগ",
+    "text": "মিডিয়া ও বিজ্ঞপ্তি",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "এনবিআর সম্পর্কে",
+    "text": "যোগাযোগ",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -291,49 +303,19 @@
    },
    {
     "tag": "A",
-    "text": "বিআইএন",
+    "text": "টিআইএন",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "ব্যাগেজ",
+    "text": "কর পরিশোধ",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "এসআরও ১৪৭",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "ধাপে ধাপে সেবা গাইড২৪২৩",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "সরকারি অনলাইন সিস্টেম, এক তালিকায়২৯২৮",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "আইন, এসআরও ও আদেশ (নমুনা)৭১৯৬৯৮",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "মাঠ অফিসের ঠিকানা১২৪১২০",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "৩৩৩",
+    "text": "ভ্যাট",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -345,43 +327,61 @@
    },
    {
     "tag": "A",
-    "text": "সব সেবা দেখুন →",
+    "text": "সব সেবা দেখুন",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "আয়কর রিটার্ন দাখিলঅনলাইনে, etaxnbr.gov.bd০১",
+    "text": "আয়কর রিটার্ন দাখিলঅনলাইনে, etaxnbr.gov.bd",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "টিআইএন নিবন্ধনই-টিআইএন, ১২ সংখ্যার নম্বর০২",
+    "text": "টিআইএন নিবন্ধনই-টিআইএন, ১২ সংখ্যার নম্বর",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "ভ্যাট নিবন্ধন (বিআইএন)দোকান বা ব্যবসার জন্য০৩",
+    "text": "ভ্যাট নিবন্ধন (বিআইএন)দোকান বা ব্যবসার জন্য",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "কর পরিশোধএ-চালান ও ই-পেমেন্ট০৪",
+    "text": "কর পরিশোধএ-চালান ও ই-পেমেন্ট",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "ব্যাগেজ রুলসবিদেশ থেকে কী আনা যায়০৫",
+    "text": "ব্যাগেজ রুলসবিদেশ থেকে কী আনা যায়",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "আমদানি-রপ্তানি শুল্কায়নঅ্যাসাইকুডা ও বিএসডব্লিউ০৬",
+    "text": "আমদানি-রপ্তানি শুল্কায়নঅ্যাসাইকুডা ও বিএসডব্লিউ",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ছবির উৎস ও লাইসেন্স",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "আয়করব্যক্তি, কোম্পানি ও প্রতিষ্ঠানের আয়ের উপর কর",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ভ্যাট (মূসক)মূল্য সংযোজন কর ও টার্নওভার কর: বিআইএন",
     "visibleFocus": true,
     "onScreen": true
    }

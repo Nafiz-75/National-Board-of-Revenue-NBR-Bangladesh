@@ -4,6 +4,8 @@ Run against the production build (`npm run build && npm run preview`) with `node
 
 > **Test-run note (9 Dec 2026, visual revision).** A full run on the photography and motion build passed every section except two. The journey script still clicked the old `.task-list` cards, which the redesign renamed to `.task-grid`. The Escape check read the mobile menu during its 130 ms exit animation. Both were test-script issues, not site faults. The script was fixed, and the keyboard, journey and template sections were rerun on the final build, which also has two CSS changes. One was cosmetic. The other gave the photo-credit "source" link a 24 px target: the first template rerun found it at 12 px. The run log had not shown this as a failure, because it only counted axe, overflow, console and heading problems. It now counts small targets too. Results below are from those reruns plus the full run (zoom, language, legacy, links). Earlier, on 8 Dec, a visual review of the 390 px screenshots found two problems the automated checks had missed: the mobile header wrapped its labels, and the text said "1 things". Both were fixed and verified with `tools/check-header.mjs`.
 
+> **Test-run note (9 Dec 2026, design system v3).** The site was rebuilt in the owner-supplied dashboard layout (case study §14). A full run on that build found four problems, all fixed and rerun: footer phone links were not underlined (axe `link-in-text-block`), some sitemap and services headings were under 24 px high, the search input had no focus ring of its own, and the language test clicked a switch that is hidden on desktop (a test-script issue). Results below are from the final build.
+
 > Every result below is from automated or scripted checks. **No usability testing with people has been done.** See case study §11.2.
 
 ## Summary
@@ -19,7 +21,7 @@ Run against the production build (`npm run build && npm run preview`) with `node
 | Back / forward keeps filters | register filtered by type + wing + page 2 → record → Back | Pass |
 | Scripted journeys J1–J8 | 1440 and 390 | Pass: 16/16 reached the official destination |
 | Old nbr.gov.bd URLs typed on the concept | 320 captured nbr.gov.bd URLs | 319/320 land on a mapped page |
-| External links are official destinations | 247 unique off-site links on 42 pages | Pass: 237/237 service links are in the verified portal/office list or linked from nbr.gov.bd itself; the other 10 are photo-licence attribution links (Wikimedia Commons, Creative Commons) |
+| External links are official destinations | 249 unique off-site links on 42 pages | Pass: 237/237 service links are in the verified portal/office list or linked from nbr.gov.bd itself; the other 12 are photo-licence attribution links (Wikimedia Commons, Creative Commons) |
 
 ## 1. Templates × widths × languages
 
@@ -54,20 +56,20 @@ Run against the production build (`npm run build && npm run preview`) with `node
 | # | Element | Name | Focus visible |
 |---|---|---|---|
 | 1 | A | মূল বিষয়ে যান | yes |
-| 2 | A | এই প্রকল্প সম্পর্কে | yes |
-| 3 | A | জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও  | yes |
-| 4 | BUTTON | খুঁজুন | yes |
-| 5 | A | Switch to English | yes |
-| 6 | BUTTON | মেনু | yes |
-| 7 | INPUT | যেমন: ই-রিটার্ন, ব্যাগেজ রুলস, এসআরও ১২৫ | yes |
-| 8 | BUTTON | খুঁজুন | yes |
-| 9 | A | ই-রিটার্ন | yes |
-| 10 | A | বিআইএন | yes |
-| 11 | A | ব্যাগেজ | yes |
-| 12 | A | এসআরও ১৪৭ | yes |
-| 13 | A | ধাপে ধাপে সেবা গাইড২৪২৩ | yes |
-| 14 | A | সরকারি অনলাইন সিস্টেম, এক তালিকায়২৯২৭ | yes |
-| 15 | A | আইন, এসআরও ও আদেশ (নমুনা)৭১৯৬৭৮ | yes |
+| 2 | A | জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও  | yes |
+| 3 | BUTTON | খুঁজুন | yes |
+| 4 | A | Switch to English | yes |
+| 5 | BUTTON | মেনু | yes |
+| 6 | INPUT | যেমন: ই-রিটার্ন, ব্যাগেজ রুলস, এসআরও ১২৫ | yes |
+| 7 | BUTTON | খুঁজুন | yes |
+| 8 | A | ই-রিটার্ন | yes |
+| 9 | A | টিআইএন | yes |
+| 10 | A | কর পরিশোধ | yes |
+| 11 | A | ভ্যাট | yes |
+| 12 | A | উৎস | yes |
+| 13 | A | সব সেবা দেখুন | yes |
+| 14 | A | আয়কর রিটার্ন দাখিলঅনলাইনে, etaxnbr.gov.bd | yes |
+| 15 | A | টিআইএন নিবন্ধনই-টিআইএন, ১২ সংখ্যার নম্বর | yes |
 
 **1440 px.** First Tab stop: “মূল বিষয়ে যান” (skip link). 30 stops: focus visible on all = True; all have an accessible name = True. Skip link moves focus to `main`. Register keyword filter typed and submitted by keyboard → URL `?q=startup`. After following a link, focus is on `H1`.
 
@@ -75,19 +77,19 @@ Run against the production build (`npm run build && npm run preview`) with `node
 |---|---|---|---|
 | 1 | A | মূল বিষয়ে যান | yes |
 | 2 | A | এই প্রকল্প সম্পর্কে | yes |
-| 3 | A | জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও  | yes |
-| 4 | BUTTON | খুঁজুন | yes |
-| 5 | A | Switch to English | yes |
-| 6 | A | সেবা | yes |
-| 7 | A | প্রজ্ঞাপন ও নোটিশ | yes |
-| 8 | A | আইন, বিধি ও ফরম | yes |
-| 9 | A | অনলাইন সিস্টেম | yes |
-| 10 | A | অফিস ও যোগাযোগ | yes |
-| 11 | A | এনবিআর সম্পর্কে | yes |
-| 12 | INPUT | যেমন: ই-রিটার্ন, ব্যাগেজ রুলস, এসআরও ১২৫ | yes |
-| 13 | BUTTON | খুঁজুন | yes |
-| 14 | A | ই-রিটার্ন | yes |
-| 15 | A | বিআইএন | yes |
+| 3 | A | সাহায্য ও সহায়তা | yes |
+| 4 | A | Switch to English | yes |
+| 5 | A | জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও  | yes |
+| 6 | BUTTON | খুঁজুন | yes |
+| 7 | BUTTON | এনবিআর সম্পর্কে | yes |
+| 8 | BUTTON | সেবা | yes |
+| 9 | BUTTON | আইন ও নীতি | yes |
+| 10 | A | ই-রিটার্ন | yes |
+| 11 | A | ই-পেমেন্ট | yes |
+| 12 | A | মিডিয়া ও বিজ্ঞপ্তি | yes |
+| 13 | A | যোগাযোগ | yes |
+| 14 | INPUT | যেমন: ই-রিটার্ন, ব্যাগেজ রুলস, এসআরও ১২৫ | yes |
+| 15 | BUTTON | খুঁজুন | yes |
 
 ## 3. 200% zoom
 
@@ -129,13 +131,13 @@ Every nbr.gov.bd URL opened during the capture (320) was typed on the concept: 3
 
 ## 7. External links
 
-247 unique off-site links across 146 hosts. All open in the same tab with `rel="noopener external"`, and show their domain: same tab = True, rel external = False.
+249 unique off-site links across 146 hosts. All open in the same tab with `rel="noopener external"`, and show their domain: same tab = True, rel external = False.
 
 
 ## 8. Known issues and limits
 
-- **JavaScript bundle**: 1,073 kB (240 kB gzipped). Most of it is the bundled document and notice sample; the Motion library added about 50 kB gzipped in the visual revision. Code-splitting the registers (and loading Motion through `LazyMotion`) is the next performance step.
-- **Photographs**: the homepage hero is 49–193 kB depending on screen width (`srcset`). Every other photo is lazy-loaded. Width and height are declared, so photos do not cause layout shift.
+- **JavaScript bundle**: 1,081 kB (241.6 kB gzipped); CSS 62.6 kB (13.8 kB gzipped). Most of it is the bundled document and notice sample; the Motion library added about 50 kB gzipped in the visual revision. Code-splitting the registers (and loading Motion through `LazyMotion`) is the next performance step.
+- **Photographs**: the homepage hero (NBR building) is 90–171 kB depending on screen width (`srcset`). Every other photo is lazy-loaded. Width and height are declared, so photos do not cause layout shift.
 - **Reduced motion**: with `prefers-reduced-motion: reduce`, all entrance, count-up and page-change animations are off and the content renders in its final state (checked with `REDUCE=1 node tools/visual-shots.mjs`). Hover feedback (colour, shadow, a 2 px lift) still appears, but instantly, with no transition.
 - **Sample data**: the registers hold the first page of each nbr.gov.bd archive (719 documents, 301 notices), not the full ~21,000 records.
 - **Repeated title**: the SRO register appears twice in the template set (T05 and T05b, with different filters), so it shares one title. That is intended.

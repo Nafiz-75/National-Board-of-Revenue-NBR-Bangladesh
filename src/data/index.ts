@@ -6,7 +6,10 @@ import { CATEGORIES, PORTALS, SERVICES } from './services';
 import type { Lang } from '../lib/i18n';
 
 export const DOCUMENTS = (documentsJson as DocRecord[]).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-export const NOTICES = (noticesJson as NoticeRecord[]).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.serial || 0) - Number(a.serial || 0));
+// 92 captured notices carry only a file number as their English title (e.g. "12252"): treat that as no English title,
+// so the Bangla title shows with a "Bangla only" tag instead of a bare number.
+const numericOnly = (s?: string) => !!s && /^[\d\s./-]+$/.test(s);
+export const NOTICES = (noticesJson as NoticeRecord[]).map((n) => (numericOnly(n.title.en) && n.title.bn ? { ...n, title: { bn: n.title.bn } } : n)).sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.serial || 0) - Number(a.serial || 0));
 export const OFFICES = officesJson as Office[];
 export { CATEGORIES, PORTALS, SERVICES };
 

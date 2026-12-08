@@ -146,7 +146,7 @@ if (run('lang')) {
   for (const r of ['documents?type=sro&wing=customs&page=2', 'services/vat/registration', `documents/${sro.id}`, 'search?q=%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8&type=service', 'notices?kind=press&year=2026', 'contact?q=Dhaka']) {
     await page.goto(`${BASE}/en/${r}`, { waitUntil: 'networkidle' });
     const before = await page.evaluate(() => ({ h1: document.querySelector('h1')?.textContent, url: location.pathname + location.search }));
-    await page.click('.lang-switch');
+    await page.locator('a[hreflang]').filter({ visible: true }).first().click(); // topbar link at 1440, header button on phones
     await page.waitForTimeout(250);
     const after = await page.evaluate(() => ({ h1: document.querySelector('h1')?.textContent, url: location.pathname + location.search, lang: document.documentElement.lang }));
     const ok = after.url === before.url.replace(/^\/en/, '/bn') && after.lang === 'bn';

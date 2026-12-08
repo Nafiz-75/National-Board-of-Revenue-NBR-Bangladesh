@@ -1,19 +1,51 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { switchLangPath, t, useLang, type Lang, type StringKey } from '../lib/i18n';
-import { ConceptMark, IconClose, IconMenu, IconSearch, IconPhone } from './Icons';
-import { SearchForm } from './SearchForm';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { switchLangPath, t, useLang, type Lang } from '../lib/i18n';
+import { CATEGORIES, DOC_TYPES } from '../data';
+import { INFO_PAGES } from '../data/institution';
+import { ConceptMark, IconChevronDown, IconClose, IconFacebook, IconMenu, IconSearch, IconPhone, IconYoutube } from './Icons';
+import { SearchForm } from './SearchForm';
 import { DUR, EASE_OUT } from './Motion';
 
-const NAV: { key: StringKey; path: string }[] = [
-  { key: 'services', path: 'services' },
-  { key: 'notices', path: 'notices' },
-  { key: 'documents', path: 'documents' },
-  { key: 'portals', path: 'portals' },
-  { key: 'offices', path: 'contact' },
-  { key: 'about', path: 'about' },
-];
+type NavLinkItem = { label: string; to: string };
+type NavItem = { id: string; label: string; to: string; match?: string[]; children?: NavLinkItem[] };
+
+/** Primary navigation (Dec 2026 design). Paths are unchanged; three items open a short menu of their sub-pages. */
+function useNav(lang: Lang): NavItem[] {
+  const bn = lang === 'bn';
+  const L = (p: string) => `/${lang}/${p}`;
+  return [
+    {
+      id: 'about', label: t('about', lang), to: L('about'), match: ['about', 'about-this-concept'],
+      children: [
+        { label: bn ? 'এনবিআর সম্পর্কে (সব)' : 'About NBR (overview)', to: L('about') },
+        ...INFO_PAGES.filter((p) => p.group === 'about').map((p) => ({ label: p.title[lang], to: L(`about/${p.slug}`) })),
+        { label: bn ? 'নাগরিক সনদ' : 'Citizen charter', to: L('about/citizen-charter') },
+        { label: bn ? 'তথ্য অধিকার' : 'Right to information', to: L('about/right-to-information') },
+      ],
+    },
+    {
+      id: 'services', label: t('services', lang), to: L('services'), match: ['services', 'portals'],
+      children: [
+        { label: bn ? 'সব সেবা' : 'All services', to: L('services') },
+        ...CATEGORIES.map((c) => ({ label: c.title[lang], to: L(`services/${c.slug}`) })),
+        { label: t('portals', lang), to: L('portals') },
+      ],
+    },
+    {
+      id: 'laws', label: bn ? 'আইন ও নীতি' : 'Laws & Policies', to: L('documents'), match: ['documents'],
+      children: [
+        { label: bn ? 'সব আইন, বিধি ও ফরম' : 'All laws, rules and forms', to: L('documents') },
+        ...(['act', 'rule', 'sro', 'go', 'paripatra', 'form'] as const).map((k) => ({ label: DOC_TYPES[k][lang], to: L(`documents?type=${k}`) })),
+      ],
+    },
+    { id: 'ereturn', label: bn ? 'ই-রিটার্ন' : 'e-Return', to: L('services/income-tax/e-return') },
+    { id: 'epay', label: bn ? 'ই-পেমেন্ট' : 'e-Payment', to: L('services/payments') },
+    { id: 'notices', label: bn ? 'মিডিয়া ও বিজ্ঞপ্তি' : 'Media & Notices', to: L('notices') },
+    { id: 'contact', label: bn ? 'যোগাযোগ' : 'Contact', to: L('contact') },
+  ];
+}
 
 export function Layout() {
   const lang = useLang();
@@ -21,11 +53,15 @@ export function Layout() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [openDrop, setOpenDrop] = useState<string | null>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const lastPath = useRef(loc.pathname);
   const other: Lang = lang === 'bn' ? 'en' : 'bn';
   const reduce = useReducedMotion();
+  const nav = useNav(lang);
+  const bn = lang === 'bn';
 
   // html lang follows the route language (WCAG 3.1.1)
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
@@ -34,36 +70,61 @@ export function Layout() {
   useEffect(() => {
     setMenuOpen(false);
     setSearchOpen(false);
-    if (lastPath.current === loc.pathname) return; // first render (and StrictMode re-run): leave focus alone
+    setOpenDrop(null);
+    if (lastPath.current === loc.pathname) return; // first render, StrictMode re-run, or a query-only change: leave focus alone
     lastPath.current = loc.pathname;
     if (loc.hash) return;
     const h1 = mainRef.current?.querySelector('h1');
     if (h1) { h1.setAttribute('tabindex', '-1'); (h1 as HTMLElement).focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
-  }, [loc.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [loc.pathname, loc.search]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Escape closes the mobile menu and returns focus to its button.
+  // Escape closes the mobile menu (focus back to its button) or an open nav menu (focus back to its trigger).
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenuOpen(false); menuBtn.current?.focus(); } };
+    if (!menuOpen && !openDrop) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (menuOpen) { setMenuOpen(false); menuBtn.current?.focus(); }
+      if (openDrop) { const id = openDrop; setOpenDrop(null); document.getElementById(`nav-btn-${id}`)?.focus(); }
+    };
+    const onClick = (e: MouseEvent) => { if (openDrop && navRef.current && !navRef.current.contains(e.target as Node)) setOpenDrop(null); };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [menuOpen]);
+    document.addEventListener('mousedown', onClick);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick); };
+  }, [menuOpen, openDrop]);
 
   const switchHref = switchLangPath(loc.pathname, loc.search, other);
   const q = new URLSearchParams(loc.search).get('q') ?? '';
   const onSearchPage = loc.pathname.endsWith('/search');
+  const seg = loc.pathname.split('/')[2] ?? '';
+  const path = loc.pathname.replace(/^\/(bn|en)\/?/, '');
+  const isCurrent = (n: NavItem) => {
+    if (n.children) return (n.match ?? []).includes(seg);
+    const target = n.to.replace(/^\/(bn|en)\//, '');
+    return path === target || (n.id === 'epay' && path.startsWith('services/payments'));
+  };
+  const langLink = (cls: string) => (
+    <Link to={switchHref} className={cls} lang={other} hrefLang={other} aria-label={t('switchToLabel', lang)}>
+      <b>{t('switchTo', lang)}</b>
+    </Link>
+  );
 
   return (
     <>
       <a className="skip-link" href="#main">{t('skip', lang)}</a>
-      <div className="concept-bar" role="note">
-        <div className="wrap">
-          <span><strong>{lang === 'bn' ? 'ধারণা' : 'Concept'}</strong> · {t('conceptBar', lang)}</span>
-          <Link to={`/${lang}/about-this-concept`}>{t('aboutConcept', lang)}</Link>
+      <div className="topbar" role="note" data-fc="Top bar">
+        <div className="wrap topbar-inner">
+          <p className="topbar-note"><strong>{bn ? 'ধারণা' : 'Concept'}</strong><span aria-hidden="true" className="topbar-sep">|</span><span>{t('conceptBar', lang)}</span></p>
+          <div className="topbar-links">
+            <Link to={`/${lang}/about-this-concept`}>{t('aboutConcept', lang)}</Link>
+            <span aria-hidden="true" className="topbar-sep">|</span>
+            <Link to={`/${lang}/help`}>{bn ? 'সাহায্য ও সহায়তা' : 'Help & Support'}</Link>
+            <span aria-hidden="true" className="topbar-sep hide-mobile">|</span>
+            {langLink('topbar-lang')}
+          </div>
         </div>
       </div>
-      <header className="site-header">
+      <header className="site-header" data-fc="Site header">
         <div className="wrap bar">
           <Link to={`/${lang}`} className="brand">
             <ConceptMark />
@@ -74,45 +135,67 @@ export function Layout() {
           </Link>
           <div className="header-actions">
             {!onSearchPage && (
-              <button type="button" className="btn-icon" aria-expanded={searchOpen} aria-controls="site-search"
+              <button type="button" className="btn-icon search-toggle" aria-expanded={searchOpen} aria-controls="site-search"
                 onClick={() => setSearchOpen((o) => !o)}>
-                <IconSearch /> <span className="hide-sm-visual">{t('search', lang)}</span>
+                <IconSearch /> <span className="visually-hidden">{t('search', lang)}</span>
               </button>
             )}
-            <Link to={switchHref} className="lang-switch" lang={other} hrefLang={other} aria-label={t('switchToLabel', lang)}>
-              <b>{t('switchTo', lang)}</b>
-            </Link>
+            {langLink('lang-switch')}
             <button ref={menuBtn} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu"
               onClick={() => setMenuOpen((o) => !o)}>
               {menuOpen ? <IconClose /> : <IconMenu />} <span>{menuOpen ? t('close', lang) : t('menu', lang)}</span>
             </button>
           </div>
         </div>
-        <nav className="primary-nav" aria-label={lang === 'bn' ? 'প্রধান' : 'Main'}>
+        <div className="nav-row">
           <div className="wrap">
-            <ul>
-              {NAV.map((n) => (
-                <li key={n.path}><NavLink to={`/${lang}/${n.path}`}>{t(n.key, lang)}</NavLink></li>
-              ))}
-            </ul>
-          </div>
-        </nav>
-        <AnimatePresence initial={false}>
-        {menuOpen && (
-          <motion.nav id="mobile-menu" className="mobile-menu" aria-label={lang === 'bn' ? 'প্রধান' : 'Main'}
-            {...(reduce ? {} : { initial: { opacity: 0, y: -8 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -6, transition: { duration: DUR.fast * 0.7 } }, transition: { duration: DUR.fast, ease: EASE_OUT } })}>
-            <div className="wrap">
+            <nav className="primary-nav" aria-label={bn ? 'প্রধান' : 'Main'} ref={navRef}>
               <ul>
-                <li><NavLink to={`/${lang}`} end>{t('home', lang)} <span aria-hidden="true">›</span></NavLink></li>
-                {NAV.map((n) => (
-                  <li key={n.path}><NavLink to={`/${lang}/${n.path}`}>{t(n.key, lang)} <span aria-hidden="true">›</span></NavLink></li>
+                {nav.map((n) => (
+                  <li key={n.id} className={n.children ? 'has-menu' : undefined}>
+                    {n.children ? (
+                      <>
+                        <button type="button" id={`nav-btn-${n.id}`} className={`nav-btn${isCurrent(n) ? ' active' : ''}`} aria-expanded={openDrop === n.id} aria-controls={`nav-menu-${n.id}`}
+                          onClick={() => setOpenDrop((o) => (o === n.id ? null : n.id))}>
+                          {n.label} <IconChevronDown className="chev" />
+                        </button>
+                        <AnimatePresence>
+                          {openDrop === n.id && (
+                            <motion.div id={`nav-menu-${n.id}`} className="nav-menu" data-fc="Nav menu"
+                              {...(reduce ? {} : { initial: { opacity: 0, y: -6 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -4, transition: { duration: 0.1 } }, transition: { duration: DUR.fast, ease: EASE_OUT } })}>
+                              <ul>
+                                {n.children.map((c) => <li key={c.to}><Link to={c.to}>{c.label}</Link></li>)}
+                              </ul>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </>
+                    ) : (
+                      <Link to={n.to} className={isCurrent(n) ? 'active' : undefined} aria-current={isCurrent(n) ? 'page' : undefined}>{n.label}</Link>
+                    )}
+                  </li>
                 ))}
-                <li><NavLink to={`/${lang}/help`}>{t('help', lang)} <span aria-hidden="true">›</span></NavLink></li>
               </ul>
-              <p className="help-line"><IconPhone size={16} className="inline-ico" /> {lang === 'bn' ? 'আয়কর তথ্য: ৩৩৩ · ভ্যাট: ১৬৫৫৫' : 'Income tax info: 333 · VAT: 16555'}</p>
-            </div>
-          </motion.nav>
-        )}
+            </nav>
+          </div>
+        </div>
+        <AnimatePresence initial={false}>
+          {menuOpen && (
+            <motion.nav id="mobile-menu" className="mobile-menu" aria-label={bn ? 'প্রধান' : 'Main'}
+              {...(reduce ? {} : { initial: { opacity: 0, y: -8 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -6, transition: { duration: DUR.fast * 0.7 } }, transition: { duration: DUR.fast, ease: EASE_OUT } })}>
+              <div className="wrap">
+                <ul>
+                  <li><NavLink to={`/${lang}`} end>{t('home', lang)} <span aria-hidden="true">›</span></NavLink></li>
+                  {nav.map((n) => (
+                    <li key={n.id}><NavLink to={n.to} end={!n.children}>{n.label} <span aria-hidden="true">›</span></NavLink></li>
+                  ))}
+                  <li><NavLink to={`/${lang}/portals`}>{t('portals', lang)} <span aria-hidden="true">›</span></NavLink></li>
+                  <li><NavLink to={`/${lang}/help`}>{t('help', lang)} <span aria-hidden="true">›</span></NavLink></li>
+                </ul>
+                <p className="help-line"><IconPhone size={16} className="inline-ico" /> {bn ? 'আয়কর তথ্য: ৩৩৩ · ভ্যাট: ১৬৫৫৫' : 'Income tax info: 333 · VAT: 16555'}</p>
+              </div>
+            </motion.nav>
+          )}
         </AnimatePresence>
         {(searchOpen && !onSearchPage) && (
           <div className="search-panel" id="site-search">
@@ -135,43 +218,63 @@ export function Layout() {
 
 function Footer({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
+  const L = (p: string) => `/${lang}/${p}`;
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-fc="Site footer">
       <div className="wrap">
         <div className="footer-grid">
-          <div>
-            <h2>{bn ? 'সাহায্য দরকার?' : 'Need help?'}</h2>
-            <ul>
-              <li>{bn ? 'আয়কর কন্টাক্ট সেন্টার' : 'Income tax contact centre'}: <a href="tel:333">333</a></li>
-              <li>{bn ? 'ভ্যাট অনলাইন কন্টাক্ট সেন্টার' : 'VAT online contact centre'}: <a href="tel:16555">16555</a></li>
-              <li>{bn ? 'ই-রিটার্ন হটলাইন' : 'e-Return hotline'}: <a href="tel:09643717171">09643 71 71 71</a></li>
-              <li>{bn ? 'বিএসডব্লিউ হেল্পডেস্ক' : 'BSW helpdesk'}: <a href="tel:16139">16139</a></li>
-              <li><Link to={`/${lang}/help`}>{bn ? 'সব সাহায্য ও অভিযোগ' : 'All help and complaints'}</Link></li>
+          <div className="footer-brand">
+            <Link to={`/${lang}`} className="brand on-dark">
+              <ConceptMark />
+              <span className="brand-name"><b>{t('siteName', lang)}</b><span>{bn ? 'স্বাধীন ইউএক্স রিডিজাইন ধারণা' : 'Independent UX redesign concept'}</span></span>
+            </Link>
+            <p>{bn
+              ? 'আয়কর, ভ্যাট ও কাস্টমসের কাজ খুঁজে পাওয়া সহজ করার একটি প্রস্তাব। প্রতিটি লেনদেন সংশ্লিষ্ট সরকারি সিস্টেমে হয়।'
+              : 'A proposal to make income tax, VAT and customs tasks easier to find. Every transaction happens on the official system it names.'}</p>
+            <ul className="social" aria-label={bn ? 'এনবিআরের সামাজিক মাধ্যম (nbr.gov.bd থেকে লিংক করা)' : 'NBR on social media (as linked from nbr.gov.bd)'}>
+              <li><a href="https://www.facebook.com/nbr.bangladesh" rel="noopener external" aria-label={bn ? 'এনবিআর, ফেসবুক (facebook.com)' : 'NBR on Facebook (facebook.com)'}><IconFacebook /></a></li>
+              <li><a href="https://www.youtube.com/@nbr.bangladesh" rel="noopener external" aria-label={bn ? 'এনবিআর, ইউটিউব (youtube.com)' : 'NBR on YouTube (youtube.com)'}><IconYoutube /></a></li>
             </ul>
           </div>
           <div>
-            <h2>{bn ? 'সবচেয়ে বেশি দরকারি' : 'Most used'}</h2>
+            <h2>{bn ? 'দ্রুত লিংক' : 'Quick links'}</h2>
             <ul>
-              <li><Link to={`/${lang}/services/income-tax/e-return`}>{bn ? 'অনলাইনে আয়কর রিটার্ন' : 'File income-tax return online'}</Link></li>
-              <li><Link to={`/${lang}/services/income-tax/e-tin`}>{bn ? 'ই-টিআইএন নিবন্ধন' : 'Register for e-TIN'}</Link></li>
-              <li><Link to={`/${lang}/services/vat/registration`}>{bn ? 'ভ্যাট নিবন্ধন (বিআইএন)' : 'VAT registration (BIN)'}</Link></li>
-              <li><Link to={`/${lang}/services/travel/baggage-rules`}>{bn ? 'ব্যাগেজ রুলস' : 'Baggage rules'}</Link></li>
+              <li><Link to={L('services/income-tax/e-return')}>{bn ? 'ই-রিটার্ন' : 'e-Return'}</Link></li>
+              <li><Link to={L('services/income-tax/e-tin')}>{bn ? 'টিআইএন নিবন্ধন' : 'TIN registration'}</Link></li>
+              <li><Link to={L('services/vat/registration')}>{bn ? 'ভ্যাট নিবন্ধন (বিআইএন)' : 'VAT registration (BIN)'}</Link></li>
+              <li><Link to={L('services/travel/baggage-rules')}>{bn ? 'ব্যাগেজ রুলস' : 'Baggage rules'}</Link></li>
+              <li><Link to={L('portals')}>{t('portals', lang)}</Link></li>
             </ul>
           </div>
           <div>
-            <h2>{bn ? 'এই সাইট' : 'This site'}</h2>
+            <h2>{t('about', lang)}</h2>
             <ul>
-              <li><Link to={`/${lang}/sitemap`}>{t('sitemap', lang)}</Link></li>
-              <li><Link to={`/${lang}/route-map`}>{t('routeMap', lang)}</Link></li>
-              <li><Link to={`/${lang}/about/policies`}>{bn ? 'গোপনীয়তা ও ব্যবহারের শর্ত' : 'Privacy and terms'}</Link></li>
-              <li><Link to={`/${lang}/about-this-concept`}>{t('aboutConcept', lang)}</Link></li>
+              <li><Link to={L('about/mandate')}>{bn ? 'কার্যাবলি' : 'What NBR does'}</Link></li>
+              <li><Link to={L('about/structure')}>{bn ? 'সাংগঠনিক কাঠামো' : 'Organisation'}</Link></li>
+              <li><Link to={L('contact')}>{bn ? 'মাঠ অফিস' : 'Field offices'}</Link></li>
+              <li><Link to={L('about/citizen-charter')}>{bn ? 'নাগরিক সনদ' : 'Citizen charter'}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2>{bn ? 'সহায়তা' : 'Support'}</h2>
+            <ul>
+              <li><Link to={L('help')}>{bn ? 'সাহায্য' : 'Help'}</Link></li>
+              <li>{bn ? 'আয়কর' : 'Income tax'}: <a href="tel:333">333</a></li>
+              <li>{bn ? 'ভ্যাট' : 'VAT'}: <a href="tel:16555">16555</a> · BSW: <a href="tel:16139">16139</a></li>
+              <li><Link to={L('services/help/complaints')}>{bn ? 'অভিযোগ (জিআরএস)' : 'Complaints (GRS)'}</Link></li>
             </ul>
           </div>
         </div>
         <div className="footer-base">
           <p>{bn
-            ? 'এটি একটি স্বাধীন ইউএক্স রিডিজাইন ধারণা, জাতীয় রাজস্ব বোর্ডের অনুমোদিত নয়। নথির লিংক nbr.gov.bd ও অন্যান্য সরকারি উৎসে যায়। তথ্য সংগ্রহ: ৮ ডিসেম্বর ২০২৬।'
-            : 'An independent UX redesign concept, not approved by the National Board of Revenue. Document links go to nbr.gov.bd and other official sources. Content captured 8 Dec 2026.'}</p>
+            ? 'স্বাধীন ইউএক্স রিডিজাইন ধারণা, জাতীয় রাজস্ব বোর্ডের অনুমোদিত নয়। নথির লিংক nbr.gov.bd ও অন্যান্য সরকারি উৎসে যায়। তথ্য সংগ্রহ: ৮ ডিসেম্বর ২০২৬।'
+            : 'Independent UX redesign concept, not approved by the National Board of Revenue. Document links go to nbr.gov.bd and other official sources. Content captured 8 Dec 2026.'}</p>
+          <ul className="footer-legal">
+            <li><Link to={L('about-this-concept')}>{t('aboutConcept', lang)}</Link></li>
+            <li><Link to={L('about/policies')}>{bn ? 'গোপনীয়তা ও শর্ত' : 'Privacy and terms'}</Link></li>
+            <li><Link to={L('sitemap')}>{t('sitemap', lang)}</Link></li>
+            <li><Link to={L('route-map')}>{t('routeMap', lang)}</Link></li>
+          </ul>
         </div>
       </div>
     </footer>

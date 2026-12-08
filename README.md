@@ -8,6 +8,7 @@
 - **QA report:** [`docs/qa-report.md`](docs/qa-report.md)
 - **Wireframes:** [`docs/wireframes/`](docs/wireframes) · **Before/after screens:** [`docs/screens/`](docs/screens)
 - **Research instruments (not yet run):** [`docs/research/`](docs/research)
+- **Design system v3 (9 Dec 2026):** dark-green and gold dashboard layout built from the owner's mockup. Tokens and components are in `src/styles/visual.css`; see case study §14.
 
 ## Run it
 
@@ -83,13 +84,15 @@ src/
                 photos.ts (photo sources, authors, licences, alt text)
   assets/photos/ responsive WebP crops of Wikimedia Commons photographs (made by tools/photos.py)
   lib/          i18n (bn/en, digits, dates, language switch), page titles
-  styles/       tokens.css, base.css, pages.css, visual.css (photography, cards, depth)
+  styles/       tokens.css, base.css, pages.css, visual.css (design system v3: tokens, header and nav, hero, cards, tabs, sidebar, CTA band, footer)
 research/       live capture, extracted data, comparables, verified service facts, QA output
 docs/           case study, screen inventory, QA report, wireframes, screens, research instruments
 tools/          capture, extraction, inventory, wireframe and QA scripts
 ```
 
 ## What is not in this repository
+
+**Figma importer.** `figma-plugin/` (case study §14.6) is kept locally and is not in this repository: its `ui.html` is about 3.5 MB of generated data. To use it, go to Figma desktop → Plugins → Development → Import plugin from manifest, and choose `figma-plugin/manifest.json`.
 
 The raw live-site capture (`research/live-capture/2026-12-08/html/`, `shots/`, `pages.json`, link dumps and crawl logs; about 267 MB) is kept locally and not published. It includes officials' personal contact details from nbr.gov.bd pages, which this project links to rather than republishes. The derived, non-personal results are included: `documents.json`, `queue-remaining.json`, `portal-recheck.json`, `states/`, `research/extracted/*.json`, the screen inventory and the before/after screenshots. The rebuild steps above need the raw capture.
 

@@ -17,6 +17,12 @@ import airport560 from '../assets/photos/airport-560.webp';
 import airport960 from '../assets/photos/airport-960.webp';
 import bhaban480 from '../assets/photos/nbr-bhaban-480.webp';
 import bhaban662 from '../assets/photos/nbr-bhaban-662.webp';
+import hero720 from '../assets/photos/nbr-hero-720.webp';
+import hero1100 from '../assets/photos/nbr-hero-1100.webp';
+import laptop720 from '../assets/photos/laptop-720.webp';
+import laptop1200 from '../assets/photos/laptop-1200.webp';
+import payments560 from '../assets/photos/payments-560.webp';
+import payments960 from '../assets/photos/payments-960.webp';
 import type { B } from '../lib/i18n';
 
 export interface Photo {
@@ -86,14 +92,38 @@ export const PHOTOS = {
     author: 'Dead.rabbit', license: 'CC BY-SA 4.0', licenseUrl: BYSA,
     source: 'https://commons.wikimedia.org/wiki/File:National_Board_of_Revenue_Bhaban.jpg', taken: '2021-12-25',
   },
+  // Same Commons file as `bhaban`, downloaded at 3000 px and cropped to the building's upper floors and NBR sign.
+  nbrHero: {
+    id: 'nbrHero', src: hero1100, srcSet: `${hero720} 720w, ${hero1100} 1100w`, width: 1100, height: 702,
+    alt: { bn: 'সেগুনবাগিচায় জাতীয় রাজস্ব বোর্ডের ভবন, ছাদে “এনবিআর” লেখা সাইন', en: 'The National Board of Revenue building in Segunbagicha, with the “NBR” sign on its roof' },
+    place: { bn: 'সেগুনবাগিচা, ঢাকা', en: 'Segunbagicha, Dhaka' },
+    author: 'Dead.rabbit', license: 'CC BY-SA 4.0', licenseUrl: BYSA,
+    source: 'https://commons.wikimedia.org/wiki/File:National_Board_of_Revenue_Bhaban.jpg', taken: '2021-12-25',
+  },
+  laptop: {
+    id: 'laptop', src: laptop1200, srcSet: `${laptop720} 720w, ${laptop1200} 1200w`, width: 1200, height: 760,
+    alt: { bn: 'ল্যাপটপে টাইপ করা দুটি হাত', en: 'Two hands typing on a laptop' },
+    place: { bn: 'স্টক ছবি', en: 'Stock photo' },
+    author: 'Simon Hattinga Verschure', license: 'CC0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Typing_on_a_laptop_(Unsplash).jpg', taken: '2015-01-03',
+  },
+  payments: {
+    id: 'payments', src: payments960, srcSet: `${payments560} 560w, ${payments960} 960w`, width: 960, height: 749,
+    alt: { bn: 'কোলের ওপর রাখা ল্যাপটপে টাইপ করা হাত', en: 'Hands typing on a laptop resting on a lap' },
+    place: { bn: 'অফিসের ছবি', en: 'Office photo' },
+    author: 'Shixart1985', license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    source: 'https://commons.wikimedia.org/wiki/File:Hands_typing_on_a_laptop_during_work_hours_in_a_modern_office_setting.jpg', taken: '2026-01-11',
+  },
 } satisfies Record<string, Photo>;
 
 export type PhotoId = keyof typeof PHOTOS;
 
-/** Category → photo. Payments and help have no photo: nothing real and relevant was found. */
+/** Category → photo. Payments uses a generic laptop photo (online payment); help uses the NBR building (where offices are). */
 export const CATEGORY_PHOTO: Partial<Record<string, PhotoId>> = {
   'income-tax': 'skyline',
   vat: 'market',
   customs: 'port',
   travel: 'airport',
+  payments: 'payments',
+  help: 'bhaban',
 };

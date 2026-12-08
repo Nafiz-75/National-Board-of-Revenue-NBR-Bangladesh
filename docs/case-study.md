@@ -31,6 +31,7 @@ No interviews, usability sessions, surveys or analytics were available. Nothing 
 11. [Testing plan and presentation narrative](#11-testing-plan-and-presentation-narrative)
 12. [Verified results](#12-verified-results)
 13. [Visual revision: photography and motion (Dec 2026)](#13-visual-revision-photography-and-motion-dec-2026)
+14. [Design system v3: the dashboard layout and the Figma importer (Dec 2026)](#14-design-system-v3-the-dashboard-layout-and-the-figma-importer-dec-2026)
 
 ---
 
@@ -270,7 +271,7 @@ Files: `docs/wireframes/` (low-fidelity and mid-fidelity, desktop 1440 and mobil
 ## 10. Design system [PROPOSAL]
 Tokens: `src/styles/tokens.css`. Components: `src/components/`.
 
-- **Character:** civic and documentary, like a well-set government gazette. No gradients, hero photographs, stock imagery or tile grids. *(Revised at the owner's request: §13 adds real, credited photographs, card depth and restrained motion. The IA, copy, handoff pattern and the rules above stay the same.)*
+- **Character:** civic and documentary, like a well-set government gazette. No gradients, hero photographs, stock imagery or tile grids. *(Revised at the owner's request: §13 adds real, credited photographs, card depth and restrained motion. The IA, copy, handoff pattern and the rules above stay the same.)* *(Revised again on 9 Dec 2026: §14 replaces the colour and type tokens below with design system v3, which follows the owner's dashboard mockup. The tokens in this table are kept as a record of the first build.)*
 - **Colour** (from the national flag, used sparingly):
 
   | Token | Value | Use |
@@ -476,3 +477,117 @@ Production build, 9 Dec 2026, `node tools/qa.mjs`. Full detail: `docs/qa-report.
 **Before/after screens:** `docs/screens/after-*.png`, regenerated for this revision. The new ones are `after-category-vat-1440.png` and `after-about-1440.png`.
 
 **Still not shown:** whether people find the photos helpful or distracting, or trust the site more because of them. That needs the usability research in §11.2, which is still **[PENDING]**.
+
+---
+
+## 14. Design system v3: the dashboard layout and the Figma importer (Dec 2026)
+
+**Why.** The project owner supplied a designed screen, "National Revenue Service Dashboard". It shows a dark-green and gold government layout: a utility bar, a header with a seal, a horizontal nav with dropdowns, a photo hero with a large search, task cards, subject cards with photos, tabbed notices beside a statistics sidebar, a call-to-action band and a four-column footer. The brief was to rebuild the site in that style as real, coded components rather than pasted images, to apply the same system to every screen, and to make a Figma plugin that imports the whole site with proper type, auto layout and components. The goal is the same as before: a task-first, bilingual, accessible concept that hands people over to the right official system. The IA (§6), journeys (§7), copy rules (§8) and handoff pattern are unchanged. **[PROPOSAL]**
+
+### 14.1 What was taken from the mockup, and what was not
+Every element of the mockup was rebuilt in React and CSS. No part of the image is used on the site. Some things in the mockup could not be reproduced honestly, so they were replaced:
+
+| In the mockup | On the site | Reason |
+|---|---|---|
+| Government seal / NBR logo | The concept mark (a round flag-coloured mark) | The site must not pass itself off as NBR |
+| Utility bar with official contact details | "Concept" notice, plus About this concept, Help & Support and the language switch | The concept status must stay visible on every page |
+| Revenue figures and growth percentages in the sidebar | Real counts from the site's own data (24 guides, 29 systems, 719 documents (sample), 124 offices) and the real hotlines (333, 16555, 09643 717171, 16139) | No invented analytics |
+| Generic stock photos | Real, credited Wikimedia Commons photos (§14.4) | Real-data rule |
+| Social links | NBR's own Facebook and YouTube pages, as linked from nbr.gov.bd | Real destinations only |
+| User / login icon | Left out | The concept collects no credentials |
+| "© NBR. All rights reserved." | Concept disclaimer and legal links | Not an official site |
+
+### 14.2 Tokens and type
+`src/styles/visual.css` (design system v3) defines:
+
+| Token | Value | Use |
+|---|---|---|
+| green-990 / 950 / 900 | `#023124` / `#043E2D` / `#05553C` | Footer, hero, dark surfaces |
+| green-800 / 700 / 500 | `#065D43` / `#076B47` / `#099963` | Actions, icon squares, links |
+| green-100 / 050 | `#D6ECDF` / `#E9F5EB` | Tinted panels, stats card |
+| gold-500 / 400 / 300 | `#EDBF3C` / `#F4CB57` / `#FFD87A` | Primary buttons, heading bars, focus on dark |
+| paper / line | `#FAF8F4` / `#E3E8E4` | Page background, rules |
+| radius-card | 14 px | Cards, search, CTA band |
+
+- **Type:** Plus Jakarta Sans for English display and headings, falling back to Noto Sans Bengali for Bangla; Noto Sans and Noto Sans Bengali for text; IBM Plex Mono for numbers, domains and references. All self-hosted.
+- **Components** (all in `src/components/` and `src/pages/`):
+  - Utility bar, header, primary nav with three disclosure dropdowns (About NBR, Services, Laws & Policies), mobile menu.
+  - Hero with photo, shade, gold bar and the large search; "Popular" chips.
+  - Task card, subject card, section head with a gold bar under the heading.
+  - Notice tabs (ARIA tabs: arrow keys, Home and End), notice row with a "View" file button.
+  - Help-by-phone card, statistics card with count-up, "Know the number or document?" card.
+  - CTA band, four-column footer, legal list.
+  - Inner pages share a page-head band, breadcrumbs, card registers and filter panels in the same tokens.
+
+### 14.3 Data fix found during the rebuild
+92 notices on nbr.gov.bd have an English title that is only a number (for example "2026/115"). The notices list showed these numbers as titles. `src/data/index.ts` now drops a number-only English title, so the Bangla title is shown with a "Bangla only" tag. **[TESTED]**
+
+### 14.4 New photographs
+| Photo | Author | Licence | Used on |
+|---|---|---|---|
+| [National Board of Revenue Bhaban](https://commons.wikimedia.org/wiki/File:National_Board_of_Revenue_Bhaban.jpg) (2021), a second crop | Dead.rabbit | CC BY-SA 4.0 | Homepage hero (the existing crop also now illustrates the "Help, complaints" subject card) |
+| [Typing on a laptop](https://commons.wikimedia.org/wiki/File:Typing_on_a_laptop_(Unsplash).jpg) (2015) | Simon Hattinga Verschure | CC0 | e-Return CTA band |
+| [Hands typing on a laptop during work hours in a modern office setting](https://commons.wikimedia.org/wiki/File:Hands_typing_on_a_laptop_during_work_hours_in_a_modern_office_setting.jpg) (2026) | Shixart1985 | CC BY 2.0 | "Paying tax and duty" subject card |
+
+The two laptop photos are generic stock-style images and are credited as such. They show no people's faces and no screens with real data. All credits are listed on `/about-this-concept#photo-credits`.
+
+### 14.5 Verified results after v3 [TESTED]
+Production build, 9 Dec 2026, `node tools/qa.mjs`. Full detail: `docs/qa-report.md`.
+
+| Check | Result |
+|---|---|
+| axe-core WCAG 2.0/2.1/2.2 A+AA, 210 page checks (21 templates × 2 languages × 5 widths) | **0 violations**, 0 undersized targets, 0 horizontal overflow |
+| Keyboard, 1440 and 390 | Every stop has visible focus. Dropdowns and the mobile menu close with Escape, and focus returns to the trigger. |
+| 200% zoom, 42 pages | 0 failures |
+| Language switch | 7/7 |
+| Journeys J1–J8 | **16/16, same click counts as §12.2.** The new nav and dropdowns added no steps. |
+| Old nbr.gov.bd links | 319/320 |
+| External links | 249 unique, 237 verified official service destinations |
+
+Three problems were found and fixed during this QA:
+- Footer phone links were not underlined (axe `link-in-text-block`).
+- Some sitemap and services headings were under 24 px high.
+- The search input had no visible focus ring of its own.
+
+**Cost:** the JavaScript bundle is 1,081 kB (241.6 kB gzipped) and the CSS is 62.6 kB (13.8 kB gzipped). Plus Jakarta Sans adds one variable font file.
+
+**Screens:** `docs/screens/after-*.png` have been regenerated in v3. `after-service-guide-e-return-1440.png` is new.
+
+### 14.6 Figma importer
+`figma-plugin/` holds a development plugin ("NBR Redesign Concept — Design Importer"). It imports the built site into Figma as editable layers, not screenshots. It is a local tool: it is kept on the project owner's machine and is not in this repository or on the deployed site.
+
+**Method:**
+1. `figma-plugin/tools/capture.mjs` opens the built site in Playwright. It captures 21 templates × 2 widths (1440, 390) × 2 languages, so 84 screens.
+2. For each element, an in-page extractor reads the computed layout and styles. It infers auto layout from them:
+   - direction, gap, padding and alignment;
+   - wrap for grids;
+   - FILL, HUG or FIXED sizing;
+   - absolute positioning for overlays.
+3. It turns text into styled ranges, with Bangla runs set in Noto Sans Bengali, and pseudo-elements into real layers.
+4. `build.py` packs the data and images into `ui.html`.
+5. In Figma, `code.js` creates:
+   - one page per width and language;
+   - a "Components" page;
+   - an "NBR tokens" colour-variable collection bound to fills;
+   - named text styles.
+6. Repeated parts become components: the first use is the main component, and later uses are instances with text and image overrides. Examples are the task card, subject card, notice row, stat, nav, footer and search form.
+
+**Checks run** (Figma itself was not available here):
+
+| Check | Result |
+|---|---|
+| Strict mock of the Figma Plugin API (`tools/dryrun.mjs`): fonts loaded before use, FILL/HUG/absolute rules, paints, ranges, image bytes | 84 screens, **no errors**. 17,276 auto-layout frames, 148 wrap layouts, 9,049 text layers (190 mixed-font), 69 components, 364 instances, 95 text styles, 30 variables |
+| Auto-layout preview (`tools/preview.mjs`): the captured layout re-rendered with the same flex rules Figma uses, then compared with the real page height | 13 screens checked: 9 within 1%, all within 4% |
+
+**Limits:**
+- About 1,100 frames stay without auto layout. They are paragraphs that mix text with boxed inline links, plus the hero photo layer, which is absolute on purpose.
+- Radial gradients are approximated, and CSS masks are not reproduced.
+- The plugin has **not yet been run inside Figma** for this project. The checks above are a mock and a re-render, not Figma itself.
+
+**To use it:**
+1. In Figma desktop, go to Plugins → Development → Import plugin from manifest, and choose `figma-plugin/manifest.json`.
+2. Run the plugin, tick the screens you want and press Import.
+
+To rebuild after a site change, run `npm run build && node figma-plugin/tools/capture.mjs && python -I figma-plugin/tools/build.py`.
+
+**Still not shown:** whether people find the dashboard layout easier or harder than the earlier versions. That needs the research in §11.2, which is still **[PENDING]**.

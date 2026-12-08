@@ -13,3 +13,6 @@ research/live-capture/**/external-check.json
 research/live-capture/**/*.log
 research/extracted/text/
 research/qa/*.log
+
+# Figma importer: generated, ~3.5 MB; kept local (see README)
+figma-plugin/

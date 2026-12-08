@@ -18,9 +18,9 @@ export const IconFilter = ({ size, className }: P) => (<svg {...base(size)} clas
 /** Simplified seal placeholder: a green disc with a red circle (flag motif) — not the official NBR logo. */
 export const ConceptMark = ({ size = 40 }: P) => (
   <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false" className="brand-mark">
-    <rect x="1" y="1" width="38" height="38" rx="6" fill="#006A4E" />
-    <circle cx="18" cy="20" r="8.5" fill="#C8102E" />
-    <path d="M6 33h28" stroke="#FBFAF5" strokeWidth="2" />
+    <circle cx="20" cy="20" r="19" fill="#076B47" />
+    <circle cx="20" cy="20" r="15.5" fill="none" stroke="#EDBF3C" strokeWidth="1.5" />
+    <circle cx="18.5" cy="20" r="7.5" fill="#C8102E" />
   </svg>
 );
 
@@ -31,3 +31,13 @@ export const IconShop = ({ size, className }: P) => (<svg {...base(size)} classN
 export const IconWallet = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M4 7a2 2 0 0 1 2-2h11v4" /><rect x="4" y="7" width="16" height="12" rx="2" /><path d="M16 13h2" /></svg>);
 export const IconBag = ({ size, className }: P) => (<svg {...base(size)} className={className}><rect x="5" y="7" width="14" height="13" rx="2" /><path d="M9 7V4h6v3M9 11v5M15 11v5" /></svg>);
 export const IconShip = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M3 15h18l-2.5 4.5h-13z" /><rect x="6" y="9" width="5" height="6" /><rect x="11" y="9" width="5" height="6" /><rect x="8.5" y="4" width="5" height="5" /></svg>);
+
+export const IconChevronDown = ({ size = 16, className }: P) => (<svg {...base(size)} className={className}><path d="m6 9 6 6 6-6" /></svg>);
+export const IconChevronRight = ({ size = 18, className }: P) => (<svg {...base(size)} className={className}><path d="m9 6 6 6-6 6" /></svg>);
+export const IconDownload = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>);
+export const IconPercent = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M19 5 5 19" /><circle cx="7" cy="7" r="2.5" /><circle cx="17" cy="17" r="2.5" /></svg>);
+export const IconChart = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M5 20V12M10 20V7M15 20v-9M20 20V4" /></svg>);
+export const IconHelp = ({ size, className }: P) => (<svg {...base(size)} className={className}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" /></svg>);
+// Brand glyphs for NBR's own social pages (linked from nbr.gov.bd). Filled, 24px grid.
+export const IconFacebook = ({ size = 18, className }: P) => (<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={className}><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.4V21z" /></svg>);
+export const IconYoutube = ({ size = 18, className }: P) => (<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={className}><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8M10 15V9l5.2 3z" /></svg>);

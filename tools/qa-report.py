@@ -14,6 +14,7 @@ w = out.append
 w('# QA report — NBR redesign concept\n')
 w('Run against the production build (`npm run build && npm run preview`) with `node tools/qa.mjs`, using Google Chrome through Playwright and axe-core. Raw results are in `research/qa/*.json`; screenshots are in `research/qa/shots/`.\n')
 w('> **Test-run note (9 Dec 2026, visual revision).** A full run on the photography and motion build passed every section except two. The journey script still clicked the old `.task-list` cards, which the redesign renamed to `.task-grid`. The Escape check read the mobile menu during its 130 ms exit animation. Both were test-script issues, not site faults. The script was fixed, and the keyboard, journey and template sections were rerun on the final build, which also has two CSS changes. One was cosmetic. The other gave the photo-credit "source" link a 24 px target: the first template rerun found it at 12 px. The run log had not shown this as a failure, because it only counted axe, overflow, console and heading problems. It now counts small targets too. Results below are from those reruns plus the full run (zoom, language, legacy, links). Earlier, on 8 Dec, a visual review of the 390 px screenshots found two problems the automated checks had missed: the mobile header wrapped its labels, and the text said "1 things". Both were fixed and verified with `tools/check-header.mjs`.\n')
+w('> **Test-run note (9 Dec 2026, design system v3).** The site was rebuilt in the owner-supplied dashboard layout (case study §14). A full run on that build found four problems, all fixed and rerun: footer phone links were not underlined (axe `link-in-text-block`), some sitemap and services headings were under 24 px high, the search input had no focus ring of its own, and the language test clicked a switch that is hidden on desktop (a test-script issue). Results below are from the final build.\n')
 w('> Every result below is from automated or scripted checks. **No usability testing with people has been done.** See case study §11.2.\n')
 
 # Summary
@@ -107,8 +108,8 @@ w('')
 
 # Known issues
 w('## 8. Known issues and limits\n')
-w('- **JavaScript bundle**: 1,073 kB (240 kB gzipped). Most of it is the bundled document and notice sample; the Motion library added about 50 kB gzipped in the visual revision. Code-splitting the registers (and loading Motion through `LazyMotion`) is the next performance step.')
-w('- **Photographs**: the homepage hero is 49–193 kB depending on screen width (`srcset`). Every other photo is lazy-loaded. Width and height are declared, so photos do not cause layout shift.')
+w('- **JavaScript bundle**: 1,081 kB (241.6 kB gzipped); CSS 62.6 kB (13.8 kB gzipped). Most of it is the bundled document and notice sample; the Motion library added about 50 kB gzipped in the visual revision. Code-splitting the registers (and loading Motion through `LazyMotion`) is the next performance step.')
+w('- **Photographs**: the homepage hero (NBR building) is 90–171 kB depending on screen width (`srcset`). Every other photo is lazy-loaded. Width and height are declared, so photos do not cause layout shift.')
 w('- **Reduced motion**: with `prefers-reduced-motion: reduce`, all entrance, count-up and page-change animations are off and the content renders in its final state (checked with `REDUCE=1 node tools/visual-shots.mjs`). Hover feedback (colour, shadow, a 2 px lift) still appears, but instantly, with no transition.')
 w('- **Sample data**: the registers hold the first page of each nbr.gov.bd archive (719 documents, 301 notices), not the full ~21,000 records.')
 w('- **Repeated title**: the SRO register appears twice in the template set (T05 and T05b, with different filters), so it shares one title. That is intended.')
