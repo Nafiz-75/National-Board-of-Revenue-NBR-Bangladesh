@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBR concept wireframes</title>
+<!-- Render: wireframes.html?screen=home-a|home-b|vat-a|vat-b&fi=low|mid  (tools/wireframes.mjs shoots all) -->
+<style>
+  :root { --ink:#16201B; --mut:#5b655f; --rule:#c9cfc9; --box:#e7eae6; --paper:#fff; --green:#006A4E; --blue:#1D4E89; --blue-t:#EAF0F8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.5 system-ui, "Noto Sans", sans-serif; color:var(--ink); background:var(--paper); }
+  .screen { display:none; } .screen.on { display:block; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+  .note { font: 12px/1.4 ui-monospace, monospace; color:#8a3b12; background:#fff4e5; border:1px dashed #d08a3a; padding:4px 8px; margin:6px 0; display:inline-block; }
+  .bar { background:#222; color:#fff; font-size:12px; padding:4px 0; }
+  header.h { border-bottom:1px solid var(--rule); padding:12px 0; }
+  header.h .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .logo { display:flex; gap:10px; align-items:center; font-weight:700; }
+  .mark { width:32px; height:32px; background:var(--box); border:1px solid var(--rule); }
+  .btns { display:flex; gap:8px; }
+  .b { border:1px solid var(--ink); padding:8px 14px; border-radius:4px; background:#fff; font-weight:600; white-space:nowrap; }
+  .b.p { background:var(--ink); color:#fff; }
+  .b.ext { background:var(--blue); color:#fff; border-color:var(--blue); }
+  nav.n { border-bottom:2px solid var(--ink); } nav.n ul { list-style:none; margin:0; padding:10px 0; display:flex; gap:26px; flex-wrap:wrap; }
+  h1 { font-size:34px; margin:28px 0 8px; } h2 { font-size:20px; margin:28px 0 10px; border-bottom:2px solid var(--ink); padding-bottom:6px; }
+  .lede { color:var(--mut); max-width:40rem; }
+  .search { display:flex; max-width:640px; margin:16px 0 6px; } .search .in { flex:1; border:2px solid var(--ink); padding:14px; color:var(--mut); } .search .b { border-radius:0; }
+  .tasks { display:grid; grid-template-columns:repeat(3,1fr); column-gap:28px; }
+  .task { border-bottom:1px solid var(--rule); padding:14px 0; display:flex; gap:12px; } .task b { display:block; } .task small { color:var(--mut); }
+  .num { font-weight:700; color:var(--green); font-size:20px; width:1.4em; }
+  .grid2 { display:grid; grid-template-columns:1fr 320px; gap:32px; }
+  .row { display:grid; grid-template-columns:100px 1fr 70px; gap:14px; border-bottom:1px solid var(--rule); padding:12px 0; align-items:start; }
+  .line { height:10px; background:var(--box); border-radius:2px; margin:5px 0; } .line.s { width:40%; } .line.m { width:70%; }
+  .side { border:1px solid var(--rule); padding:16px; border-radius:6px; margin-bottom:16px; }
+  .doors { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:2px solid var(--ink); }
+  .door { border-right:1px solid var(--rule); padding:16px; } .door:last-child { border-right:0; } .door b { font-size:18px; display:block; margin-bottom:6px; }
+  .door ul { margin:8px 0 0; padding-left:18px; color:var(--mut); }
+  .handoff { border:2px solid var(--blue); background:var(--blue-t); padding:16px; border-radius:6px; margin:16px 0; }
+  .handoff code { font-size:13px; }
+  .check li, .steps li { margin:8px 0; }
+  .wizard { max-width:620px; margin:24px auto; border:1px solid var(--rule); border-radius:8px; padding:24px; }
+  .prog { display:flex; gap:6px; margin-bottom:16px; } .prog span { flex:1; height:6px; background:var(--box); } .prog span.on { background:var(--green); }
+  .opt { border:2px solid var(--rule); border-radius:6px; padding:12px 14px; margin:8px 0; } .opt.sel { border-color:var(--ink); }
+  footer.f { margin-top:40px; background:#2f3a34; color:#fff; padding:24px 0; font-size:13px; }
+  .crumb { color:var(--mut); font-size:13px; margin-top:16px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+
+  /* ---------- LOW fidelity: greyscale, text replaced by bars, no colour ---------- */
+  .low { --green:#555; --blue:#555; --blue-t:#f3f3f3; }
+  .low .b.ext, .low .b.p { background:#555; border-color:#555; }
+  .low .lede, .low .task small, .low .door ul, .low .row .t, .low p.copy, .low .check, .low .steps { color:transparent !important; background: repeating-linear-gradient(transparent 0 6px, #e3e3e3 6px 16px); }
+  .low .door ul li, .low .check li, .low .steps li { list-style:none; }
+  .low footer.f { background:#ccc; color:#333; }
+  .low h1, .low h2 { font-family:system-ui; }
+  /* ---------- MID fidelity: real copy, real type scale, flag palette, still no imagery ---------- */
+  .mid body, .mid { font-family:"Noto Sans", system-ui, sans-serif; }
+  .mid h1, .mid h2 { font-family:"Noto Serif", Georgia, serif; }
+  .mid .bar { background:#16201B; } .mid .mark { background:#006A4E; border:0; position:relative; } .mid .mark::after { content:''; position:absolute; left:8px; top:8px; width:14px; height:14px; border-radius:50%; background:#C8102E; }
+  .mid nav.n { border-bottom-color:var(--green); } .mid footer.f { background:#0B3D2C; }
+
+  @media (max-width: 600px) {
+    .wrap { padding:0 16px; }
+    nav.n { display:none; } .mnav { display:inline-block !important; }
+    h1 { font-size:26px; }
+    .tasks, .grid2, .doors { grid-template-columns:1fr; } .door { border-right:0; border-bottom:1px solid var(--rule); }
+    .row { grid-template-columns:1fr; gap:4px; }
+    .hide-m { display:none; }
+    .search { flex-direction:column; } .search .b { border-radius:0; }
+  }
+  .mnav { display:none; }
+</style>
+</head>
+<body>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.className = q.get('fi') === 'mid' ? 'mid' : 'low';
+</script>
+
+<!-- Shared chrome -->
+<template id="chrome-top">
+  <div class="bar"><div class="wrap">Concept · Independent redesign — not an official website</div></div>
+  <header class="h"><div class="wrap"><div class="logo"><span class="mark"></span><span>National Board of Revenue<br><small style="font-weight:400;color:#5b655f">Income Tax, VAT and Customs</small></span></div>
+    <div class="btns"><span class="b hide-m">Search</span><span class="b">বাংলা</span><span class="b mnav">Menu</span></div></div></header>
+  <nav class="n"><div class="wrap"><ul><li>Services</li><li>Notices</li><li>Laws, rules &amp; forms</li><li>Online systems</li><li>Offices &amp; contact</li><li>About NBR</li></ul></div></nav>
+</template>
+<template id="chrome-foot"><footer class="f"><div class="wrap">Hotlines 333 · 16555 · 09643 717171 · 16139 &nbsp;|&nbsp; Site map · Old-link map · About this concept</div></footer></template>
+
+<!-- HOME A: task-first -->
+<section class="screen" id="home-a">
+  <div data-chrome></div>
+  <div class="wrap">
+    <span class="note">A · TASK-FIRST — one question, search, numbered tasks</span>
+    <h1>What do you want to do?</h1>
+    <p class="lede">Name the task — you don’t need to know which wing or portal handles it.</p>
+    <div class="search"><span class="in">e.g. e-Return, baggage rules, SRO 125</span><span class="b p">Search</span></div>
+    <small>Try: e-Return · BIN · baggage · SRO 147</small>
+    <h2>Most needed</h2>
+    <div class="tasks">
+      <div class="task"><span class="num">1</span><span><b>File an income-tax return</b><small>Online, at etaxnbr.gov.bd</small></span></div>
+      <div class="task"><span class="num">2</span><span><b>Get a TIN</b><small>e-TIN, a 12-digit number</small></span></div>
+      <div class="task"><span class="num">3</span><span><b>Register for VAT (BIN)</b><small>For a shop or business</small></span></div>
+      <div class="task"><span class="num">4</span><span><b>Pay tax</b><small>A-Chalan and ePayment</small></span></div>
+      <div class="task"><span class="num">5</span><span><b>Baggage rules</b><small>What you can bring from abroad</small></span></div>
+      <div class="task"><span class="num">6</span><span><b>Import and export clearance</b><small>ASYCUDA and BSW</small></span></div>
+    </div>
+    <div class="grid2">
+      <div><h2>Latest notices</h2>
+        <div class="side" style="border-left:4px solid var(--green)">Pinned · Income tax paripatra 2026–2027</div>
+        <div class="row"><span>8 Dec 2026</span><span class="t"><div class="line m"></div><div class="line s"></div></span><span class="b">PDF</span></div>
+        <div class="row"><span>7 Dec 2026</span><span class="t"><div class="line m"></div><div class="line s"></div></span><span class="b">PDF</span></div>
+        <div class="row"><span>6 Dec 2026</span><span class="t"><div class="line m"></div><div class="line s"></div></span><span class="b">PDF</span></div>
+        <span class="note">Staff orders filtered out; toggle on the Notices page</span>
+      </div>
+      <div><h2 class="hide-m" style="visibility:hidden">.</h2>
+        <div class="side"><b>Know the number?</b><p class="copy">Jump to SROs, general orders, forms, acts.</p></div>
+        <div class="side"><b>Phone help</b><p class="copy">333 · 16555 · 09643 717171 · 16139</p></div>
+      </div>
+    </div>
+    <h2>By subject</h2>
+    <div class="tasks"><div class="task"><b>Income tax</b></div><div class="task"><b>VAT</b></div><div class="task"><b>Customs &amp; trade</b></div><div class="task"><b>Travel &amp; baggage</b></div><div class="task"><b>Payments</b></div><div class="task"><b>Help &amp; complaints</b></div></div>
+    <div class="handoff"><b>Transactions happen on separate official systems</b><p class="copy">Each link shows the address before you click.</p><span class="b">All official online systems</span></div>
+  </div>
+  <div data-foot></div>
+</section>
+
+<!-- HOME B: audience-first -->
+<section class="screen" id="home-b">
+  <div data-chrome></div>
+  <div class="wrap">
+    <span class="note">B · AUDIENCE-FIRST — choose who you are, then the task</span>
+    <h1>National Board of Revenue</h1>
+    <div class="search"><span class="in">Search services, laws and notices</span><span class="b p">Search</span></div>
+    <h2>I am…</h2>
+    <div class="doors">
+      <div class="door"><b>An individual</b><ul><li>File return</li><li>Get e-TIN</li><li>Pay tax</li><li>Verify return</li></ul></div>
+      <div class="door"><b>A business</b><ul><li>Register for VAT</li><li>VAT return</li><li>Source tax</li><li>VAT agents</li></ul></div>
+      <div class="door"><b>A trader / C&amp;F</b><ul><li>ASYCUDA</li><li>BSW</li><li>Tariff</li><li>Bond</li></ul></div>
+      <div class="door"><b>A professional</b><ul><li>SROs &amp; orders</li><li>Acts &amp; rules</li><li>Paripatra</li><li>Advance rulings</li></ul></div>
+    </div>
+    <div class="side" style="margin-top:20px"><b>Travelling?</b> Baggage rules · Travel tax</div>
+    <h2>Latest notices</h2>
+    <div class="row"><span>8 Dec 2026</span><span class="t"><div class="line m"></div></span><span class="b">PDF</span></div>
+    <div class="row"><span>7 Dec 2026</span><span class="t"><div class="line m"></div></span><span class="b">PDF</span></div>
+    <span class="note">Trade-off: +1 step before every task; segments overlap (salaried + shop owner)</span>
+  </div>
+  <div data-foot></div>
+</section>
+
+<!-- VAT A: single guide page -->
+<section class="screen" id="vat-a">
+  <div data-chrome></div>
+  <div class="wrap">
+    <div class="crumb">Home › Services › VAT › Register for VAT (BIN)</div>
+    <span class="note">A · SINGLE GUIDE PAGE — handoff near the top, checklist, steps, sidebar</span>
+    <h1>Register for VAT and get a BIN</h1>
+    <p class="lede">Register online on the VAT Online System; the Commissioner issues the BIN in Form VAT 2.3.</p>
+    <div class="grid2">
+      <div>
+        <div class="handoff"><b>You will need 3 things before you start — see the list</b><br><br><span class="b ext">Start on vat.gov.bd ↗</span>
+          <p style="font-size:13px">Opens: <code>vat.gov.bd</code> — enter passwords there, never here.</p></div>
+        <h2>What you need before you start</h2>
+        <ul class="check"><li>A User ID and password on the VAT Online System</li><li>Details for Form VAT 2.1</li><li>The person liable to register</li></ul>
+        <h2>Steps</h2>
+        <ol class="steps"><li>Create a User ID</li><li>Submit Form VAT 2.1</li><li>Verification by the Commissioner</li><li>BIN issued in Form VAT 2.3 within 3 working days</li></ol>
+      </div>
+      <div><div class="side"><b>Help</b><p class="copy">VAT online contact centre 16555</p></div><div class="side"><b>Related</b><p class="copy">BIN search · VAT return · VAT agents</p></div><div class="side"><b>Where this comes from</b><p class="copy">NBR VAT FAQ (examples from 2016–17)</p></div></div>
+    </div>
+  </div>
+  <div data-foot></div>
+</section>
+
+<!-- VAT B: wizard -->
+<section class="screen" id="vat-b">
+  <div data-chrome></div>
+  <div class="wrap">
+    <div class="crumb">Home › Services › VAT › Register for VAT (BIN)</div>
+    <span class="note">B · STEP-BY-STEP WIZARD — one question per screen, ends at the handoff</span>
+    <div class="wizard">
+      <div class="prog"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+      <small>Question 2 of 4</small>
+      <h1 style="font-size:24px">Do you already have a User ID on the VAT Online System?</h1>
+      <div class="opt sel">Yes, I have a User ID</div>
+      <div class="opt">No, I need to create one</div>
+      <div class="opt">I’m not sure</div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px"><span class="b">Back</span><span class="b p">Continue</span></div>
+    </div>
+    <span class="note">Trade-off: feels like the concept is processing an application; can’t be printed or scanned at once</span>
+  </div>
+  <div data-foot></div>
+</section>
+
+<script>
+  const s = q.get('screen') || 'home-a';
+  const el = document.getElementById(s); el.classList.add('on');
+  el.querySelectorAll('[data-chrome]').forEach((d) => d.replaceWith(document.getElementById('chrome-top').content.cloneNode(true)));
+  el.querySelectorAll('[data-foot]').forEach((d) => d.replaceWith(document.getElementById('chrome-foot').content.cloneNode(true)));
+</script>
+</body>
+</html>

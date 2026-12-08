@@ -1,0 +1,254 @@
+[
+ {
+  "register": "information-library/publicnotice-details/others",
+  "pageSize": 20,
+  "pages": 54,
+  "lastOffset": 1060,
+  "recordsMin": 1061,
+  "recordsMax": 1080,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/publicnotice-details/customs",
+  "pageSize": 20,
+  "pages": 50,
+  "lastOffset": 980,
+  "recordsMin": 981,
+  "recordsMax": 1000,
+  "firstPageRows": 59
+ },
+ {
+  "register": "about-us/work-distribution",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 40
+ },
+ {
+  "register": "information-library/prlbd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/nisbd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 47
+ },
+ {
+  "register": "information-library/tendernotice",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/exbangladeshleave",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/rrlbd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/JLBD",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/news-media",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/qame",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/fpomc",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 40
+ },
+ {
+  "register": "information-library/gaobd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 39
+ },
+ {
+  "register": "information-library/mqamebd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/fpbd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 39
+ },
+ {
+  "register": "information-library/iwpr",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 59
+ },
+ {
+  "register": "information-library/itbd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 43
+ },
+ {
+  "register": "information-library/iabd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 41
+ },
+ {
+  "register": "information-library/spsbd",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 39
+ },
+ {
+  "register": "information-library/nisfpoao",
+  "pageSize": 20,
+  "pages": 47,
+  "lastOffset": 920,
+  "recordsMin": 921,
+  "recordsMax": 940,
+  "firstPageRows": 39
+ },
+ {
+  "register": "regulations/sros/customs-sros",
+  "pageSize": 40,
+  "pages": 19,
+  "lastOffset": 720,
+  "recordsMin": 721,
+  "recordsMax": 760,
+  "firstPageRows": 79
+ },
+ {
+  "register": "regulations/sros/vat-sros",
+  "pageSize": 40,
+  "pages": 17,
+  "lastOffset": 640,
+  "recordsMin": 641,
+  "recordsMax": 680,
+  "firstPageRows": 79
+ },
+ {
+  "register": "information-library/publicnotice-details/income-tax",
+  "pageSize": 20,
+  "pages": 21,
+  "lastOffset": 400,
+  "recordsMin": 401,
+  "recordsMax": 420,
+  "firstPageRows": 59
+ },
+ {
+  "register": "regulations/gos/vat-gos",
+  "pageSize": 40,
+  "pages": 7,
+  "lastOffset": 240,
+  "recordsMin": 241,
+  "recordsMax": 280,
+  "firstPageRows": 79
+ },
+ {
+  "register": "information-library/publicnotice-details/vat",
+  "pageSize": 20,
+  "pages": 13,
+  "lastOffset": 240,
+  "recordsMin": 241,
+  "recordsMax": 260,
+  "firstPageRows": 59
+ },
+ {
+  "register": "regulations/sros/income-tax-sros",
+  "pageSize": 40,
+  "pages": 5,
+  "lastOffset": 160,
+  "recordsMin": 161,
+  "recordsMax": 200,
+  "firstPageRows": 79
+ },
+ {
+  "register": "about-us/video-gallery",
+  "pageSize": 10,
+  "pages": 6,
+  "lastOffset": 50,
+  "recordsMin": 51,
+  "recordsMax": 60,
+  "firstPageRows": 39
+ },
+ {
+  "register": "form/vat/vat-1991",
+  "pageSize": 20,
+  "pages": 2,
+  "lastOffset": 20,
+  "recordsMin": 21,
+  "recordsMax": 40,
+  "firstPageRows": 59
+ }
+]

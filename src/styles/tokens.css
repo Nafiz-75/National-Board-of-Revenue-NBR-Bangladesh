@@ -1,0 +1,89 @@
+/* ==========================================================================
+   NBR concept — design tokens
+   Cues: the official circular (memo number, date, issuing office, ruled
+   register), the flag's green and red, and the public information desk.
+   Contrast ratios noted against --paper (#FBFAF5) unless stated.
+   ========================================================================== */
+:root {
+  /* Primitive palette */
+  --green-900: #053B27;
+  --green-800: #064D33;
+  --green-700: #006A4E;   /* flag green — 6.6:1 on paper */
+  --green-600: #0E7A5A;
+  --green-100: #DDEFE6;
+  --green-050: #EEF7F2;
+  --red-700: #A4161A;     /* flag-red, darkened for text — 7.2:1 */
+  --red-600: #C8102E;
+  --red-050: #FCEDEE;
+  --amber-700: #7A4A00;   /* 7.4:1 */
+  --amber-050: #FFF5DF;
+  --blue-700: #1D4E89;    /* external links / handoff — 8.0:1 */
+  --blue-050: #EAF1FA;
+  --ink-900: #16201B;     /* body text — 15.6:1 */
+  --ink-700: #3B4741;     /* secondary text — 9.4:1 */
+  --ink-500: #5E6A64;     /* meta text — 5.6:1 */
+  --ink-300: #A9B2AD;     /* borders only, never text */
+  --ink-200: #CBD2CE;
+  --ink-100: #E6EAE7;
+  --paper: #FBFAF5;
+  --paper-2: #F3F1E8;
+  --white: #FFFFFF;
+
+  /* Semantic */
+  --color-text: var(--ink-900);
+  --color-text-muted: var(--ink-700);
+  --color-meta: var(--ink-500);
+  --color-bg: var(--paper);
+  --color-surface: var(--white);
+  --color-surface-sunk: var(--paper-2);
+  --color-rule: var(--ink-200);
+  --color-rule-strong: var(--ink-900);
+  --color-action: var(--green-700);
+  --color-action-hover: var(--green-800);
+  --color-action-tint: var(--green-050);
+  --color-external: var(--blue-700);
+  --color-external-tint: var(--blue-050);
+  --color-urgent: var(--red-700);
+  --color-urgent-tint: var(--red-050);
+  --color-caution: var(--amber-700);
+  --color-caution-tint: var(--amber-050);
+  --focus-ring: 3px solid #0B57D0;
+  --focus-halo: 0 0 0 6px rgba(11, 87, 208, 0.18);
+
+  /* Type — Bangla first. Noto Sans Bengali renders conjuncts and vowel signs
+     (e.g. ক্ষ, ন্ত্র, রি, কৃ) without collisions; Latin falls back to Noto Sans. */
+  --font-sans: 'Noto Sans Bengali Variable', 'Noto Sans Variable', 'Noto Sans Bengali', 'Nirmala UI', system-ui, sans-serif;
+  --font-serif: 'Noto Serif Bengali Variable', 'Noto Serif Bengali', 'Noto Sans Bengali Variable', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Scale (1.2 minor third, 17px base for Bangla legibility) */
+  --fs-xs: 0.8125rem;  /* 13 */
+  --fs-sm: 0.9375rem;  /* 15 */
+  --fs-md: 1.0625rem;  /* 17 body */
+  --fs-lg: 1.25rem;    /* 20 */
+  --fs-xl: 1.5rem;     /* 24 */
+  --fs-2xl: 1.875rem;  /* 30 */
+  --fs-3xl: 2.375rem;  /* 38 */
+  --lh-body: 1.7;      /* Bangla needs taller lines for matras and descending vowel signs */
+  --lh-tight: 1.3;
+
+  /* Space (4px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+
+  /* Layout */
+  --page-max: 1240px;
+  --read-max: 46rem;
+  --gutter: clamp(16px, 4vw, 32px);
+  --radius: 4px;
+  --radius-lg: 8px;
+  --tap: 44px;         /* WCAG 2.2 target size (we exceed the 24px AA minimum) */
+  --header-h: 64px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease: cubic-bezier(.2, .7, .2, 1); --dur: 160ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ease: linear; --dur: 0ms; }
+}

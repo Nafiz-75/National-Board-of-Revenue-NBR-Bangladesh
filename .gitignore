@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+
+# Raw live-site capture stays local: 267 MB, and it contains officials' personal contact
+# details (NBR officers list, a named WhatsApp contact) that this project links to but does not republish.
+research/live-capture/**/html/
+research/live-capture/**/shots/
+research/live-capture/**/pages.json
+research/live-capture/**/external.json
+research/live-capture/**/external-check.json
+research/live-capture/**/*.log
+research/extracted/text/
+research/qa/*.log

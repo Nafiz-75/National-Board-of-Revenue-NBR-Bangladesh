@@ -1,0 +1,296 @@
+[
+ {
+  "tpl": "T01 Home",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T01 Home",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T02 Services index",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T02 Services index",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T03 Category",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T03 Category",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T04 Service guide",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T04 Service guide",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T05 Document register",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T05 Document register",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T06 Document detail",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T06 Document detail",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T07 Notice register",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T07 Notice register",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T08 Notice detail",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T08 Notice detail",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T09 Online systems",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T09 Online systems",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T10 Contact & offices",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T10 Contact & offices",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T11 Help",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T11 Help",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T12 About index",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T12 About index",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T13 Info page",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T13 Info page",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T14 Search",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T14 Search",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T14b Search (no results)",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T14b Search (no results)",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T15 Site map",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T15 Site map",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T16 Route map",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T16 Route map",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T17 Not found",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T17 Not found",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T18 About concept",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T18 About concept",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T19 Policies",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T19 Policies",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T05b Register (empty filter)",
+  "lang": "bn",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ },
+ {
+  "tpl": "T05b Register (empty filter)",
+  "lang": "en",
+  "overflow": 0,
+  "menuReachable": true,
+  "clipped": 0
+ }
+]

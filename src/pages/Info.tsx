@@ -1,0 +1,492 @@
+import { useMemo, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { CATEGORIES, OFFICES, PORTALS, SERVICES, DOCUMENTS, NOTICES, search, DOC_TYPES, WINGS, NOTICE_KINDS } from '../data';
+import { INFO_GROUPS, INFO_PAGES, infoPage } from '../data/institution';
+import { ROUTE_MAP } from '../data/routeMap';
+import { HostStatus } from '../components/HostStatus';
+import { Crumbs } from '../components/Crumbs';
+import { Ext, hostOf } from '../components/Ext';
+import { SearchForm } from '../components/SearchForm';
+import { DocRow, NoticeRow } from '../components/Rows';
+import { Pager } from '../components/Pager';
+import { num, t, useLang } from '../lib/i18n';
+import { usePageTitle } from '../lib/meta';
+import { IconPhone } from '../components/Icons';
+import { NotFound } from './NotFound';
+
+
+/* ------------------------------------------------------------------ Online systems */
+export function Portals() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  usePageTitle(t('portals', lang));
+  const groups: { id: string; title: string }[] = [
+    { id: 'income-tax', title: WINGS['income-tax'][lang] }, { id: 'vat', title: WINGS.vat[lang] },
+    { id: 'customs', title: WINGS.customs[lang] }, { id: 'general', title: bn ? 'পরিশোধ, অভিযোগ ও অন্যান্য' : 'Payment, complaints and other' },
+  ];
+  return (
+    <>
+      <Crumbs items={[{ label: t('portals', lang) }]} />
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{bn ? 'সরকারি অনলাইন সিস্টেম' : 'Official online systems'}</h1>
+          <p className="lede">{bn
+            ? 'এনবিআরের লেনদেন এই আলাদা সাইটগুলোতে হয়। ঠিকানা মিলিয়ে নিন — এর বাইরে কোনো সাইটে পাসওয়ার্ড বা টাকা দেবেন না।'
+            : 'NBR transactions happen on these separate sites. Check the address — do not give passwords or money to any site not listed here.'}</p>
+        </header>
+        {groups.map((g) => (
+          <section key={g.id} className="section" aria-labelledby={`pg-${g.id}`}>
+            <div className="section-head"><h2 id={`pg-${g.id}`}>{g.title}</h2></div>
+            <div className="table-scroll" tabIndex={0} role="region" aria-labelledby={`pg-${g.id}`}>
+              <table className="data">
+                <thead><tr><th scope="col">{bn ? 'সিস্টেম' : 'System'}</th><th scope="col">{bn ? 'যা করা যায়' : 'What you can do'}</th><th scope="col">{bn ? 'ঠিকানা' : 'Address'}</th><th scope="col">{bn ? '৮ ডিসে. পরীক্ষা' : 'Checked 8 Dec'}</th></tr></thead>
+                <tbody>
+                  {PORTALS.filter((p) => p.wing === g.id).map((p) => {
+                    return (
+                      <tr key={p.id} id={p.id}>
+                        <th scope="row">{p.name[lang] ?? p.name.bn}</th>
+                        <td>{p.does[lang] ?? p.does.bn}</td>
+                        <td><Ext href={p.url}>{bn ? 'খুলুন' : 'Open'}</Ext></td>
+                        <td><HostStatus url={p.url} lang={lang} /></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))}
+        <p className="meta-note">{bn
+          ? '“৮ ডিসে. পরীক্ষা” মানে ৮ ডিসেম্বর ২০২৬-এ স্বয়ংক্রিয়ভাবে ঠিকানাটি খোলার চেষ্টা (ব্যর্থ হলে আরেকবার)। “সনদ-শৃঙ্খল অসম্পূর্ণ” মানে সাইটটি খোলে, তবে সার্ভার পূর্ণ নিরাপত্তা সনদ পাঠায় না; সাধারণ ব্রাউজার সাধারণত তা নিজে পূরণ করে। “সাড়া দেয়নি” মানে পরীক্ষার স্থান থেকে সে সময়ে সংযোগ হয়নি — সেবাটি বন্ধ, তা নয়।'
+          : '“Checked 8 Dec” means an automated attempt to open the address on 8 Dec 2026 (retried once on failure). “Incomplete certificate chain” means the site loads but the server does not send its full certificate chain; ordinary browsers usually complete it themselves. “No response” means no connection from the test location at that moment — not that the service is closed.'}</p>
+      </div>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Contact & offices */
+export function Contact() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  const [params, setParams] = useSearchParams();
+  usePageTitle(t('offices', lang));
+  const q = params.get('q') ?? '';
+  const groups = useMemo(() => {
+    const m = new Map<string, typeof OFFICES>();
+    for (const o of OFFICES) {
+      const g = (o.group[lang] ?? o.group.en ?? o.group.bn ?? (bn ? 'অন্যান্য' : 'Other'));
+      if (q && !`${o.name.bn ?? ''} ${o.name.en ?? ''}`.toLowerCase().includes(q.toLowerCase())) continue;
+      m.set(g, [...(m.get(g) ?? []), o]);
+    }
+    return [...m];
+  }, [lang, q, bn]);
+  return (
+    <>
+      <Crumbs items={[{ label: t('offices', lang) }]} />
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{bn ? 'যোগাযোগ ও মাঠ অফিস' : 'Contact and field offices'}</h1>
+          <p className="lede">{bn ? 'প্রথমে হটলাইন; তারপর কর অঞ্চল, ভ্যাট কমিশনারেট ও কাস্টম হাউসের ওয়েবসাইট ও ফোন।' : 'Hotlines first; then the websites and phone numbers of tax zones, VAT commissionerates and custom houses.'}</p>
+        </header>
+        <section aria-labelledby="hot-h" className="hotline-band">
+          <h2 id="hot-h"><IconPhone size={20} /> {bn ? 'হটলাইন' : 'Hotlines'}</h2>
+          <dl className="hotlines wide">
+            <div><dt>{bn ? 'আয়কর তথ্য ও সেবা' : 'Income tax information'}</dt><dd><a href="tel:333">333</a></dd></div>
+            <div><dt>{bn ? 'ভ্যাট অনলাইন কন্টাক্ট সেন্টার' : 'VAT online contact centre'}</dt><dd><a href="tel:16555">16555</a></dd></div>
+            <div><dt>{bn ? 'ই-রিটার্ন হটলাইন (সকাল ৯টা–বিকাল ৫টা)' : 'e-Return hotline (9:00–17:00)'}</dt><dd><a href="tel:09643717171">09643 717171</a></dd></div>
+            <div><dt>{bn ? 'বাংলাদেশ সিঙ্গেল উইন্ডো' : 'Bangladesh Single Window'}</dt><dd><a href="tel:16139">16139</a></dd></div>
+            <div><dt>{bn ? 'উৎসে কর কর্তন/সংগ্রহ' : 'Tax deducted/collected at source'}</dt><dd><a href="tel:09612282727">09612 282727</a></dd></div>
+          </dl>
+          <p className="small">{bn ? 'উৎস: nbr.gov.bd প্রথম পাতার শিরোনাম ও স্ক্রলার, ৮ ডিসেম্বর ২০২৬।' : 'Source: nbr.gov.bd homepage header and news scroller, 8 Dec 2026.'}</p>
+        </section>
+        <section className="section" aria-labelledby="off-h">
+          <div className="section-head"><h2 id="off-h">{bn ? 'মাঠ অফিস' : 'Field offices'} <span className="result-count">({num(OFFICES.length, lang)})</span></h2></div>
+          <div className="field" style={{ maxWidth: 420 }}>
+            <label htmlFor="off-q">{bn ? 'অফিসের নাম বা শহর' : 'Office name or city'}</label>
+            <input id="off-q" type="search" defaultValue={q} key={q} placeholder={bn ? 'যেমন: চট্টগ্রাম, Dhaka South' : 'e.g. Chattogram, Dhaka South'}
+              onKeyDown={(e) => { if (e.key === 'Enter') { const v = (e.target as HTMLInputElement).value.trim(); setParams(v ? { q: v } : {}); } }}
+              onBlur={(e) => { const v = e.target.value.trim(); if (v !== q) setParams(v ? { q: v } : {}); }} />
+          </div>
+          {groups.length === 0 && <div className="empty" role="status"><p>{bn ? 'কোনো অফিস মেলেনি।' : 'No office matches.'} <button className="linkish" onClick={() => setParams({})}>{t('clearFilters', lang)}</button></p></div>}
+          {groups.map(([g, list]) => (
+            <div key={g} className="office-group">
+              <h3>{g}</h3>
+              <div className="table-scroll" tabIndex={0} role="region" aria-label={g}>
+                <table className="data">
+                  <thead><tr><th scope="col">{bn ? 'অফিস' : 'Office'}</th><th scope="col">{bn ? 'ফোন' : 'Phone'}</th><th scope="col">{bn ? 'ওয়েবসাইট' : 'Website'}</th></tr></thead>
+                  <tbody>
+                    {list.map((o) => {
+                      const name = o.name[lang] ?? o.name.en ?? o.name.bn ?? '';
+                      return (
+                        <tr key={o.id}>
+                          <th scope="row" lang={o.name[lang] ? lang : (o.name.en ? 'en' : 'bn')}>{name}</th>
+                          <td className="num">{o.phone && o.phone !== 'N/A' ? <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a> : '—'}</td>
+                          <td>{o.website ? <><Ext href={o.website} showDomain={false}>{hostOf(o.website)}</Ext>{' '}<HostStatus url={o.website} lang={lang} compact /></> : '—'}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+          <p className="meta-note">{bn ? 'উৎস:' : 'Source:'} <Ext href="https://nbr.gov.bd/useful-link/eng">nbr.gov.bd/useful-link</Ext>. {bn ? 'ব্যক্তিগত কর্মকর্তার ফোন নম্বর এখানে দেখানো হয়নি; সরকারি কর্মকর্তা তালিকা দেখুন:' : 'Individual officers’ phone numbers are not repeated here; see the official officers list:'} <Ext href="https://nbr.gov.bd/about-us/nbr-officers-list/eng">nbr-officers-list</Ext></p>
+        </section>
+        <section className="section" id="business" aria-labelledby="biz-h">
+          <div className="section-head"><h2 id="biz-h">{bn ? 'ব্যবসায়ী সংগঠন' : 'Business organisations'}</h2></div>
+          <ul>
+            <li><Ext href="http://fbcci.org/">FBCCI</Ext></li>
+            <li><Ext href="http://www.bgmea.com.bd/">BGMEA</Ext></li>
+            <li><Ext href="http://www.mccibd.org/">MCCI Dhaka</Ext></li>
+            <li><Ext href="https://nbr.gov.bd/business-org/eng">{bn ? 'পূর্ণ তালিকা' : 'Full list'}</Ext></li>
+          </ul>
+        </section>
+      </div>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Help */
+export function Help() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  usePageTitle(t('help', lang));
+  return (
+    <>
+      <Crumbs items={[{ label: t('help', lang) }]} />
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{bn ? 'সাহায্য' : 'Help'}</h1>
+          <p className="lede">{bn ? 'কোথায় আটকে গেছেন, সেটি বেছে নিন।' : 'Choose where you are stuck.'}</p>
+        </header>
+        <div className="help-grid">
+          <section className="side-box">
+            <h2>{bn ? 'কোন সেবা লাগবে বুঝতে পারছি না' : 'I don’t know which service I need'}</h2>
+            <p>{bn ? 'কাজটি নিজের ভাষায় লিখে খুঁজুন, অথবা বিষয় অনুযায়ী দেখুন।' : 'Search for the task in your own words, or browse by subject.'}</p>
+            <ul>{CATEGORIES.map((c) => <li key={c.slug}><Link to={`/${lang}/services/${c.slug}`}>{c.title[lang]}</Link></li>)}</ul>
+          </section>
+          <section className="side-box">
+            <h2>{bn ? 'অনলাইন সিস্টেমে সমস্যা' : 'Problem with an online system'}</h2>
+            <ul>
+              <li>{bn ? 'ই-রিটার্ন:' : 'e-Return:'} <a href="tel:09643717171">09643 717171</a> · <Link to={`/${lang}/services/income-tax/support-ticket`}>{bn ? 'সাপোর্ট টিকেট' : 'support ticket'}</Link></li>
+              <li>{bn ? 'ভ্যাট অনলাইন:' : 'VAT online:'} <a href="tel:16555">16555</a></li>
+              <li>{bn ? 'আয়কর তথ্য:' : 'Income tax information:'} <a href="tel:333">333</a></li>
+              <li>BSW: <a href="tel:16139">16139</a></li>
+            </ul>
+          </section>
+          <section className="side-box">
+            <h2>{bn ? 'অভিযোগ বা তথ্য চাই' : 'Complaint or information request'}</h2>
+            <ul>
+              <li><Link to={`/${lang}/services/help/complaints`}>{bn ? 'অভিযোগ প্রতিকার ব্যবস্থা (জিআরএস)' : 'Grievance redress system (GRS)'}</Link></li>
+              <li><Link to={`/${lang}/about/right-to-information`}>{bn ? 'তথ্য অধিকার আবেদন' : 'Right to information request'}</Link></li>
+              <li><Link to={`/${lang}/about/citizen-charter`}>{bn ? 'নাগরিক সনদ' : 'Citizen charter'}</Link></li>
+            </ul>
+          </section>
+          <section className="side-box" id="faq">
+            <h2>{bn ? 'এনবিআরের প্রশ্নোত্তর (এফএকিউ)' : 'NBR’s frequently asked questions'}</h2>
+            <p className="small">{bn ? 'দীর্ঘ এফএকিউ পাতাগুলো সরকারি সাইটে রাখা হয়েছে। আয়কর এফএকিউর ইংরেজি পাতাতেও বিষয়বস্তু বাংলায়।' : 'The long FAQ pages stay on the official site. The English income-tax FAQ page is also in Bangla.'}</p>
+            <ul>
+              <li><Ext href="https://nbr.gov.bd/faq/income-tax-faq/ban">{bn ? 'আয়কর প্রশ্নোত্তর' : 'Income tax FAQ'}</Ext></li>
+              <li><Ext href={bn ? 'https://nbr.gov.bd/faq/vat-faq/ban' : 'https://nbr.gov.bd/faq/vat-faq/eng'}>{bn ? 'ভ্যাট প্রশ্নোত্তর' : 'VAT FAQ'}</Ext></li>
+              <li><Ext href={bn ? 'https://nbr.gov.bd/faq/customs-faq/ban' : 'https://nbr.gov.bd/faq/customs-faq/eng'}>{bn ? 'কাস্টমস প্রশ্নোত্তর' : 'Customs FAQ'}</Ext></li>
+              <li><Ext href="https://nbr.gov.bd/uploads/news-scroller/FAQ_e-Return_-_2026.pdf">{bn ? 'ই-রিটার্ন প্রশ্নোত্তর ২০২৬ (পিডিএফ)' : 'e-Return FAQ 2026 (PDF)'}</Ext></li>
+            </ul>
+          </section>
+        </div>
+        <div className="callout caution"><p>{bn
+          ? 'সতর্কতা: এনবিআর প্রতারণা নিয়ে প্রেস বিজ্ঞপ্তি দিয়েছে। কেউ ফোনে বা মেসেজে পাসওয়ার্ড, ওটিপি বা টাকা চাইলে দেবেন না। শুধু সরকারি অনলাইন সিস্টেমের তালিকার ঠিকানা ব্যবহার করুন।'
+          : 'Warning: NBR has issued press releases about fraud. Never give a password, OTP or money to someone who asks by phone or message. Use only the addresses in the official online systems list.'}</p>
+          <p><Link to={`/${lang}/notices?q=Fraud`}>{bn ? 'প্রতারণা বিষয়ক বিজ্ঞপ্তি' : 'Fraud alert notices'}</Link> · <Link to={`/${lang}/portals`}>{bn ? 'সরকারি অনলাইন সিস্টেম' : 'Official online systems'}</Link></p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ About */
+export function AboutIndex() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  usePageTitle(t('about', lang));
+  return (
+    <>
+      <Crumbs items={[{ label: t('about', lang) }]} />
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{bn ? 'জাতীয় রাজস্ব বোর্ড সম্পর্কে' : 'About the National Board of Revenue'}</h1>
+          <p className="lede">{bn ? 'বাংলাদেশের কর প্রশাসনের শীর্ষ সংস্থা — আয়কর, ভ্যাট ও কাস্টমস।' : 'The apex body of tax administration in Bangladesh — income tax, VAT and customs.'}</p>
+        </header>
+        <div className="directory">
+          {INFO_GROUPS.map((g) => (
+            <section key={g.id} className="dir-group" aria-labelledby={`ig-${g.id}`}>
+              <h2 id={`ig-${g.id}`}>{g.title[lang]}</h2>
+              <p className="small">{g.intro[lang]}</p>
+              <ul className="dir-list">
+                {INFO_PAGES.filter((p) => p.group === g.id).map((p) => <li key={p.slug}><Link to={`/${lang}/about/${p.slug}`}>{p.title[lang]}</Link></li>)}
+                {g.id === 'about' && <li><Link to={`/${lang}/contact`}>{bn ? 'মাঠ অফিস ও যোগাযোগ' : 'Field offices and contact'}</Link></li>}
+                {g.id === 'about' && <li><Link to={`/${lang}/about/policies`}>{bn ? 'গোপনীয়তা ও ব্যবহারের শর্ত' : 'Privacy and terms'}</Link></li>}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function InfoView() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  const { slug } = useParams();
+  const p = infoPage(slug);
+  usePageTitle(p ? p.title[lang] : '');
+  if (!p) return <NotFound />;
+  const g = INFO_GROUPS.find((x) => x.id === p.group)!;
+  return (
+    <>
+      <Crumbs items={[{ label: t('about', lang), to: `/${lang}/about` }, { label: p.title[lang] }]} />
+      <div className="wrap">
+        <header className="page-head">
+          <p className="kicker">{g.title[lang]}</p>
+          <h1>{p.title[lang]}</h1>
+          <p className="lede">{p.intro[lang]}</p>
+        </header>
+        <div className="layout-split">
+          <article>
+            {p.body?.map((b, i) => <p key={i}>{b[lang]}</p>)}
+            <h2 className="h-small">{bn ? 'সরকারি পাতা ও নথি' : 'Official pages and documents'}</h2>
+            <ul className="link-list">
+              {p.links.map((l) => (
+                <li key={l.url}>
+                  <Ext href={l.url}>{l.label[lang]}</Ext>
+                  {l.note && <p className="small warn-text">{l.note[lang]}</p>}
+                </li>
+              ))}
+            </ul>
+            {p.status && <div className={`callout ${p.status.tone === 'caution' ? 'caution' : ''}`}><p>{p.status.text[lang]}</p></div>}
+          </article>
+          <aside className="service-side">
+            <section className="side-box">
+              <h2>{bn ? 'এই অংশে আরও' : 'More in this section'}</h2>
+              <ul>{INFO_PAGES.filter((x) => x.group === p.group && x.slug !== p.slug).map((x) => <li key={x.slug}><Link to={`/${lang}/about/${x.slug}`}>{x.title[lang]}</Link></li>)}</ul>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function Policies() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  usePageTitle(bn ? 'গোপনীয়তা ও ব্যবহারের শর্ত' : 'Privacy and terms');
+  return (
+    <>
+      <Crumbs items={[{ label: t('about', lang), to: `/${lang}/about` }, { label: bn ? 'গোপনীয়তা ও শর্ত' : 'Privacy and terms' }]} />
+      <div className="wrap">
+        <header className="page-head"><h1>{bn ? 'গোপনীয়তা ও ব্যবহারের শর্ত' : 'Privacy and terms'}</h1></header>
+        <h2>{bn ? 'এই কনসেপ্ট সাইট' : 'This concept site'}</h2>
+        <p>{bn ? 'এই সাইট কোনো ফর্ম জমা নেয় না, কুকি বা অ্যানালিটিক্স ব্যবহার করে না, এবং কোনো ব্যক্তিগত তথ্য সংরক্ষণ করে না। খোঁজার শব্দ শুধু ঠিকানার (URL) অংশ হিসেবে আপনার ব্রাউজারে থাকে।' : 'This site submits no forms, uses no cookies or analytics, and stores no personal data. Search terms live only in the address (URL) in your browser.'}</p>
+        <h2>{bn ? 'এনবিআরের সরকারি নীতি' : 'NBR’s official policies'}</h2>
+        <ul>
+          <li><Ext href="https://nbr.gov.bd/privacy-policy/eng">{bn ? 'গোপনীয়তা নীতি' : 'Privacy policy'}</Ext></li>
+          <li><Ext href="https://nbr.gov.bd/terms-of-use/eng">{bn ? 'ব্যবহারের শর্তাবলী' : 'Terms of use'}</Ext></li>
+        </ul>
+      </div>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Search */
+export function SearchPage() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const q = params.get('q') ?? '';
+  const type = params.get('type') ?? 'all';
+  const page = Math.max(1, Number(params.get('page') || 1));
+  usePageTitle(q ? `${bn ? 'খুঁজুন' : 'Search'}: ${q}` : (bn ? 'খুঁজুন' : 'Search'));
+  const hits = useMemo(() => search(q, lang), [q, lang]);
+  const counts = { all: hits.length, service: hits.filter((h) => h.kind === 'service').length, document: hits.filter((h) => h.kind === 'document').length, notice: hits.filter((h) => h.kind === 'notice').length, office: hits.filter((h) => h.kind === 'office').length };
+  const filtered = type === 'all' ? hits : hits.filter((h) => h.kind === type);
+  const PAGE = 20;
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE));
+  const shown = filtered.slice((page - 1) * PAGE, page * PAGE);
+  const tabs: [string, string][] = [['all', t('all', lang)], ['service', t('services', lang)], ['document', bn ? 'নথি' : 'Documents'], ['notice', bn ? 'বিজ্ঞপ্তি' : 'Notices'], ['office', bn ? 'অফিস' : 'Offices']];
+  const go = (nq: string) => navigate(`/${lang}/search?q=${encodeURIComponent(nq)}`);
+  const services = shown.filter((h) => h.kind === 'service');
+
+  return (
+    <>
+      <Crumbs items={[{ label: bn ? 'খুঁজুন' : 'Search' }]} />
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{q ? (bn ? <>“<span>{q}</span>”-এর ফলাফল</> : <>Results for “<span>{q}</span>”</>) : (bn ? 'খুঁজুন' : 'Search')}</h1>
+          <SearchForm initial={q} onSubmit={go} autoFocus={!q} />
+        </header>
+        {q && (
+          <>
+            <nav className="result-tabs" aria-label={bn ? 'ফলাফলের ধরন' : 'Result type'}>
+              <ul>
+                {tabs.map(([k, l]) => (
+                  <li key={k}>
+                    <Link to={`/${lang}/search?q=${encodeURIComponent(q)}${k !== 'all' ? `&type=${k}` : ''}`} aria-current={type === k ? 'page' : undefined}>
+                      {l} <span className="num">({num(counts[k as keyof typeof counts], lang)})</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div aria-live="polite">
+              {filtered.length === 0 ? (
+                <div className="empty" role="status">
+                  <h2>{bn ? `“${q}” দিয়ে কিছু পাওয়া যায়নি` : `Nothing found for “${q}”`}</h2>
+                  <ul>
+                    <li>{bn ? 'ছোট বা ভিন্ন শব্দ লিখুন (যেমন “রিটার্ন” বা “return”)।' : 'Try a shorter or different word (e.g. “return” or “রিটার্ন”).'}</li>
+                    <li>{bn ? 'বিষয় অনুযায়ী দেখুন:' : 'Browse by subject:'} {CATEGORIES.map((c, i) => <span key={c.slug}>{i > 0 && ' · '}<Link to={`/${lang}/services/${c.slug}`}>{c.title[lang]}</Link></span>)}</li>
+                    <li><Link to={`/${lang}/documents?q=${encodeURIComponent(q)}`}>{bn ? 'নথি তালিকায় খুঁজুন' : 'Search the document register'}</Link></li>
+                    <li>{bn ? 'অথবা ফোন করুন ৩৩৩ (আয়কর) বা ১৬৫৫৫ (ভ্যাট)।' : 'Or call 333 (income tax) or 16555 (VAT).'}</li>
+                  </ul>
+                </div>
+              ) : (
+                <>
+                  {services.length > 0 && (
+                    <ul className="service-list hits">
+                      {services.map((h) => h.kind === 'service' && (
+                        <li key={h.id}>
+                          <p className="kicker">{bn ? 'সেবা' : 'Service'}</p>
+                          <h2><Link to={`/${lang}/${h.to}`}>{h.title[lang] ?? h.title.bn}</Link></h2>
+                          <p>{h.summary[lang] ?? h.summary.bn}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <ul className="register">
+                    {shown.map((h) => h.kind === 'document' ? <DocRow key={h.doc.id} d={h.doc} />
+                      : h.kind === 'notice' ? <NoticeRow key={h.notice.id} n={h.notice} />
+                      : h.kind === 'office' ? (
+                        <li key={h.office.id}>
+                          <div className="r-date">{bn ? 'অফিস' : 'Office'}</div>
+                          <div><div className="r-title"><Link to={`/${lang}/contact?q=${encodeURIComponent(h.office.name.en ?? h.office.name.bn ?? '')}`}>{h.office.name[lang] ?? h.office.name.en ?? h.office.name.bn}</Link></div>
+                            <div className="r-meta">{h.office.phone && <span className="num">{h.office.phone}</span>}{h.office.website && <span className="domain">{hostOf(h.office.website)}</span>}</div></div>
+                          <div />
+                        </li>
+                      ) : null)}
+                  </ul>
+                  <Pager page={Math.min(page, pages)} pages={pages} total={filtered.length} />
+                </>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ Sitemap, route map, concept */
+export function Sitemap() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  usePageTitle(t('sitemap', lang));
+  return (
+    <>
+      <Crumbs items={[{ label: t('sitemap', lang) }]} />
+      <div className="wrap">
+        <header className="page-head"><h1>{t('sitemap', lang)}</h1></header>
+        <div className="directory">
+          <section className="dir-group"><h2><Link to={`/${lang}/services`}>{t('services', lang)}</Link></h2>
+            <ul className="dir-list">{CATEGORIES.map((c) => <li key={c.slug}><Link to={`/${lang}/services/${c.slug}`}>{c.title[lang]}</Link>
+              <ul>{SERVICES.filter((s) => s.category === c.slug).map((s) => <li key={s.slug}><Link to={`/${lang}/services/${c.slug}/${s.slug}`}>{s.title[lang] ?? s.title.bn}</Link></li>)}</ul></li>)}</ul>
+          </section>
+          <section className="dir-group"><h2><Link to={`/${lang}/documents`}>{t('documents', lang)}</Link></h2>
+            <ul className="dir-list">{(Object.keys(DOC_TYPES) as (keyof typeof DOC_TYPES)[]).map((k) => <li key={k}><Link to={`/${lang}/documents?type=${k}`}>{DOC_TYPES[k][lang]}</Link> <span className="num small">{num(DOCUMENTS.filter((d) => d.type === k).length, lang)}</span></li>)}</ul>
+          </section>
+          <section className="dir-group"><h2><Link to={`/${lang}/notices`}>{t('notices', lang)}</Link></h2>
+            <ul className="dir-list">{(Object.keys(NOTICE_KINDS) as (keyof typeof NOTICE_KINDS)[]).map((k) => <li key={k}><Link to={`/${lang}/notices?kind=${k}`}>{NOTICE_KINDS[k][lang]}</Link> <span className="num small">{num(NOTICES.filter((n) => n.kind === k).length, lang)}</span></li>)}</ul>
+          </section>
+          <section className="dir-group"><h2><Link to={`/${lang}/about`}>{t('about', lang)}</Link></h2>
+            <ul className="dir-list">{INFO_PAGES.map((p) => <li key={p.slug}><Link to={`/${lang}/about/${p.slug}`}>{p.title[lang]}</Link></li>)}
+              <li><Link to={`/${lang}/about/policies`}>{bn ? 'গোপনীয়তা ও শর্ত' : 'Privacy and terms'}</Link></li></ul>
+          </section>
+          <section className="dir-group"><h2>{bn ? 'অন্যান্য' : 'Other'}</h2>
+            <ul className="dir-list">
+              <li><Link to={`/${lang}/portals`}>{t('portals', lang)}</Link></li>
+              <li><Link to={`/${lang}/contact`}>{t('offices', lang)}</Link></li>
+              <li><Link to={`/${lang}/help`}>{t('help', lang)}</Link></li>
+              <li><Link to={`/${lang}/search`}>{t('search', lang)}</Link></li>
+              <li><Link to={`/${lang}/route-map`}>{t('routeMap', lang)}</Link></li>
+              <li><Link to={`/${lang}/about-this-concept`}>{t('aboutConcept', lang)}</Link></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function RouteMapPage() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get('q') ?? '');
+  usePageTitle(t('routeMap', lang));
+  const rows = ROUTE_MAP.filter((r) => !q || r.old.toLowerCase().includes(q.toLowerCase()) || r.to.includes(q.toLowerCase()));
+  const HOW = { redirect: bn ? 'সরাসরি' : 'Redirect', merged: bn ? 'একীভূত' : 'Merged', handoff: bn ? 'সরকারি পোর্টাল' : 'Official portal', 'external-kept': bn ? 'সরকারি সাইটে রাখা' : 'Kept on official site', retired: bn ? 'বাতিল (ফাঁকা পাতা)' : 'Retired (empty page)' } as const;
+  return (
+    <>
+      <Crumbs items={[{ label: t('routeMap', lang) }]} />
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{bn ? 'পুরোনো লিংক কোথায় গেল' : 'Where old links went'}</h1>
+          <p className="lede">{bn ? 'nbr.gov.bd-এর পাতা ও মেনু আইটেম এই কনসেপ্টের কোন পাতায় আছে। পুরোনো পথ (যেমন /regulations/sros/vat-sros/eng) এই সাইটে লিখলে স্বয়ংক্রিয়ভাবে নতুন পাতায় যাবে।' : 'Where each nbr.gov.bd page and menu item lives in this concept. Typing an old path (e.g. /regulations/sros/vat-sros/eng) on this site redirects to the new page.'}</p>
+        </header>
+        <div className="field" style={{ maxWidth: 480 }}>
+          <label htmlFor="rm-q">{bn ? 'পুরোনো ঠিকানা বা মেনুর নাম' : 'Old address or menu label'}</label>
+          <input id="rm-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} />
+        </div>
+        <p className="result-count" aria-live="polite">{num(rows.length, lang)} {t('results', lang)}</p>
+        <div className="table-scroll" tabIndex={0} role="region" aria-label={t('routeMap', lang)}>
+          <table className="data route-table">
+            <thead><tr><th scope="col">{bn ? 'পুরোনো' : 'Old'}</th><th scope="col">{bn ? 'নতুন' : 'New'}</th><th scope="col">{bn ? 'কীভাবে' : 'How'}</th><th scope="col">{bn ? 'নোট' : 'Note'}</th></tr></thead>
+            <tbody>{rows.map((r) => (
+              <tr key={r.old}><th scope="row" className="mono" lang="en">{r.old.replace('https://', '')}</th><td><Link to={`/${lang}/${r.to}`}>/{lang}/{r.to}</Link></td><td>{HOW[r.how]}</td><td lang="en">{r.note ?? ''}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function AboutConcept() {
+  const lang = useLang();
+  const bn = lang === 'bn';
+  usePageTitle(t('aboutConcept', lang));
+  return (
+    <>
+      <Crumbs items={[{ label: t('aboutConcept', lang) }]} />
+      <div className="wrap">
+        <header className="page-head">
+          <h1>{bn ? 'এই প্রকল্প সম্পর্কে' : 'About this concept'}</h1>
+          <p className="lede">{bn ? 'জাতীয় রাজস্ব বোর্ডের ওয়েবসাইটের একটি স্বাধীন ইউএক্স রিডিজাইন ধারণা।' : 'An independent UX redesign concept for the National Board of Revenue website.'}</p>
+        </header>
+        <div className="layout-split"><article>
+          <h2>{bn ? 'এটি কী নয়' : 'What this is not'}</h2>
+          <ul>
+            <li>{bn ? 'এটি এনবিআরের সরকারি ওয়েবসাইট নয় এবং এনবিআর এটি অনুমোদন করেনি।' : 'It is not NBR’s official website and NBR has not approved it.'}</li>
+            <li>{bn ? 'এখানে কোনো লগইন, পেমেন্ট, টিআইএন/বিআইএন বা করদাতার তথ্য নেওয়া হয় না।' : 'It collects no logins, payments, TIN/BIN numbers or taxpayer records.'}</li>
+            <li>{bn ? 'লোগোটি এনবিআরের সরকারি লোগো নয়; পতাকার রঙে তৈরি একটি সাধারণ চিহ্ন।' : 'The mark is not NBR’s official logo; it is a simple sign in the flag’s colours.'}</li>
+          </ul>
+          <h2>{bn ? 'তথ্য কোথা থেকে' : 'Where the content comes from'}</h2>
+          <p>{bn ? `৮ ডিসেম্বর ২০২৬-এ nbr.gov.bd থেকে সংগৃহীত: ${num(DOCUMENTS.length, lang)}টি নথি, ${num(NOTICES.length, lang)}টি বিজ্ঞপ্তি, ${num(OFFICES.length, lang)}টি মাঠ অফিস, ${num(PORTALS.length, lang)}টি সরকারি অনলাইন সিস্টেম। প্রতিটি নথির লিংক এনবিআরের আসল ফাইলে যায়।` : `Captured from nbr.gov.bd on 8 Dec 2026: ${DOCUMENTS.length} documents, ${NOTICES.length} notices, ${OFFICES.length} field offices and ${PORTALS.length} official online systems. Every document link opens NBR’s original file.`}</p>
+          <p>{bn ? 'সেবার বিবরণ এনবিআরের প্রশ্নোত্তর পাতা ও পোর্টালের নিজস্ব পাতা থেকে; প্রতিটি সেবা পাতায় উৎস দেওয়া আছে।' : 'Service guidance comes from NBR’s FAQ pages and the portals’ own pages; each service page lists its sources.'}</p>
+          <h2>{bn ? 'কেস স্টাডি' : 'Case study'}</h2>
+          <p>{bn ? 'গবেষণা, সমস্যা, নকশার সিদ্ধান্ত ও পরীক্ষার ফলাফল প্রকল্পের docs/case-study.md ফাইলে।' : 'Research, findings, design decisions and test results are in the project’s docs/case-study.md.'}</p>
+        </article></div>
+      </div>
+    </>
+  );
+}

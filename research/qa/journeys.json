@@ -1,0 +1,234 @@
+[
+ {
+  "w": 1440,
+  "id": "J1",
+  "name": "File income-tax return",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/income-tax/e-return",
+   {
+    "final": "https://etaxnbr.gov.bd/",
+    "aboveFold": true
+   },
+   "/en/services/income-tax/e-return"
+  ]
+ },
+ {
+  "w": 1440,
+  "id": "J2",
+  "name": "Get e-TIN",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/income-tax/e-tin",
+   {
+    "final": "https://secure.incometax.gov.bd/TINHome",
+    "aboveFold": true
+   },
+   "/en/services/income-tax/e-tin"
+  ]
+ },
+ {
+  "w": 1440,
+  "id": "J3",
+  "name": "Register for VAT (BIN)",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/vat/registration",
+   {
+    "final": "https://vat.gov.bd/",
+    "aboveFold": true
+   },
+   "/en/services/vat/registration"
+  ]
+ },
+ {
+  "w": 1440,
+  "id": "J4",
+  "name": "Find customs SRO 253",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/search?q=253%20customs",
+   {
+    "final": "https://nbr.gov.bd/uploads/sros/253._‍SRO-ICD-CFS_Rules_2026_.pdf",
+    "aboveFold": false
+   },
+   "/en/search?q=253%20customs"
+  ]
+ },
+ {
+  "w": 1440,
+  "id": "J5",
+  "name": "Baggage rules",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/travel/baggage-rules",
+   {
+    "final": "https://nbr.gov.bd/uploads/sros/অপর্যটক_যাত্রী_ব্যাগেজ_বিধিমালা,_২০২৫.pdf",
+    "aboveFold": true
+   },
+   "/en/services/travel/baggage-rules"
+  ]
+ },
+ {
+  "w": 1440,
+  "id": "J6",
+  "name": "Pay tax with A-Chalan",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/payments/a-chalan",
+   {
+    "final": "https://ibas.finance.gov.bd/acs/general/sales#/home/dashboard",
+    "aboveFold": true
+   },
+   "/en/services/payments/a-chalan"
+  ]
+ },
+ {
+  "w": 1440,
+  "id": "J7",
+  "name": "Find a field office",
+  "clicks": 1,
+  "ok": true,
+  "trail": [
+   "/en/contact"
+  ]
+ },
+ {
+  "w": 1440,
+  "id": "J8",
+  "name": "File a GRS complaint",
+  "clicks": 3,
+  "ok": true,
+  "trail": [
+   "/en/help",
+   "/en/services/help/complaints",
+   {
+    "final": "https://grs.gov.bd/",
+    "aboveFold": true
+   },
+   "/en/services/help/complaints"
+  ]
+ },
+ {
+  "w": 390,
+  "id": "J1",
+  "name": "File income-tax return",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/income-tax/e-return",
+   {
+    "final": "https://etaxnbr.gov.bd/",
+    "aboveFold": true
+   },
+   "/en/services/income-tax/e-return"
+  ]
+ },
+ {
+  "w": 390,
+  "id": "J2",
+  "name": "Get e-TIN",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/income-tax/e-tin",
+   {
+    "final": "https://secure.incometax.gov.bd/TINHome",
+    "aboveFold": true
+   },
+   "/en/services/income-tax/e-tin"
+  ]
+ },
+ {
+  "w": 390,
+  "id": "J3",
+  "name": "Register for VAT (BIN)",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/vat/registration",
+   {
+    "final": "https://vat.gov.bd/",
+    "aboveFold": true
+   },
+   "/en/services/vat/registration"
+  ]
+ },
+ {
+  "w": 390,
+  "id": "J4",
+  "name": "Find customs SRO 253",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/search?q=253%20customs",
+   {
+    "final": "https://nbr.gov.bd/uploads/sros/253._‍SRO-ICD-CFS_Rules_2026_.pdf",
+    "aboveFold": false
+   },
+   "/en/search?q=253%20customs"
+  ]
+ },
+ {
+  "w": 390,
+  "id": "J5",
+  "name": "Baggage rules",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/travel/baggage-rules",
+   {
+    "final": "https://nbr.gov.bd/uploads/sros/অপর্যটক_যাত্রী_ব্যাগেজ_বিধিমালা,_২০২৫.pdf",
+    "aboveFold": false
+   },
+   "/en/services/travel/baggage-rules"
+  ]
+ },
+ {
+  "w": 390,
+  "id": "J6",
+  "name": "Pay tax with A-Chalan",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/services/payments/a-chalan",
+   {
+    "final": "https://ibas.finance.gov.bd/acs/general/sales#/home/dashboard",
+    "aboveFold": true
+   },
+   "/en/services/payments/a-chalan"
+  ]
+ },
+ {
+  "w": 390,
+  "id": "J7",
+  "name": "Find a field office",
+  "clicks": 2,
+  "ok": true,
+  "trail": [
+   "/en/contact"
+  ]
+ },
+ {
+  "w": 390,
+  "id": "J8",
+  "name": "File a GRS complaint",
+  "clicks": 3,
+  "ok": true,
+  "trail": [
+   "/en/help",
+   "/en/services/help/complaints",
+   {
+    "final": "https://grs.gov.bd/",
+    "aboveFold": true
+   },
+   "/en/services/help/complaints"
+  ]
+ }
+]

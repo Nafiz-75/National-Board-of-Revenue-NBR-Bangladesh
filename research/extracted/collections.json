@@ -1,0 +1,402 @@
+[
+ {
+  "register": "regulations/acts/finance-acts",
+  "type": "act",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/regulations/acts/finance-acts/eng",
+   "https://nbr.gov.bd/regulations/acts/finance-acts/ban"
+  ],
+  "records": 19
+ },
+ {
+  "register": "regulations/acts/vat-acts",
+  "type": "act",
+  "wing": "vat",
+  "pages": [
+   "https://nbr.gov.bd/regulations/acts/vat-acts/eng",
+   "https://nbr.gov.bd/regulations/acts/vat-acts/ban"
+  ],
+  "records": 6
+ },
+ {
+  "register": "regulations/acts/customs-acts",
+  "type": "act",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/regulations/acts/customs-acts/eng",
+   "https://nbr.gov.bd/regulations/acts/customs-acts/ban"
+  ],
+  "records": 7
+ },
+ {
+  "register": "regulations/acts/income-tax-acts",
+  "type": "act",
+  "wing": "income-tax",
+  "pages": [
+   "https://nbr.gov.bd/regulations/acts/income-tax-acts/eng",
+   "https://nbr.gov.bd/regulations/acts/income-tax-acts/ban"
+  ],
+  "records": 8
+ },
+ {
+  "register": "regulations/acts/excise-acts",
+  "type": "act",
+  "wing": "excise",
+  "pages": [
+   "https://nbr.gov.bd/regulations/acts/excise-acts/eng",
+   "https://nbr.gov.bd/regulations/acts/excise-acts/ban"
+  ],
+  "records": 1
+ },
+ {
+  "register": "regulations/acts/administrative-acts",
+  "type": "act",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/regulations/acts/administrative-acts/eng",
+   "https://nbr.gov.bd/regulations/acts/administrative-acts/ban"
+  ],
+  "records": 0
+ },
+ {
+  "register": "regulations/acts/other-relevant-acts",
+  "type": "act",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/regulations/acts/other-relevant-acts/eng",
+   "https://nbr.gov.bd/regulations/acts/other-relevant-acts/ban"
+  ],
+  "records": 5
+ },
+ {
+  "register": "regulations/rules/vat-rules",
+  "type": "rule",
+  "wing": "vat",
+  "pages": [
+   "https://nbr.gov.bd/regulations/rules/vat-rules/eng",
+   "https://nbr.gov.bd/regulations/rules/vat-rules/ban"
+  ],
+  "records": 7
+ },
+ {
+  "register": "regulations/rules/income-tax-rules",
+  "type": "rule",
+  "wing": "income-tax",
+  "pages": [
+   "https://nbr.gov.bd/regulations/rules/income-tax-rules/eng",
+   "https://nbr.gov.bd/regulations/rules/income-tax-rules/ban"
+  ],
+  "records": 4
+ },
+ {
+  "register": "regulations/rules/customs-rules",
+  "type": "rule",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/regulations/rules/customs-rules/eng",
+   "https://nbr.gov.bd/regulations/rules/customs-rules/ban"
+  ],
+  "records": 12
+ },
+ {
+  "register": "regulations/rules/excise-rules",
+  "type": "rule",
+  "wing": "excise",
+  "pages": [
+   "https://nbr.gov.bd/regulations/rules/excise-rules/eng",
+   "https://nbr.gov.bd/regulations/rules/excise-rules/ban"
+  ],
+  "records": 0
+ },
+ {
+  "register": "regulations/rules/other-relevant-rules",
+  "type": "rule",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/regulations/rules/other-relevant-rules/eng",
+   "https://nbr.gov.bd/regulations/rules/other-relevant-rules/ban"
+  ],
+  "records": 0
+ },
+ {
+  "register": "information-library/baggage-rules",
+  "type": "baggage",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/information-library/baggage-rules/eng",
+   "https://nbr.gov.bd/information-library/baggage-rules/ban"
+  ],
+  "records": 21
+ },
+ {
+  "register": "regulations/sros/vat-sros",
+  "type": "sro",
+  "wing": "vat",
+  "pages": [
+   "https://nbr.gov.bd/regulations/sros/vat-sros/eng",
+   "https://nbr.gov.bd/regulations/sros/vat-sros/ban"
+  ],
+  "records": 40
+ },
+ {
+  "register": "regulations/sros/income-tax-sros",
+  "type": "sro",
+  "wing": "income-tax",
+  "pages": [
+   "https://nbr.gov.bd/regulations/sros/income-tax-sros/eng",
+   "https://nbr.gov.bd/regulations/sros/income-tax-sros/ban"
+  ],
+  "records": 40
+ },
+ {
+  "register": "regulations/sros/customs-sros",
+  "type": "sro",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/regulations/sros/customs-sros/eng",
+   "https://nbr.gov.bd/regulations/sros/customs-sros/ban"
+  ],
+  "records": 40
+ },
+ {
+  "register": "regulations/sros/excise-sros",
+  "type": "sro",
+  "wing": "excise",
+  "pages": [
+   "https://nbr.gov.bd/regulations/sros/excise-sros/eng",
+   "https://nbr.gov.bd/regulations/sros/excise-sros/ban"
+  ],
+  "records": 10
+ },
+ {
+  "register": "regulations/sros/other-relevant-sros",
+  "type": "sro",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/regulations/sros/other-relevant-sros/eng",
+   "https://nbr.gov.bd/regulations/sros/other-relevant-sros/ban"
+  ],
+  "records": 0
+ },
+ {
+  "register": "regulations/gos/vat-gos",
+  "type": "go",
+  "wing": "vat",
+  "pages": [
+   "https://nbr.gov.bd/regulations/gos/vat-gos/eng",
+   "https://nbr.gov.bd/regulations/gos/vat-gos/ban"
+  ],
+  "records": 40
+ },
+ {
+  "register": "regulations/gos/income-tax-gos",
+  "type": "go",
+  "wing": "income-tax",
+  "pages": [
+   "https://nbr.gov.bd/regulations/gos/income-tax-gos/eng",
+   "https://nbr.gov.bd/regulations/gos/income-tax-gos/ban"
+  ],
+  "records": 8
+ },
+ {
+  "register": "regulations/gos/customs-gos",
+  "type": "go",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/regulations/gos/customs-gos/eng",
+   "https://nbr.gov.bd/regulations/gos/customs-gos/ban"
+  ],
+  "records": 30
+ },
+ {
+  "register": "regulations/gos/excise-gos",
+  "type": "go",
+  "wing": "excise",
+  "pages": [
+   "https://nbr.gov.bd/regulations/gos/excise-gos/eng",
+   "https://nbr.gov.bd/regulations/gos/excise-gos/ban"
+  ],
+  "records": 4
+ },
+ {
+  "register": "information-library/ARBD",
+  "type": "ruling",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/information-library/ARBD/eng",
+   "https://nbr.gov.bd/information-library/ARBD/ban"
+  ],
+  "records": 22
+ },
+ {
+  "register": "information-library/BEBD",
+  "type": "bond",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/information-library/BEBD/eng",
+   "https://nbr.gov.bd/information-library/BEBD/ban"
+  ],
+  "records": 102
+ },
+ {
+  "register": "form/vat/vat-1991",
+  "type": "form",
+  "wing": "vat",
+  "pages": [
+   "https://nbr.gov.bd/form/vat/vat-1991/eng",
+   "https://nbr.gov.bd/form/vat/vat-1991/ban"
+  ],
+  "records": 40
+ },
+ {
+  "register": "form/vat/vat-2012",
+  "type": "form",
+  "wing": "vat",
+  "pages": [
+   "https://nbr.gov.bd/form/vat/vat-2012/eng",
+   "https://nbr.gov.bd/form/vat/vat-2012/ban"
+  ],
+  "records": 11
+ },
+ {
+  "register": "form/income-tax",
+  "type": "form",
+  "wing": "income-tax",
+  "pages": [
+   "https://nbr.gov.bd/form/income-tax/eng",
+   "https://nbr.gov.bd/form/income-tax/ban"
+  ],
+  "records": 76
+ },
+ {
+  "register": "form/other-relevant-forms",
+  "type": "form",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/form/other-relevant-forms/eng",
+   "https://nbr.gov.bd/form/other-relevant-forms/ban"
+  ],
+  "records": 25
+ },
+ {
+  "register": "publications/all-publication",
+  "type": "publication",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/publications/all-publication/eng",
+   "https://nbr.gov.bd/publications/all-publication/ban"
+  ],
+  "records": 17
+ },
+ {
+  "register": "publications/vat",
+  "type": "publication",
+  "wing": "vat",
+  "pages": [
+   "https://nbr.gov.bd/publications/vat/eng",
+   "https://nbr.gov.bd/publications/vat/ban"
+  ],
+  "records": 10
+ },
+ {
+  "register": "publications/income-tax",
+  "type": "publication",
+  "wing": "income-tax",
+  "pages": [
+   "https://nbr.gov.bd/publications/income-tax/eng",
+   "https://nbr.gov.bd/publications/income-tax/ban"
+  ],
+  "records": 10
+ },
+ {
+  "register": "publications/customs",
+  "type": "publication",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/publications/customs/eng",
+   "https://nbr.gov.bd/publications/customs/ban"
+  ],
+  "records": 10
+ },
+ {
+  "register": "publications/general",
+  "type": "publication",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/publications/general/eng",
+   "https://nbr.gov.bd/publications/general/ban"
+  ],
+  "records": 10
+ },
+ {
+  "register": "publications/research-statistics",
+  "type": "statistics",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/publications/research-statistics/eng",
+   "https://nbr.gov.bd/publications/research-statistics/ban"
+  ],
+  "records": 10
+ },
+ {
+  "register": "information-library/double-taxation-avoidance-agreement",
+  "type": "treaty",
+  "wing": "income-tax",
+  "pages": [
+   "https://nbr.gov.bd/information-library/double-taxation-avoidance-agreement/eng"
+  ],
+  "records": 43
+ },
+ {
+  "register": "information-library/survey-reports",
+  "type": "publication",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/information-library/survey-reports/eng"
+  ],
+  "records": 0
+ },
+ {
+  "register": "information-library/airport-customs",
+  "type": "publication",
+  "wing": "customs",
+  "pages": [
+   "https://nbr.gov.bd/information-library/airport-customs/eng"
+  ],
+  "records": 0
+ },
+ {
+  "register": "information-library/adr-content",
+  "type": "publication",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/information-library/adr-content/eng"
+  ],
+  "records": 9
+ },
+ {
+  "register": "information-library/cconbr",
+  "type": "charter",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/information-library/cconbr/eng"
+  ],
+  "records": 20
+ },
+ {
+  "register": "information-library/citizen-charters/1",
+  "type": "charter",
+  "wing": "general",
+  "pages": [
+   "https://nbr.gov.bd/information-library/citizen-charters/1/eng"
+  ],
+  "records": 11
+ },
+ {
+  "register": "taxtypes/income-tax/income-tax-paripatra",
+  "type": "paripatra",
+  "wing": "income-tax",
+  "records": 20
+ }
+]

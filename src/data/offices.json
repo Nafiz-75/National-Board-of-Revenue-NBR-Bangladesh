@@ -1,0 +1,1614 @@
+[
+{
+"id": "a7d39c6b03",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Dhaka (South)"
+},
+"website": "http://cevdsc.gov.bd/",
+"facebook": "https://www.facebook.com/profile.php?id=100035482907484",
+"phone": "02-48315459"
+},
+{
+"id": "41442737d5",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Dhaka (North)"
+},
+"website": "http://dknvat.gov.bd/",
+"facebook": "https://www.facebook.com/dhakanorthvat",
+"phone": "02-48958115"
+},
+{
+"id": "b17d7558f4",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Dhaka (West)"
+},
+"website": "http://www.vatdhakawest.gov.bd/",
+"facebook": "https://www.facebook.com/Customs-Excise-VAT-Commissionerate-Dhaka-West-Dhaka-925815747807467",
+"phone": "02-41002659"
+},
+{
+"id": "0a2818ee6b",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Dhaka (East)"
+},
+"website": "http://www.vatdhkeast.gov.bd",
+"facebook": "https://www.facebook.com/vatdhakaeast/",
+"phone": "+8802223390184"
+},
+{
+"id": "4a07fb6264",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Large Taxpayers Unit, Value Added Tax, Dhaka"
+},
+"website": "http://www.ltuvat.gov.bd",
+"facebook": "https://www.facebook.com/ltuvat/",
+"phone": "02-222217690"
+},
+{
+"id": "1c0d2403d5",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Chattogram"
+},
+"website": "http://chittagongvat.gov.bd/",
+"facebook": "https://www.facebook.com/Customs-Excise-VAT-Commissionerate-Chittagong-316982928433111",
+"phone": "02333322037"
+},
+{
+"id": "2998a00960",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Rajshahi"
+},
+"website": "http://www.cevrajshahi.gov.bd",
+"facebook": "https://www.facebook.com/cevrajshahi",
+"phone": "02 588801105"
+},
+{
+"id": "dea732d95a",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Jashore"
+},
+"website": "http://www.jessorecustoms.gov.bd",
+"facebook": "https://www.facebook.com/jessorecustoms",
+"phone": "024777-61385"
+},
+{
+"id": "a381cfcdab",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Rangpur"
+},
+"website": "http://www.rangpurvat.gov.bd",
+"facebook": "https://www.facebook.com/CEV.Rangpur",
+"phone": "02589964111"
+},
+{
+"id": "488989e9c7",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Cumilla"
+},
+"website": "http://www.cevccomilla.gov.bd",
+"facebook": "https://www.facebook.com/Customs-Excise-VAT-Commissionerate-Comilla",
+"phone": "02-334448101"
+},
+{
+"id": "0d53dbb8d8",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Sylhet"
+},
+"website": "https://customs.sylhetdiv.gov.bd/",
+"facebook": "https://www.facebook.com/groups/170087829992016",
+"phone": "02996635357"
+},
+{
+"id": "8eb6fdf228",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Khulna"
+},
+"website": "https://customs.khulna.gov.bd/",
+"facebook": "https://www.facebook.com/Customs-Excise-VAT-Commissionerate-Khulna-103258057867557",
+"phone": "041-762732"
+},
+{
+"id": "d83debe25c",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Narayanganj"
+},
+"website": "https://customs.narayanganj.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "746b9e9c83",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Gazipur"
+},
+"website": "https://www.gazipurvat.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "e908ac580e",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Barishal"
+},
+"website": "https://cevcbarishal.gov.bd",
+"facebook": "",
+"phone": "02-478831262"
+},
+{
+"id": "ae0699730c",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Mymensingh"
+},
+"website": "https://mymensinghvat.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "b853bde67c",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Appeal Commissionerate, Dhaka-1"
+},
+"website": "http://ceva1.gov.bd",
+"facebook": "https://www.facebook.com/p/Customs-Excise-Vat-Appeal-Commissionarate-Dhaka-1-100069379892075/",
+"phone": "02-9333147"
+},
+{
+"id": "0fe4132a25",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Appeal Commissionerate, Dhaka-2"
+},
+"website": "http://www.cevappealdhaka2.gov.bd/ ",
+"facebook": "https://www.facebook.com/cevappeal.dhaka.1",
+"phone": "02-222217680"
+},
+{
+"id": "3b6aa1f0b9",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Appeal Commissionerate, Chattogram"
+},
+"website": "http://www.cevappealctg.gov.bd/",
+"facebook": "https://www.facebook.com/CustomsAppealChittagong",
+"phone": "031-721184"
+},
+{
+"id": "a0ffe9e0fc",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Appeal Commissionerate, Khulna"
+},
+"website": "https://cevappealkhulna.gov.bd/",
+"facebook": "https://www.facebook.com/CustomsExcise-VAT-Appeal-CommissionerateKhulna-103364124988200",
+"phone": "041-2850793"
+},
+{
+"id": "d37bebfe45",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Duty Exemption and Drawback Office (DEDO)"
+},
+"website": "http://www.dedo.gov.bd/",
+"facebook": "",
+"phone": "88-02-41052294"
+},
+{
+"id": "4feb4498c6",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Audit, Intelligence & Investigation Directorate, Value Added Tax, Dhaka"
+},
+"website": "http://vatintelligence.gov.bd/",
+"facebook": "https://www.facebook.com/vatintelligencebd/",
+"phone": "02-41030553"
+},
+{
+"id": "33e81d6414",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise and VAT Training Academy"
+},
+"website": "http://cevta.gov.bd/",
+"facebook": "",
+"phone": "+8802-333380241"
+},
+{
+"id": "db6536a46b",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs, Excise & VAT Commissionerate, Cox's Bazar"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "d3105e2410",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Economic Zone Commissionerate, Dhaka"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "25eb2bdb1f",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Economic Zone Commissionerate, Chattogram"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "3e3a556d80",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Large Taxpayer Unit, Dhaka"
+},
+"website": "https://ltu.gov.bd/",
+"facebook": "https://www.facebook.com/ltutax/",
+"phone": "02-58316366"
+},
+{
+"id": "f9dfb88855",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-1, Dhaka"
+},
+"website": "https://taxeszone1.dhaka.gov.bd",
+"facebook": "https://www.facebook.com/Taxes-Zone-1-Dhaka-266657080515168/",
+"phone": "+88 02-48314378"
+},
+{
+"id": "fcce77f64d",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-2, Dhaka"
+},
+"website": "https://taxeszone2.gov.bd",
+"facebook": "https://www.facebook.com/taxeszone2dhaka",
+"phone": "02-58311195"
+},
+{
+"id": "5981046ddc",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-3, Dhaka"
+},
+"website": "http://taxeszone3dhaka.gov.bd/",
+"facebook": "https://www.facebook.com/taxeszone3dhaka/",
+"phone": "02-41031515"
+},
+{
+"id": "9e3303b75b",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-4, Dhaka"
+},
+"website": "http://www.taxeszone4dhaka.gov.bd",
+"facebook": "",
+"phone": "02-5831 6482"
+},
+{
+"id": "9b6559706f",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-5, Dhaka"
+},
+"website": "http://www.taxeszone5dhaka.gov.bd",
+"facebook": "",
+"phone": "222226364"
+},
+{
+"id": "7c5773b8e7",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-6, Dhaka"
+},
+"website": "http://www.taxeszone6.gov.bd/",
+"facebook": "https://www.facebook.com/taxeszone6dhaka",
+"phone": "02-55112405"
+},
+{
+"id": "d09ef3085d",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-7, Dhaka"
+},
+"website": "https://taxeszone7dhaka.gov.bd/",
+"facebook": "https://www.facebook.com/Taxeszone7Dhaka",
+"phone": "02-9362704"
+},
+{
+"id": "1c3984aea8",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-8, Dhaka"
+},
+"website": "https://taxeszone8dhaka.gov.bd/",
+"facebook": "https://www.facebook.com/TaxesZoneEightDhaka/",
+"phone": "02-9571616"
+},
+{
+"id": "5a22a1a6e6",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-9, Dhaka"
+},
+"website": "http://www.taxeszone9dhaka.gov.bd/",
+"facebook": "https://www.facebook.com/profile.php?id=100009818649856",
+"phone": "02-48963770"
+},
+{
+"id": "ed4ac81765",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-10, Dhaka"
+},
+"website": "https://taxeszone10.dhaka.gov.bd",
+"facebook": "",
+"phone": "02-41031803"
+},
+{
+"id": "288221e9a8",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-11, Dhaka"
+},
+"website": "https://taxeszone11dhaka.gov.bd",
+"facebook": "",
+"phone": "+88-02-223388087"
+},
+{
+"id": "23188d0f87",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-12, Dhaka"
+},
+"website": "https://taxeszone12dhaka.gov.bd",
+"facebook": "https://www.facebook.com/taxeszone12dhaka/",
+"phone": "02-223381698"
+},
+{
+"id": "d1a3af6f80",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-13, Dhaka"
+},
+"website": "https://taxeszone13dhaka.gov.bd",
+"facebook": "https://www.facebook.com/Taxes-Zone-13-Dhaka-105871751419420",
+"phone": "02-223358622"
+},
+{
+"id": "dfea2ffa49",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-14, Dhaka"
+},
+"website": "https://taxeszone14.dhaka.gov.bd",
+"facebook": "https://www.facebook.com/Taxes-Zone-14-Dhaka-100322791904166",
+"phone": "+88-02-9513260"
+},
+{
+"id": "da7293da3d",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-15, Dhaka"
+},
+"website": "http://taxeszone15.dhaka.gov.bd",
+"facebook": "https://www.facebook.com/zone15.dhaka",
+"phone": "02-49338055"
+},
+{
+"id": "398986bde7",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-16, Dhaka"
+},
+"website": "https://taxeszone16dhaka.gov.bd",
+"facebook": "",
+"phone": "02-226665710"
+},
+{
+"id": "f0d8bf3177",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-17, Dhaka"
+},
+"website": "https://taxeszone17.gov.bd",
+"facebook": "",
+"phone": "02-226640165"
+},
+{
+"id": "146e75a2a8",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-18, Dhaka"
+},
+"website": "https://taxeszone18dhaka.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "88e34e5dd1",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-19, Dhaka"
+},
+"website": "https://taxeszone19.dhaka.gov.bd",
+"facebook": "",
+"phone": "02-26640260"
+},
+{
+"id": "facd284887",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-20, Dhaka"
+},
+"website": "https://taxeszone20dhaka.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "1775fca447",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-21, Dhaka"
+},
+"website": "https://taxzone21dhaka.gov.bd  ",
+"facebook": "",
+"phone": "02-226640436"
+},
+{
+"id": "87715d4fff",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-22, Dhaka"
+},
+"website": "https://taxeszone22dhaka.gov.bd",
+"facebook": "",
+"phone": "02-2224471255"
+},
+{
+"id": "2c14ee9984",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-23, Dhaka"
+},
+"website": "https://taxeszone23dhaka.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "2878a141e8",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-24, Dhaka"
+},
+"website": "https://taxeszone24dhaka.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "052acc632a",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-25, Dhaka"
+},
+"website": "https://taxeszone25dhaka.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "681efd655b",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-1, Chattogram"
+},
+"website": "https://taxzone1.chattogram.gov.bd",
+"facebook": "https://www.facebook.com/taxctg1",
+"phone": "02333315190"
+},
+{
+"id": "f789a14504",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-2, Chattogram"
+},
+"website": "https://tax2.chittagongdiv.gov.bd",
+"facebook": "https://www.facebook.com/TaxesZone2Chittagong",
+"phone": "02-333310840"
+},
+{
+"id": "8654ed1324",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-3, Chattogram"
+},
+"website": "https://taxeszone3ctg.gov.bd",
+"facebook": "https://www.facebook.com/taxeszone3ctg",
+"phone": "+88-02-333325897"
+},
+{
+"id": "ae3b675613",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-4, Chattogram"
+},
+"website": "http://www.taxeszone4ctg.gov.bd",
+"facebook": "https://www.facebook.com/tax4ctg/",
+"phone": "031-727775"
+},
+{
+"id": "f8f8b8824a",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-5, Chattogram"
+},
+"website": "https://taxeszone5.chittagong.gov.bd  ",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "5fbf8aeb42",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone-6, Chattogram"
+},
+"website": "https://tax6.chattogram.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "897012ea0a",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Cox'sbazar"
+},
+"website": "https://taxeszonecoxsbazar.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "24b533908c",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Khulna"
+},
+"website": "http://taxeszone-khulna.com/",
+"facebook": "https://www.facebook.com/taxkhulna/",
+"phone": "024-77700669"
+},
+{
+"id": "10bd6d0118",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Rajshahi"
+},
+"website": "http://tax.rajshahi.gov.bd/ ",
+"facebook": "",
+"phone": "0247-812320"
+},
+{
+"id": "f23e61b223",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Rangpur"
+},
+"website": "https://tzr.gov.bd",
+"facebook": "https://www.facebook.com/TaxesRangpurZone",
+"phone": "0258-9962204"
+},
+{
+"id": "f9b712f1fe",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Barishal"
+},
+"website": "http://tax.barisal.gov.bd/  ",
+"facebook": "",
+"phone": "0431-2177788"
+},
+{
+"id": "bfb5cb3260",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Sylhet"
+},
+"website": "http://www.taxeszonesylhet.gov.bd",
+"facebook": "https://www.facebook.com/Taxes-Zone-Sylhet-1586971588272023",
+"phone": "0821-718604"
+},
+{
+"id": "96001b672f",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Narayanganj"
+},
+"website": "https://www.taxeszone-narayanganj.gov.bd/",
+"facebook": "",
+"phone": "02-47650169"
+},
+{
+"id": "f03921e57e",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Gazipur"
+},
+"website": "https://taxeszonegazipur.gov.bd",
+"facebook": "https://www.facebook.com/ctgazipur",
+"phone": "02-224424221"
+},
+{
+"id": "fc56642813",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Cumilla"
+},
+"website": "https://tax.comilla.gov.bd",
+"facebook": "https://www.facebook.com/Taxes-Zone-Cumilla-404453699763131",
+"phone": "02334402670"
+},
+{
+"id": "5ffb6594a1",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Mymensingh"
+},
+"website": "http://www.taxzonemymensingh.gov.bd",
+"facebook": "https://www.facebook.com/Taxeszone-Mymensingh-1195832280438589",
+"phone": "02996666124"
+},
+{
+"id": "6f1f9c16dc",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Bogura"
+},
+"website": "http://tax.bogra.gov.bd/ ",
+"facebook": "https://www.facebook.com/profile.php?id=100058028033871",
+"phone": "051-61758"
+},
+{
+"id": "46e8b102ce",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Noakhali"
+},
+"website": "https://tax.noakhali.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "c907cb8b33",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Faridpur"
+},
+"website": "https://taxeszonefaridpur.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "bc9f686484",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Jashore"
+},
+"website": "https://taxeszonejashore.gov.bd",
+"facebook": "",
+"phone": "02-477761215"
+},
+{
+"id": "3850fc3b07",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Dinajpur"
+},
+"website": "https://taxeszonedinajpur.gov.bd",
+"facebook": "",
+"phone": "+88-02-58881746"
+},
+{
+"id": "8b9a37eb57",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Narsingdi"
+},
+"website": "https://taxeszonenarsingdi.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "869f54123e",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Kushtia"
+},
+"website": "https://taxeszonekushtia.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "6585da1069",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Zone, Pabna"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "ea13f6b984",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone-1, Dhaka"
+},
+"website": "http://taxappealzone1dhaka.gov.bd/",
+"facebook": "",
+"phone": "02-58314368"
+},
+{
+"id": "230c91e265",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone-2, Dhaka"
+},
+"website": "https://taxappealzone2dhaka.gov.bd",
+"facebook": "https://www.facebook.com/Tax-appeal-Zone-02-Dhaka-841681075996893",
+"phone": "02-222218022"
+},
+{
+"id": "64f1659396",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone-3, Dhaka"
+},
+"website": "https://taxappealzone3dhaka.gov.bd",
+"facebook": "",
+"phone": "02-222218040"
+},
+{
+"id": "9792956e2c",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone-4, Dhaka"
+},
+"website": "https://taxappealzone4dhaka.gov.bd",
+"facebook": "https://www.facebook.com/profile.php?id=100086394280214",
+"phone": "02-222217954"
+},
+{
+"id": "5641fb096f",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone-5, Dhaka"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "5e17750150",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone-6, Dhaka"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "37e04cf920",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone, Chattogram"
+},
+"website": "https://www.taxappealctg.gov.bd/",
+"facebook": "https://www.facebook.com/Tax-Appeal-Zone-Chittagong-163595410887959",
+"phone": "02-333330217"
+},
+{
+"id": "2884d30827",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone-2, Chattogram"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "5a57e63d10",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone, Rajshashi"
+},
+"website": "http://www.taxappealrajshahi.gov.bd",
+"facebook": "https://www.facebook.com/taxesappealzonerajshahi",
+"phone": "0721-776010"
+},
+{
+"id": "a60e8894a2",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone, Khulna"
+},
+"website": "https://taxappealkhulna.gov.bd/",
+"facebook": "https://www.facebook.com/tax.appeal.56",
+"phone": "041-761954"
+},
+{
+"id": "6936eff5a7",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appeal Zone, Rangpur"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "cf8a541152",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Taxes Appellate Tribunal"
+},
+"website": "http://tat.gov.bd/",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "dbfc371d2b",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "BCS (Tax) Academy"
+},
+"website": "https://bcstaxacademy.gov.bd",
+"facebook": "https://www.facebook.com/profile.php?id=100014045628520",
+"phone": "02-41031099"
+},
+{
+"id": "b65eb19e90",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "DG Taxes Inspection"
+},
+"website": "https://taxesinspection.gov.bd",
+"facebook": "",
+"phone": "02-222217993"
+},
+{
+"id": "5829c2d98a",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Central Taxes Survey Zone"
+},
+"website": "https://taxsurvey.gov.bd",
+"facebook": "",
+"phone": "02-222217668"
+},
+{
+"id": "3f6e641ed6",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Income Tax Intelligence and Investigation Unit"
+},
+"website": "https://itiiu.portal.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "905db7c1fe",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "E-Tax Management Unit, Dhaka"
+},
+"website": "https://www.e-tax-nbr.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "f15871a7f5",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Withholding Tax Management Unit, Dhaka"
+},
+"website": "https://wtmu.gov.bd",
+"facebook": "",
+"phone": "02-41032127"
+},
+{
+"id": "ce16d48713",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "International Tax Unit"
+},
+"website": "http://itu.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "b44ce622d7",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Custom House, Dhaka"
+},
+"website": "http://www.dch.gov.bd",
+"facebook": "https://www.facebook.com/Dhaka-customs-house-494469210908737",
+"phone": "02-8901577"
+},
+{
+"id": "785d980816",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Custom House, Chattogram"
+},
+"website": "https://chc.gov.bd/",
+"facebook": "https://www.facebook.com/customhouse.ctg",
+"phone": "031-713918"
+},
+{
+"id": "c194027a69",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Custom House, Benapole"
+},
+"website": "https://benapolecustoms.portal.gov.bd/",
+"facebook": "",
+"phone": "09617884499"
+},
+{
+"id": "b39c1b8376",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Custom House, Mongla"
+},
+"website": "http://mch.portal.gov.bd/",
+"facebook": "https://www.facebook.com/MonglaCustom-House-247895805730424",
+"phone": "04662-75307"
+},
+{
+"id": "3178a38c0c",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Custom House, Pangaon"
+},
+"website": "http://www.pch.gov.bd/",
+"facebook": "https://www.facebook.com/customhousepangaon",
+"phone": "01313369130"
+},
+{
+"id": "3cef589cb8",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Custom House, Bhomra, Satkhira"
+},
+"website": "https://bhomracustoms.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "57494fbde1",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Custom House, ICD, Kamalapur"
+},
+"website": "http://chicd.gov.bd/ ",
+"facebook": "https://www.facebook.com/chicddhk",
+"phone": "02-9333843"
+},
+{
+"id": "68a3983f0e",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Custom House, ICD, Chattogram"
+},
+"website": "https://icd.chattogram.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "78c1db9591",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs Bond Commissionerate, Dhaka (North), Dhaka"
+},
+"website": "https://www.dnbc.gov.bd",
+"facebook": "",
+"phone": "02-224470882"
+},
+{
+"id": "fa6b4bc5b4",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs Bond Commissionerate, Dhaka (South), Dhaka"
+},
+"website": "http://www.cbc.gov.bd/",
+"facebook": "https://www.facebook.com/CustomsBondCommissionerateDhaka",
+"phone": "+880-2-222227000"
+},
+{
+"id": "40815007ab",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs Bond Commissionerate, Chattogram"
+},
+"website": "http://www.cbcctg.gov.bd",
+"facebook": "https://www.facebook.com/Customs-Bond-Commissionerate-Chittagong-786272594759129",
+"phone": "02-333363253"
+},
+{
+"id": "4788b0b460",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs Valuation and Internal Audit Commissionerate"
+},
+"website": "http://www.customsvaluation.gov.bd",
+"facebook": "https://www.facebook.com/Customs-Valuation-Internal-Audit-Commissionerate-Dhaka-886425641427998",
+"phone": "0249350593"
+},
+{
+"id": "03ae631e6c",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs Intillegence & Investigation Directorate"
+},
+"website": "https://ci.portal.gov.bd/",
+"facebook": "https://www.facebook.com/customs.intelligence.bd",
+"phone": "02-48316145"
+},
+{
+"id": "5cb5a776a6",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs Risk Management Commissionerate, Dhaka"
+},
+"website": "https://crmc.dhakadiv.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "8c3ffe86d5",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Bangladesh Customs Website"
+},
+"website": "https://bangladeshcustoms.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "47cf090a7e",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Asycuda World System"
+},
+"website": "https://customs.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "91eab9c217",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Minister (Customs), Brussels, Belgium"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "611037fadb",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Customs Central Chemical Laboratory Commissionerate, Dhaka"
+},
+"website": "",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "a4d2bdc5cf",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Bangladesh National Web Portal"
+},
+"website": "http://www.bangladesh.gov.bd/",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "5348b08114",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Prime Minister's Office"
+},
+"website": "http://www.pmo.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "8d12b8ee8c",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Finance Division (Ministry of Finance)"
+},
+"website": "http://www.mof.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "5437335c50",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Internal Resources Division"
+},
+"website": "https://ird.gov.bd/",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "253992d832",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Ministry of Public Administration"
+},
+"website": "http://www.mopa.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "99c1ab44bd",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "List of World Bank Debarred Firms and Individuals for Procurement"
+},
+"website": "http://web.worldbank.org",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "f594eaee90",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Supreme Court of Bangladesh"
+},
+"website": "http://www.supremecourt.gov.bd/web/",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "bfc9532850",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Bangladesh Govrnment Press (BG Press)"
+},
+"website": "http://www.dpp.gov.bd",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "cabb4e3325",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Election Commission Bangladesh"
+},
+"website": "http://www.nidw.gov.bd/",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "b416dc9b58",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Office of the Controller General of Accounts"
+},
+"website": "http://www.cga.gov.bd/",
+"facebook": "",
+"phone": ""
+},
+{
+"id": "45aa5c73f6",
+"group": {
+"en": "Field Offices of NBR",
+"bn": "এনবিআরের ফিল্ড অফিস"
+},
+"name": {
+"en": "Bangladesh Bank"
+},
+"website": "https://www.bb.org.bd/",
+"facebook": "",
+"phone": ""
+}
+]

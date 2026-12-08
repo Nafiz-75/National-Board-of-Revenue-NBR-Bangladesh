@@ -1,0 +1,78 @@
+{
+ "": {
+  "template": "T01 Home",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "services": {
+  "template": "T02 Services index",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "services/vat": {
+  "template": "T03 Category",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "services/vat/registration": {
+  "template": "T04 Service guide",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "documents": {
+  "template": "T05b Register (empty filter)",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "documents/5b3efe8de0": {
+  "template": "T06 Document detail",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "notices": {
+  "template": "T07 Notice register",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "notices/e050065b62": {
+  "template": "T08 Notice detail",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "portals": {
+  "template": "T09 Online systems",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "contact": {
+  "template": "T10 Contact & offices",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "help": {
+  "template": "T11 Help",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "about": {
+  "template": "T12 About index",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "about/mandate": {
+  "template": "T13 Info page",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "search": {
+  "template": "T14b Search (no results)",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "sitemap": {
+  "template": "T15 Site map",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "route-map": {
+  "template": "T16 Route map",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "no-such-page": {
+  "template": "T17 Not found",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "about-this-concept": {
+  "template": "T18 About concept",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ },
+ "about/policies": {
+  "template": "T19 Policies",
+  "result": "pass (10 checks: 5 widths × 2 languages, axe + overflow)"
+ }
+}

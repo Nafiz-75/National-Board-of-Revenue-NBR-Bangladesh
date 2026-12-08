@@ -1,0 +1,93 @@
+{
+ "switches": [
+  {
+   "route": "documents?type=sro&wing=customs&page=2",
+   "before": {
+    "h1": "SRO (notification)",
+    "url": "/en/documents?type=sro&wing=customs&page=2"
+   },
+   "after": {
+    "h1": "এসআরও (প্রজ্ঞাপন)",
+    "url": "/bn/documents?type=sro&wing=customs&page=2",
+    "lang": "bn"
+   },
+   "ok": true
+  },
+  {
+   "route": "services/vat/registration",
+   "before": {
+    "h1": "VAT registration or turnover-tax enlistment (BIN)",
+    "url": "/en/services/vat/registration"
+   },
+   "after": {
+    "h1": "ভ্যাট নিবন্ধন বা টার্নওভার কর তালিকাভুক্তি (বিআইএন)",
+    "url": "/bn/services/vat/registration",
+    "lang": "bn"
+   },
+   "ok": true
+  },
+  {
+   "route": "documents/5b3efe8de0",
+   "before": {
+    "h1": "Internal Container Depo and container Freight station related rules, 2026 (Amendment)",
+    "url": "/en/documents/5b3efe8de0"
+   },
+   "after": {
+    "h1": "Internal Container Depo and container Freight station related rules, 2026 (Amendment)",
+    "url": "/bn/documents/5b3efe8de0",
+    "lang": "bn"
+   },
+   "ok": true
+  },
+  {
+   "route": "search?q=%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8&type=service",
+   "before": {
+    "h1": "Results for “রিটার্ন”",
+    "url": "/en/search?q=%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8&type=service"
+   },
+   "after": {
+    "h1": "“রিটার্ন”-এর ফলাফল",
+    "url": "/bn/search?q=%E0%A6%B0%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%A8&type=service",
+    "lang": "bn"
+   },
+   "ok": true
+  },
+  {
+   "route": "notices?kind=press&year=2026",
+   "before": {
+    "h1": "Press release",
+    "url": "/en/notices?kind=press&year=2026"
+   },
+   "after": {
+    "h1": "প্রেস বিজ্ঞপ্তি",
+    "url": "/bn/notices?kind=press&year=2026",
+    "lang": "bn"
+   },
+   "ok": true
+  },
+  {
+   "route": "contact?q=Dhaka",
+   "before": {
+    "h1": "Contact and field offices",
+    "url": "/en/contact?q=Dhaka"
+   },
+   "after": {
+    "h1": "যোগাযোগ ও মাঠ অফিস",
+    "url": "/bn/contact?q=Dhaka",
+    "lang": "bn"
+   },
+   "ok": true
+  }
+ ],
+ "backForward": {
+  "filtered": "?type=sro&wing=customs&page=2",
+  "detail": "/en/documents/2aa2424564",
+  "back": {
+   "search": "?type=sro&wing=customs&page=2",
+   "typeChecked": true,
+   "wingChecked": true
+  },
+  "fwd": "/en/documents/2aa2424564",
+  "ok": true
+ }
+}

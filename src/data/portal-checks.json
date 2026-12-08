@@ -1,0 +1,1052 @@
+{
+"panel.conecta.gov.mz": {
+"status": null,
+"state": "no-response"
+},
+"nbr.portal.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"career.nbr.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"mail.nbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.facebook.com": {
+"status": 400,
+"state": "http"
+},
+"www.youtube.com": {
+"status": 200,
+"state": "ok"
+},
+"epass.nbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"pmis.nbr.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"103.165.49.38": {
+"status": null,
+"state": "no-response"
+},
+"trms.nbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"lms.nbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"103.165.49.6": {
+"status": 504,
+"state": "http"
+},
+"bcom.gov.bd": {
+"status": 404,
+"state": "http"
+},
+"etaxnbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"ticket.etaxnbr.gov.bd": {
+"status": null,
+"state": "cert-chain",
+"rechecked": true
+},
+"nsd.finance.gov.bd": {
+"status": null,
+"state": "no-response",
+"rechecked": true
+},
+"secure.incometax.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"etds.gov.bd": {
+"status": null,
+"state": "cert-chain",
+"rechecked": true
+},
+"billpay.sonalibank.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"tcc.nbr.gov.bd": {
+"status": 522,
+"state": "http",
+"rechecked": true
+},
+"bangladeshcustoms.gov.bd": {
+"status": null,
+"state": "no-response",
+"rechecked": true
+},
+"cusbond.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"sro.bdcustoms.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"customs.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"bswnbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"dgm.bdcustoms.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"auction.bdcustoms.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"vc.nbr.gov.bd": {
+"status": 522,
+"state": "http",
+"rechecked": true
+},
+"ums.nbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"vat.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"nbrelearning.gov.bd": {
+"status": null,
+"state": "dns",
+"rechecked": true
+},
+"nbr.sblesheba.com": {
+"status": 200,
+"state": "ok"
+},
+"ibas.finance.gov.bd": {
+"status": null,
+"state": "no-response",
+"rechecked": true
+},
+"cevta.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"grs.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"forms.mygov.bd": {
+"status": null,
+"state": "dns",
+"rechecked": true
+},
+"www.grs1.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"fbcci.org": {
+"status": 200,
+"state": "ok"
+},
+"www.bgmea.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.mccibd.org": {
+"status": 200,
+"state": "ok"
+},
+"mujib100.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.freevisitorcounters.com": {
+"status": 200,
+"state": "ok"
+},
+"www.bcstaxacademy.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"dtclbd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.cloudflare.com": {
+"status": 200,
+"state": "ok"
+},
+"developers.cloudflare.com": {
+"status": 200,
+"state": "ok"
+},
+"ledger.etaxnbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"mpo88.edu.pl": {
+"status": null,
+"state": "no-response"
+},
+"www.nbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.nbrelearning.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"bcc.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"cevdsc.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"dknvat.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.vatdhakawest.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.vatdhkeast.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.ltuvat.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"chittagongvat.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.cevrajshahi.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.jessorecustoms.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.rangpurvat.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.cevccomilla.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"customs.sylhetdiv.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"customs.khulna.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"customs.narayanganj.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.gazipurvat.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"cevcbarishal.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"mymensinghvat.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"ceva1.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.cevappealdhaka2.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.cevappealctg.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"cevappealkhulna.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"www.dedo.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"vatintelligence.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"ltu.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone1.dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone2.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"taxeszone3dhaka.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.taxeszone4dhaka.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.taxeszone5dhaka.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.taxeszone6.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"taxeszone7dhaka.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"taxeszone8dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.taxeszone9dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone10.dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone11dhaka.gov.bd": {
+"status": 500,
+"state": "http"
+},
+"taxeszone12dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone13dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone14.dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone15.dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone16dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone17.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"taxeszone18dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone19.dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone20dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxzone21dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone22dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone23dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone24dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone25dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxzone1.chattogram.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"tax2.chittagongdiv.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone3ctg.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.taxeszone4ctg.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone5.chittagong.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"tax6.chattogram.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszonecoxsbazar.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszone-khulna.com": {
+"status": 200,
+"state": "ok"
+},
+"tax.rajshahi.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"tzr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"tax.barisal.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.taxeszonesylhet.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.taxeszone-narayanganj.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszonegazipur.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"tax.comilla.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.taxzonemymensingh.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"tax.bogra.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"tax.noakhali.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszonefaridpur.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszonejashore.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"taxeszonedinajpur.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszonenarsingdi.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxeszonekushtia.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxappealzone1dhaka.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"taxappealzone2dhaka.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"taxappealzone3dhaka.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"taxappealzone4dhaka.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.taxappealctg.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.taxappealrajshahi.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"taxappealkhulna.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"tat.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"bcstaxacademy.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxesinspection.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"taxsurvey.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"itiiu.portal.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.e-tax-nbr.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"wtmu.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"itu.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.dch.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"chc.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"benapolecustoms.portal.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"mch.portal.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.pch.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"bhomracustoms.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"chicd.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"icd.chattogram.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.dnbc.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.cbc.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.cbcctg.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.customsvaluation.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"ci.portal.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"crmc.dhakadiv.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.bangladesh.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.pmo.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.mof.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"ird.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.mopa.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"web.worldbank.org": {
+"status": 200,
+"state": "ok"
+},
+"www.supremecourt.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.dpp.gov.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.nidw.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.cga.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.bb.org.bd": {
+"status": 200,
+"state": "ok"
+},
+"youtu.be": {
+"status": 200,
+"state": "ok"
+},
+"wa.me": {
+"status": 200,
+"state": "ok"
+},
+"www.synesisit.com.bd": {
+"status": null,
+"state": "no-response"
+},
+"nbrepayment.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"103.48.17.204": {
+"status": null,
+"state": "no-response"
+},
+"www.bangladeshcustoms.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"docs.google.com": {
+"status": 403,
+"state": "http"
+},
+"www.chc.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.sylhetcustoms-vat.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"www.uysystems.com": {
+"status": null,
+"state": "dns"
+},
+"www.dtclbd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.mediasoftbd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.allieditbd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.cursorbd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.logicsoftbd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.webnstech.net": {
+"status": 200,
+"state": "ok"
+},
+"www.southtechgroup.com": {
+"status": 200,
+"state": "ok"
+},
+"www.subrasystems.com.bd": {
+"status": null,
+"state": "dns"
+},
+"technohaven.com": {
+"status": 200,
+"state": "ok"
+},
+"www.ennoviabd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.troyeebd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.cslsoft.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.jubosoft.com": {
+"status": null,
+"state": "dns"
+},
+"www.divineit.net": {
+"status": 200,
+"state": "ok"
+},
+"www.prismvat.net": {
+"status": 200,
+"state": "ok"
+},
+"www.fctbtechnology.com": {
+"status": null,
+"state": "dns"
+},
+"www.vatman.com.bd": {
+"status": null,
+"state": "dns"
+},
+"www.atilimited.net": {
+"status": 404,
+"state": "http"
+},
+"www.csoft.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.microcodebd.com": {
+"status": null,
+"state": "no-response"
+},
+"www.opus-bd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.multibrandinfotech.com": {
+"status": 200,
+"state": "ok"
+},
+"www.arrabd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.smartvat.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"disystembd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.bracits.com": {
+"status": null,
+"state": "no-response"
+},
+"www.benchmarksoftwarebd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.rightbrainsolution.com": {
+"status": 500,
+"state": "http"
+},
+"www.nascenia.com": {
+"status": null,
+"state": "no-response"
+},
+"www.bmit.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.stmsoftware.com": {
+"status": 200,
+"state": "ok"
+},
+"www.leads.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.simecsystem.com": {
+"status": 200,
+"state": "ok"
+},
+"site.cnsbd.com": {
+"status": 200,
+"state": "ok"
+},
+"ravensystemsltd.com": {
+"status": null,
+"state": "dns"
+},
+"pridesys.com": {
+"status": 200,
+"state": "ok"
+},
+"www.skylarksoft.com": {
+"status": 200,
+"state": "ok"
+},
+"www.pakizatvl.com": {
+"status": 200,
+"state": "ok"
+},
+"www.ntsctgbd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.syntechbd.com": {
+"status": 200,
+"state": "ok"
+},
+"unipro.com.bd": {
+"status": null,
+"state": "dns"
+},
+"srl.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"ibos.io": {
+"status": 200,
+"state": "ok"
+},
+"binaryquest.com": {
+"status": 200,
+"state": "ok"
+},
+"billingmastersoftware.com": {
+"status": 200,
+"state": "ok"
+},
+"gnisbd.com": {
+"status": 200,
+"state": "ok"
+},
+"waltondigitech.com": {
+"status": 200,
+"state": "ok"
+},
+"renessainfosystems.com": {
+"status": 200,
+"state": "ok"
+},
+"mirinfosys.com": {
+"status": 200,
+"state": "ok"
+},
+"hamkoict.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"barabdonline.xyz": {
+"status": 200,
+"state": "ok"
+},
+"inflack.com": {
+"status": 200,
+"state": "ok"
+},
+"sysnova.com": {
+"status": 200,
+"state": "ok"
+},
+"nextpagetl.com": {
+"status": 200,
+"state": "ok"
+},
+"www.bopma.org": {
+"status": 200,
+"state": "ok"
+},
+"www.bkmea.com": {
+"status": 200,
+"state": "ok"
+},
+"www.bffea.net": {
+"status": 200,
+"state": "ok"
+},
+"www.bcs.org.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.basis.org.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.bapibd.com": {
+"status": 200,
+"state": "ok"
+},
+"www.biaa.org.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.baffa-bd.org": {
+"status": 200,
+"state": "ok"
+},
+"www.baci-bd.org": {
+"status": 200,
+"state": "ok"
+},
+"www.bgapmea.org": {
+"status": 200,
+"state": "ok"
+},
+"www.lfmeab.org": {
+"status": 200,
+"state": "ok"
+},
+"www.bangladeshtannersassociation.org": {
+"status": 200,
+"state": "ok"
+},
+"bfvapea.com": {
+"status": 200,
+"state": "ok"
+},
+"www.bsba.org.bd": {
+"status": null,
+"state": "dns"
+},
+"www.bjmc.gov.bd": {
+"status": null,
+"state": "no-response"
+},
+"www.juteyarn-bjsa.org": {
+"status": 200,
+"state": "ok"
+},
+"bja.com.bd": {
+"status": 200,
+"state": "ok"
+},
+"bpgmea.org.bd": {
+"status": 404,
+"state": "http"
+},
+"www.aaab.org.bd": {
+"status": null,
+"state": "dns"
+},
+"www.ahcab.net": {
+"status": 200,
+"state": "ok"
+},
+"atab.org.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.toab.org": {
+"status": 200,
+"state": "ok"
+},
+"www.tdab.org.bd": {
+"status": null,
+"state": "dns"
+},
+"www.hrexport-baira.org": {
+"status": 200,
+"state": "ok"
+},
+"bafeda.org.bd": {
+"status": 200,
+"state": "ok"
+},
+"www.bia-bd.org": {
+"status": null,
+"state": "dns"
+},
+"www.shrimpfoundation.org": {
+"status": 200,
+"state": "ok"
+},
+"www.bmss-bd.org": {
+"status": 200,
+"state": "ok"
+},
+"www.weab.org": {
+"status": 200,
+"state": "ok"
+},
+"www.printfriendly.com": {
+"status": 403,
+"state": "http"
+},
+"www.hmrc.gov.uk": {
+"status": 200,
+"state": "ok"
+},
+"exam.nbr.gov.bd": {
+"status": null,
+"state": "dns"
+},
+"192.254.232.149": {
+"status": 200,
+"state": "ok"
+},
+"nbr.gov.bd": {
+"status": 200,
+"state": "ok",
+"rechecked": true
+}
+}

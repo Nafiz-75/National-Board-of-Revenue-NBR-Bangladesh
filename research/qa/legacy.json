@@ -1,0 +1,1602 @@
+[
+ {
+  "old": "https://nbr.gov.bd/",
+  "at": "/en",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/bn",
+  "at": "/bn",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/en",
+  "at": "/en",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/ban",
+  "at": "/bn/",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/all-faq/eng",
+  "at": "/en/help",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/nbr-officers-list/eng",
+  "at": "/en/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/vision-mission/eng",
+  "at": "/en/about/mandate",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/work-distribution/eng",
+  "at": "/en/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/useful-link/eng",
+  "at": "/en/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/about-us/eng",
+  "at": "/en/about/mandate",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/organogram/eng",
+  "at": "/en/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/finance-minister-profile/eng",
+  "at": "/en/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/chairman-profile/eng",
+  "at": "/en/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/finance-minister-message/eng",
+  "at": "/en/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/chairman-message/eng",
+  "at": "/en/about/mandate",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/honor-board/eng",
+  "at": "/en/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/photo-album/eng",
+  "at": "/en/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/video-gallery/eng",
+  "at": "/en/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/e-services/vatcalculator/eng",
+  "at": "/en/portals#vat-calculator",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/finance-acts/eng",
+  "at": "/en/documents?type=act&wing=general&q=finance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/vat-acts/eng",
+  "at": "/en/documents?type=act&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/customs-acts/eng",
+  "at": "/en/documents?type=act&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/income-tax-acts/eng",
+  "at": "/en/documents?type=act&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/excise-acts/eng",
+  "at": "/en/documents?type=act&wing=excise",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/administrative-acts/eng",
+  "at": "/en/documents?type=act&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/other-relevant-acts/eng",
+  "at": "/en/documents?type=act&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/baggage-rules/eng",
+  "at": "/en/services/travel/baggage-rules",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/vat-rules/eng",
+  "at": "/en/documents?type=rule&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/income-tax-rules/eng",
+  "at": "/en/documents?type=rule&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/customs-rules/eng",
+  "at": "/en/documents?type=rule&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/excise-rules/eng",
+  "at": "/en/documents?type=rule&wing=excise",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/other-relevant-rules/eng",
+  "at": "/en/documents?type=rule&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/vat-sros/eng",
+  "at": "/en/documents?type=sro&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/income-tax-sros/eng",
+  "at": "/en/documents?type=sro&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/customs-sros/eng",
+  "at": "/en/documents?type=sro&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/excise-sros/eng",
+  "at": "/en/documents?type=sro&wing=excise",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/other-relevant-sros/eng",
+  "at": "/en/documents?type=sro&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/gos/vat-gos/eng",
+  "at": "/en/documents?type=go&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/gos/income-tax-gos/eng",
+  "at": "/en/documents?type=go&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/gos/customs-gos/eng",
+  "at": "/en/documents?type=go&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/gos/excise-gos/eng",
+  "at": "/en/documents?type=go&wing=excise",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/ARBD/eng",
+  "at": "/en/documents?type=ruling",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/BEBD/eng",
+  "at": "/en/documents?type=bond",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/policy/eng",
+  "at": "/en/documents?q=policy",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/e-return-training/eng",
+  "at": "/en/about/careers",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/vat/vat-1991/eng",
+  "at": "/en/documents?type=form&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/vat/vat-2012/eng",
+  "at": "/en/documents?type=form&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/income-tax/eng",
+  "at": "/en/documents?type=form&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/other-relevant-forms/eng",
+  "at": "/en/documents?type=form&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/vat-eservices/eng",
+  "at": "/en/services/vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/faq/vat-faq/eng",
+  "at": "/en/help#faq",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/vat-stratigic-statment/eng",
+  "at": "/en/documents?wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/vat-compliance-guides/eng",
+  "at": "/en/documents?wing=vat&type=publication",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/vat-appeal/eng",
+  "at": "/en/services/help/complaints",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/faq/customs-faq/eng",
+  "at": "/en/help#faq",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/customs-appeal/eng",
+  "at": "/en/services/help/complaints",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/surcharge/eng",
+  "at": "/en/documents?q=surcharge",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/income-tax/income-tax-paripatra/eng",
+  "at": "/en/documents?type=paripatra",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/faq/income-tax-faq/eng",
+  "at": "/en/help#faq",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/income-tax-appeal/eng",
+  "at": "/en/services/help/complaints",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtype/tariff-schedule/eng",
+  "at": "/en/about/budget",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/budget/budget/eng",
+  "at": "/en/about/budget",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/cmid/eng",
+  "at": "/en/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/bmap/eng",
+  "at": "/en/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/new-nsw/eng",
+  "at": "/en/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/vat/eng",
+  "at": "/en/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/vat/eng",
+  "at": "/en/documents?type=publication&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/income-tax/eng",
+  "at": "/en/documents?type=publication&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/customs/eng",
+  "at": "/en/documents?type=publication&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/general/eng",
+  "at": "/en/documents?type=publication&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/research-statistics/eng",
+  "at": "/en/documents?type=statistics",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/all-publication/eng",
+  "at": "/en/documents?type=publication",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd//frontend_controllers/efd_controller/index/eng",
+  "at": "/en/about/efdms",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eng",
+  "at": "/en/",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/all-faq/ban",
+  "at": "/bn/help",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/nbr-officers-list/ban",
+  "at": "/bn/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/vision-mission/ban",
+  "at": "/bn/about/mandate",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/work-distribution/ban",
+  "at": "/bn/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/about-us/ban",
+  "at": "/bn/about/mandate",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/organogram/ban",
+  "at": "/bn/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/finance-minister-profile/ban",
+  "at": "/bn/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/chairman-profile/ban",
+  "at": "/bn/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/finance-minister-message/ban",
+  "at": "/bn/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/chairman-message/ban",
+  "at": "/bn/about/mandate",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/honor-board/ban",
+  "at": "/bn/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/photo-album/ban",
+  "at": "/bn/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/video-gallery/ban",
+  "at": "/bn/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/e-services/vatcalculator/ban",
+  "at": "/bn/portals#vat-calculator",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/finance-acts/ban",
+  "at": "/bn/documents?type=act&wing=general&q=finance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/vat-acts/ban",
+  "at": "/bn/documents?type=act&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/customs-acts/ban",
+  "at": "/bn/documents?type=act&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/income-tax-acts/ban",
+  "at": "/bn/documents?type=act&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/excise-acts/ban",
+  "at": "/bn/documents?type=act&wing=excise",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/administrative-acts/ban",
+  "at": "/bn/documents?type=act&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/acts/other-relevant-acts/ban",
+  "at": "/bn/documents?type=act&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/baggage-rules/ban",
+  "at": "/bn/services/travel/baggage-rules",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/vat-rules/ban",
+  "at": "/bn/documents?type=rule&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/income-tax-rules/ban",
+  "at": "/bn/documents?type=rule&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/customs-rules/ban",
+  "at": "/bn/documents?type=rule&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/excise-rules/ban",
+  "at": "/bn/documents?type=rule&wing=excise",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/rules/other-relevant-rules/ban",
+  "at": "/bn/documents?type=rule&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/vat-sros/ban",
+  "at": "/bn/documents?type=sro&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/income-tax-sros/ban",
+  "at": "/bn/documents?type=sro&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/customs-sros/ban",
+  "at": "/bn/documents?type=sro&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/excise-sros/ban",
+  "at": "/bn/documents?type=sro&wing=excise",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/sros/other-relevant-sros/ban",
+  "at": "/bn/documents?type=sro&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/gos/vat-gos/ban",
+  "at": "/bn/documents?type=go&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/gos/income-tax-gos/ban",
+  "at": "/bn/documents?type=go&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/gos/customs-gos/ban",
+  "at": "/bn/documents?type=go&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/gos/excise-gos/ban",
+  "at": "/bn/documents?type=go&wing=excise",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/regulations/policy/ban",
+  "at": "/bn/documents?q=policy",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/e-return-training/ban",
+  "at": "/bn/about/careers",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/vat/vat-1991/ban",
+  "at": "/bn/documents?type=form&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/vat/vat-2012/ban",
+  "at": "/bn/documents?type=form&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/income-tax/ban",
+  "at": "/bn/documents?type=form&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/form/other-relevant-forms/ban",
+  "at": "/bn/documents?type=form&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/vat-eservices/ban",
+  "at": "/bn/services/vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/faq/vat-faq/ban",
+  "at": "/bn/help#faq",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/vat-stratigic-statment/ban",
+  "at": "/bn/documents?wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/vat-compliance-guides/ban",
+  "at": "/bn/documents?wing=vat&type=publication",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/vat-appeal/ban",
+  "at": "/bn/services/help/complaints",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/faq/customs-faq/ban",
+  "at": "/bn/help#faq",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/customs-appeal/ban",
+  "at": "/bn/services/help/complaints",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/surcharge/ban",
+  "at": "/bn/documents?q=surcharge",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/income-tax/income-tax-paripatra/ban",
+  "at": "/bn/documents?type=paripatra",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/faq/income-tax-faq/ban",
+  "at": "/bn/help#faq",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtypes/income-tax-appeal/ban",
+  "at": "/bn/services/help/complaints",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/taxtype/tariff-schedule/ban",
+  "at": "/bn/about/budget",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/budget/budget/ban",
+  "at": "/bn/about/budget",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/cmid/ban",
+  "at": "/bn/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/bmap/ban",
+  "at": "/bn/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/vat/ban",
+  "at": "/bn/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/vat/ban",
+  "at": "/bn/documents?type=publication&wing=vat",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/income-tax/ban",
+  "at": "/bn/documents?type=publication&wing=income-tax",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/customs/ban",
+  "at": "/bn/documents?type=publication&wing=customs",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/general/ban",
+  "at": "/bn/documents?type=publication&wing=general",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/research-statistics/ban",
+  "at": "/bn/documents?type=statistics",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/publications/all-publication/ban",
+  "at": "/bn/documents?type=publication",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/all-faq/e-services/vatcalculator/eng",
+  "at": "/en/help",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/nbr-officers-list/e-services/vatcalculator/eng",
+  "at": "/en/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/vision-mission/e-services/vatcalculator/eng",
+  "at": "/en/about/mandate",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/work-distribution/e-services/vatcalculator/eng",
+  "at": "/en/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/useful-link/ban",
+  "at": "/bn/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/useful-link/e-services/vatcalculator/eng",
+  "at": "/en/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/about-us/e-services/vatcalculator/eng",
+  "at": "/en/about/mandate",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/organogram/e-services/vatcalculator/eng",
+  "at": "/en/about/structure",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/finance-minister-profile/e-services/vatcalculator/eng",
+  "at": "/en/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/chairman-profile/e-services/vatcalculator/eng",
+  "at": "/en/about/leadership",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/ARBD/ban",
+  "at": "/bn/documents?type=ruling",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/BEBD/ban",
+  "at": "/bn/documents?type=bond",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/new-nsw/ban",
+  "at": "/bn/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/project-overview/1/ban",
+  "at": "/bn/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/project-overview/2/ban",
+  "at": "/bn/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd//frontend_controllers/efd_controller/index/ban",
+  "at": "/bn/about/efdms",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/project-overview/1/eng",
+  "at": "/en/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/project/project-overview/2/eng",
+  "at": "/en/about/projects",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/1/eng",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/1/%3Cdiv%20style=%22border:1px%20solid%20",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/2/eng",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/2/%3Cdiv%20style=%22border:1px%20solid%20",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/3/eng",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/3/%3Cdiv%20style=%22border:1px%20solid%20",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/4/eng",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/4/%3Cdiv%20style=%22border:1px%20solid%20",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/20/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/40/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/60/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/80/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/100/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/120/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/140/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/160/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/180/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/200/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/220/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/240/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/260/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/280/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/300/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/320/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/340/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/360/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/380/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/400/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/420/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/440/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/460/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/480/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/500/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/1/ban",
+  "at": "/bn/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/2/ban",
+  "at": "/bn/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/3/ban",
+  "at": "/bn/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/eservices/4/ban",
+  "at": "/bn/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/ban",
+  "at": "/bn/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/prlbd/20/ban",
+  "at": "/bn/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "http://nbr.gov.bd/useful-link/eng",
+  "at": "/en/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/useful-link/N/A",
+  "at": "/en/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/useful-link/N/N/A",
+  "at": "/en/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/useful-link/N/N/N/A",
+  "at": "/en/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/nbr_transferposting/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/TransferPostingOther/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/TransferPostingStatistics/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/TransferPostingCic/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/TransferPostingIct/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/TransferPostingBoard/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/TransferPostingTax/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/TransferPostingVat/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/passport/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/airport-customs/eng",
+  "at": "/en/documents?wing=customs&type=publication",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd//nasu-link/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/http://nbr.gov.bd/nbr-enlisted/eng",
+  "at": "/en/about/efdms",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/https://cevta.gov.bd/list-of-licensee",
+  "at": "/en/services/vat/vat-agents",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/adr-content/eng",
+  "at": "/en/documents?q=ADR",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/survey-reports/eng",
+  "at": "/en/documents?q=survey",
+  "notFound": false
+ },
+ {
+  "old": "http://nbr.gov.bd/Publications_page.php?lan=eng&id=43",
+  "at": "/en/documents?type=publication",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/double-taxation-avoidance-agreement/eng",
+  "at": "/en/documents?q=double%20taxation",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/apa/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/nisbd/eng",
+  "at": "/en/about/integrity",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/nisbd/20/eng",
+  "at": "/en/about/integrity",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/tendernotice/eng",
+  "at": "/en/notices?kind=tender",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/tendernotice/20/eng",
+  "at": "/en/notices?kind=tender",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice-details/others/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice-details/others/20/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice-details/income-tax/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice-details/income-tax/20/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice-details/customs/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice-details/customs/20/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice-details/vat/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/publicnotice-details/vat/20/eng",
+  "at": "/en/notices?kind=public-notice",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/exbangladeshleave/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/exbangladeshleave/20/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd//nbr_transferposting/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/http://nbr.gov.bd/useful-link/eng",
+  "at": "/en/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/http://nbr.gov.bd/useful-link/N/A",
+  "at": "/en/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/http://nbr.portal.gov.bd/site/page/1ff2e44d-892b-42dc-a68b-c14dbd09c467",
+  "at": "/http:/nbr.portal.gov.bd/site/page/1ff2e44d-892b-42dc-a68b-c14dbd09c467",
+  "notFound": true
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/rrlbd/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/rrlbd/20/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/JLBD/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/JLBD/20/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/DOO/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/apafieldoffice/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/apafieldoffice-details/others/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/apafieldoffice-details/income-tax/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/apafieldoffice-details/customs/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/apafieldoffice-details/vat/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/appbd/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "http://nbr.gov.bd/nbr-enlisted/eng",
+  "at": "/en/about/efdms",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/nasu-link/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/latest_updates/eng",
+  "at": "/en/notices?kind=update",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/press-notes/eng",
+  "at": "/en/notices?kind=press",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/news-media/eng",
+  "at": "/en/notices?kind=news",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/news-media/20/eng",
+  "at": "/en/notices?kind=news",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/cconbr/eng",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/citizen-charters/1/eng",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20%20Tax%20monitoring%20and%20coordination,%20NBR,%20Dhaka",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20Tax-06%20(Computer%20&%20Complaints),%20NBR,%20Dhaka",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20Tax-07%20(Training%20and%20ACR)",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20Taxes%20Legal%20&%20Enforcement,%20NBR,%20Dhaka",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20Tax%20Admin-4,%20NBR,%20Dhaka",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20Tax%20Admin-2,%20NBR,%20Dhaka",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20Tax%20Admin-3,%20NBR,%20Dhaka",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20Tax-23%20(International%20Agreement%20&%20Opinion%20)",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/Citizen%20Charter,%20Tax-23%20(International%20Agreement%20&%20Opinion)",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/qame/eng",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/qame/20/eng",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/fpomc/eng",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/fpomc/20/eng",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/gaobd/eng",
+  "at": "/en/services/help/complaints",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/gaobd/20/eng",
+  "at": "/en/services/help/complaints",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/mqamebd/eng",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/mqamebd/20/eng",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/lrpcgbd/eng",
+  "at": "/en/about/grievance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/fpbd/eng",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/fpbd/20/eng",
+  "at": "/en/about/citizen-charter",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/iwpr/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/iwpr/20/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/itbd/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/itbd/20/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/iabd/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/iabd/20/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/spsbd/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/spsbd/20/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/nisfpoao/eng",
+  "at": "/en/about/integrity",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/nisfpoao/20/eng",
+  "at": "/en/about/integrity",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/nisqsamer/eng",
+  "at": "/en/about/integrity",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/nislrpcdn/eng",
+  "at": "/en/about/integrity",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/apagcat/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/apaoer/eng",
+  "at": "/en/about/performance",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/oicaa/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/aaabd/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/smibd/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/lrpcgn/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/ictlrpg/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/ictpwc/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/ictrm/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/ictiwl/eng",
+  "at": "/en/about/innovation-ict",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/see-more-grs1/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/grs1_details/4/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/grs1_details/3/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/grs1_details/2/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/grs1_details/1/eng",
+  "at": "/en/about/right-to-information",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/business-org/eng",
+  "at": "/en/contact#business",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/events/eng",
+  "at": "/en/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/events-details/6/eng",
+  "at": "/en/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/events-details/7/eng",
+  "at": "/en/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/events-details/8/eng",
+  "at": "/en/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/all-eservices/eng",
+  "at": "/en/portals",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/privacy-policy/eng",
+  "at": "/en/about/policies",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/terms-of-use/eng",
+  "at": "/en/about/policies",
+  "notFound": false
+ },
+ {
+  "old": "http://nbr.gov.bd/privacy_policy.php?lan=bng",
+  "at": "/en/about/policies",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/nbrstandard/privacy-policy/eng",
+  "at": "/en/about/policies",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/site-map/eng",
+  "at": "/en/sitemap",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/az-index/eng",
+  "at": "/en/sitemap",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/about-us/gallery/eng",
+  "at": "/en/about/media",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/old-webmail/eng",
+  "at": "/en/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "http://nbr.gov.bd/useful-link/ban",
+  "at": "/bn/contact",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/nbr_transferposting/ban",
+  "at": "/bn/about/staff-orders",
+  "notFound": false
+ },
+ {
+  "old": "https://nbr.gov.bd/information-library/TransferPostingOther/ban",
+  "at": "/bn/about/staff-orders",
+  "notFound": false
+ }
+]

@@ -1,0 +1,54 @@
+{
+ "ticket.etaxnbr.gov.bd": {
+  "url": "https://ticket.etaxnbr.gov.bd/",
+  "at": "2026-12-08T16:16:57.320Z",
+  "error": "apiRequestContext.get: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
+  "statusIgnoringCert": 200
+ },
+ "etds.gov.bd": {
+  "url": "https://etds.gov.bd/login",
+  "at": "2026-12-08T16:16:58.963Z",
+  "error": "apiRequestContext.get: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
+  "statusIgnoringCert": 200
+ },
+ "tcc.nbr.gov.bd": {
+  "url": "https://tcc.nbr.gov.bd/",
+  "at": "2026-12-08T16:17:00.556Z",
+  "status": 522
+ },
+ "nbrelearning.gov.bd": {
+  "url": "http://nbrelearning.gov.bd/",
+  "at": "2026-12-08T16:17:21.537Z",
+  "error": "apiRequestContext.get: getaddrinfo EAI_AGAIN nbrelearning.gov.bd"
+ },
+ "vc.nbr.gov.bd": {
+  "url": "https://vc.nbr.gov.bd/",
+  "at": "2026-12-08T16:17:26.143Z",
+  "status": 522
+ },
+ "nbr.gov.bd": {
+  "url": "https://nbr.gov.bd/e-services/vatcalculator/eng",
+  "at": "2026-12-08T16:17:47.200Z",
+  "status": 200
+ },
+ "bangladeshcustoms.gov.bd": {
+  "url": "https://bangladeshcustoms.gov.bd/",
+  "at": "2026-12-08T16:17:49.178Z",
+  "error": "apiRequestContext.get: connect ETIMEDOUT 103.165.49.31:443"
+ },
+ "ibas.finance.gov.bd": {
+  "url": "https://ibas.finance.gov.bd/acs/general/sales#/home/dashboard",
+  "at": "2026-12-08T16:18:12.256Z",
+  "error": "apiRequestContext.get: connect ETIMEDOUT 114.130.116.101:80"
+ },
+ "nsd.finance.gov.bd": {
+  "url": "https://nsd.finance.gov.bd/selfreport",
+  "at": "2026-12-08T16:18:34.934Z",
+  "error": "apiRequestContext.get: connect ETIMEDOUT 43.229.13.232:443"
+ },
+ "forms.mygov.bd": {
+  "url": "http://forms.mygov.bd/",
+  "at": "2026-12-08T16:18:57.585Z",
+  "error": "apiRequestContext.get: getaddrinfo ENOTFOUND forms.mygov.bd"
+ }
+}

@@ -1,0 +1,225 @@
+{
+  "widths": {
+    "360": {
+      "scrollWidth": 370,
+      "clientWidth": 360,
+      "pageHeight": 8025,
+      "metaViewport": "width=device-width, initial-scale=1.0",
+      "visibleSearchInputs": [
+        "BIN Search"
+      ],
+      "menuButtonVisible": true
+    },
+    "390": {
+      "scrollWidth": 400,
+      "clientWidth": 390,
+      "pageHeight": 7998,
+      "metaViewport": "width=device-width, initial-scale=1.0",
+      "visibleSearchInputs": [
+        "BIN Search"
+      ],
+      "menuButtonVisible": true
+    },
+    "768": {
+      "scrollWidth": 778,
+      "clientWidth": 768,
+      "pageHeight": 7220,
+      "metaViewport": "width=device-width, initial-scale=1.0",
+      "visibleSearchInputs": [
+        "BIN Search"
+      ],
+      "menuButtonVisible": true
+    },
+    "1024": {
+      "scrollWidth": 1110,
+      "clientWidth": 1009,
+      "pageHeight": 3077,
+      "metaViewport": "width=device-width, initial-scale=1.0",
+      "visibleSearchInputs": [
+        "BIN Search"
+      ],
+      "menuButtonVisible": false
+    },
+    "1440": {
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "pageHeight": 3006,
+      "metaViewport": "width=device-width, initial-scale=1.0",
+      "visibleSearchInputs": [
+        "BIN Search"
+      ],
+      "menuButtonVisible": false
+    }
+  },
+  "mobileMenuItems": [
+    "About Us",
+    "eServices",
+    "Regulations",
+    "Form",
+    "Tax Types",
+    "Budget",
+    "Project",
+    "Publications",
+    "EFDMS",
+    "FAQ"
+  ],
+  "mobileIncomeTaxItems": [
+    "Income Tax -> https://nbr.gov.bd/#",
+    "Higher Court Case Management -> http://bcom.gov.bd/nbr/case_manage_nbr/pages/main/index.php",
+    "Return Verify/PSR -> https://etaxnbr.gov.bd/#/submission-verification",
+    "e-Return -> https://etaxnbr.gov.bd/#/auth/sign-in",
+    "e-Tax Service -> https://ticket.etaxnbr.gov.bd/",
+    "Tax Clearance Certificate for Foreigners -> https://nbr.gov.bd/#",
+    "Savings Certificate -> https://nsd.finance.gov.bd/selfreport",
+    "e-TIN -> https://secure.incometax.gov.bd/TINHome",
+    "e-TDS -> https://etds.gov.bd/login",
+    "Income Tax eFiling -> https://etaxnbr.gov.bd/",
+    "Travel Tax -> https://billpay.sonalibank.com.bd/nbrTravelTax/Collection/Create",
+    "Higher Court Case Management -> http://bcom.gov.bd/nbr/case_manage_nbr/pages/main/index.php",
+    "Return Verify/PSR -> https://etaxnbr.gov.bd/#/submission-verification",
+    "e-Return -> https://etaxnbr.gov.bd/#/auth/sign-in",
+    "e-Tax Service -> https://ticket.etaxnbr.gov.bd/",
+    "Tax Clearance Certificate for Foreigners -> https://nbr.gov.bd/#",
+    "Taxpayers Online Application -> https://tcc.nbr.gov.bd/",
+    "Certificate -> https://tcc.nbr.gov.bd/certificate",
+    "Official use -> https://tcc.nbr.gov.bd/office/",
+    "Savings Certificate -> https://nsd.finance.gov.bd/selfreport",
+    "e-TIN -> https://secure.incometax.gov.bd/TINHome",
+    "e-TDS -> https://etds.gov.bd/login",
+    "Website -> https://etds.gov.bd/login",
+    "Facebook -> https://www.facebook.com/etds.gov.bd",
+    "Youtube -> https://www.youtube.com/channel/UCrq6ZQpjxxrfZ_0sVWNmmKg",
+    "Income Tax eFiling -> https://etaxnbr.gov.bd/",
+    "Travel Tax -> https://billpay.sonalibank.com.bd/nbrTravelTax/Collection/Create"
+  ],
+  "mobileMenuSteps": [
+    "tap MENU",
+    "tap eServices +",
+    "tap Income Tax +"
+  ],
+  "desktopHover": "ok",
+  "langSwitch": [
+    {
+      "from": "https://nbr.gov.bd/form/income-tax/eng",
+      "headingBefore": "Income Tax",
+      "rawHref": "https://nbr.gov.bd/form/income-tax/ban",
+      "landedOn": "https://nbr.gov.bd/form/income-tax/ban",
+      "headingAfter": "আয়কর"
+    },
+    {
+      "from": "https://nbr.gov.bd/regulations/sros/vat-sros/eng",
+      "headingBefore": "VAT SROs",
+      "rawHref": "https://nbr.gov.bd/regulations/sros/vat-sros/ban",
+      "landedOn": "https://nbr.gov.bd/regulations/sros/vat-sros/ban",
+      "headingAfter": "মূসক এসআরও"
+    },
+    {
+      "from": "https://nbr.gov.bd/faq/income-tax-faq/eng",
+      "headingBefore": "Income Tax FAQ",
+      "rawHref": "https://nbr.gov.bd/faq/income-tax-faq/ban",
+      "landedOn": "https://nbr.gov.bd/faq/income-tax-faq/ban",
+      "headingAfter": "আয়কর প্রশ্ন"
+    }
+  ],
+  "banHome": {
+    "title": "National Board of Revenue (NBR), Bangladesh",
+    "lang": "",
+    "englishLink": "https://nbr.gov.bd/eng"
+  },
+  "notFound": {
+    "status": 404,
+    "title": "404 Page Not Found"
+  },
+  "keyboard": [
+    {
+      "tag": "A",
+      "text": "",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "09643717171",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "TAX PAYER SURVEY-FORM",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "WEB PORTAL",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "CAREER",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "বাংলা",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "FAQ",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "Contact",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "Webmail",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "",
+      "outline": "none 3px",
+      "visible": true
+    },
+    {
+      "tag": "A",
+      "text": "About Us",
+      "outline": "none 3px",
+      "visible": true
+    }
+  ]
+}

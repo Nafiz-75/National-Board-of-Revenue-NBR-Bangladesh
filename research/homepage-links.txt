@@ -1,0 +1,323 @@
+m | sl88 | https://panel.conecta.gov.mz/
+n |  | https://nbr.gov.bd/
+n | 09643717171 | tel:09643 71 71 71
+n | TAX PAYER SURVEY-FORM | https://nbr.gov.bd/#
+n | WEB PORTAL | https://nbr.portal.gov.bd/
+n | CAREER | https://career.nbr.gov.bd/
+n | বাংলা | https://nbr.gov.bd/ban
+n | FAQ | https://nbr.gov.bd/all-faq/eng
+n | Contact | https://nbr.gov.bd/about-us/nbr-officers-list/eng
+n | Webmail | https://mail.nbr.gov.bd/
+n |  | https://www.facebook.com/nbr.bangladesh
+n |  | https://www.youtube.com/@nbr.bangladesh
+n |  | https://nbr.gov.bd/#
+n | About Us | https://nbr.gov.bd/#
+n | Vision & Mission | https://nbr.gov.bd/about-us/vision-mission/eng
+n | Work Distribution | https://nbr.gov.bd/about-us/work-distribution/eng
+n | Field Office | https://nbr.gov.bd/useful-link/eng
+n | About NBR | https://nbr.gov.bd/about-us/about-us/eng
+n | NBR Organogram | https://nbr.gov.bd/about-us/organogram/eng
+n | Honorable Minister's Profile | https://nbr.gov.bd/about-us/finance-minister-profile/eng
+n | Chairman's Profile | https://nbr.gov.bd/about-us/chairman-profile/eng
+n | Honorable Minister's Message | https://nbr.gov.bd/about-us/finance-minister-message/eng
+n | Chairman's Message | https://nbr.gov.bd/about-us/chairman-message/eng
+n | List of Officers of NBR | https://nbr.gov.bd/about-us/nbr-officers-list/eng
+n | Honor Board | https://nbr.gov.bd/about-us/honor-board/eng
+n | Gallery | https://nbr.gov.bd/#
+n | Photo Album | https://nbr.gov.bd/about-us/photo-album/eng
+n | Video Gallery | https://nbr.gov.bd/about-us/video-gallery/eng
+n | eServices | https://nbr.gov.bd/#
+n | NBR ICT | https://nbr.gov.bd/#
+n | ePass System | https://epass.nbr.gov.bd/apply/
+n | PMIS | https://pmis.nbr.gov.bd/
+n | Database of digital Services | http://103.165.49.38:8092/
+n | Tax Representative Management System | https://trms.nbr.gov.bd/
+n | Leave Management | https://lms.nbr.gov.bd/
+n | eRequisition | http://103.165.49.6/
+n | Income Tax | https://nbr.gov.bd/#
+n | Higher Court Case Management | http://bcom.gov.bd/nbr/case_manage_nbr/pages/main/index.php
+n | Return Verify/PSR | https://etaxnbr.gov.bd/#/submission-verification
+n | e-Return | https://etaxnbr.gov.bd/#/auth/sign-in
+n | e-Tax Service | https://ticket.etaxnbr.gov.bd/
+n | Tax Clearance Certificate for Foreigners | https://nbr.gov.bd/#
+n | Savings Certificate | https://nsd.finance.gov.bd/selfreport
+n | e-TIN | https://secure.incometax.gov.bd/TINHome
+n | e-TDS | https://etds.gov.bd/login
+n | Income Tax eFiling | https://etaxnbr.gov.bd/
+n | Travel Tax | https://billpay.sonalibank.com.bd/nbrTravelTax/Collection/Create
+n | Taxpayers Online Application | https://tcc.nbr.gov.bd/
+n | Certificate | https://tcc.nbr.gov.bd/certificate
+n | Official use | https://tcc.nbr.gov.bd/office/
+n | Website | https://etds.gov.bd/login
+n | Facebook | https://www.facebook.com/etds.gov.bd
+n | Youtube | https://www.youtube.com/channel/UCrq6ZQpjxxrfZ_0sVWNmmKg
+n | Customs | https://nbr.gov.bd/#
+n | Bangladesh Customs | https://bangladeshcustoms.gov.bd/
+n | CBMS | https://cusbond.gov.bd/login
+n | Customs Act, Rules and proceedure | https://sro.bdcustoms.gov.bd/
+n | ASYCUDA WORLD | https://customs.gov.bd/index.jsf
+n | BSW | https://bswnbr.gov.bd/
+n | DCH Detained Goods Management | https://dgm.bdcustoms.gov.bd/
+n | e-Auction | https://auction.bdcustoms.gov.bd/
+n | VAT | https://nbr.gov.bd/#
+n | VAT Consultant | https://vc.nbr.gov.bd/
+n | User Management | https://ums.nbr.gov.bd/
+n | eBIN | https://vat.gov.bd/
+n | eVAT | https://vat.gov.bd/
+n | VAT Calculator | https://nbr.gov.bd/e-services/vatcalculator/eng
+n | Apply for VAT Advisor | http://vat.gov.bd/
+n | Apply for VAT Agent | http://vat.gov.bd/
+n | Learn VAT Online | http://nbrelearning.gov.bd/
+n | Payment and Chalan | https://nbr.gov.bd/#
+n | ePayment | https://nbr.sblesheba.com/
+n | a-Chalan | https://ibas.finance.gov.bd/acs/general/sales#/home/dashboard
+n | Regulations | https://nbr.gov.bd/#
+n | Instructions | https://nbr.gov.bd/#
+n | Vat | https://nbr.gov.bd/uploads/publications/VAT-Instruction_(2026-27).pdf
+n | Customs | https://nbr.gov.bd/uploads/public-notice/Final_Report_for_Print_10.10_.2021-compressed_.pdf
+n | Acts | https://nbr.gov.bd/#
+n | Finance Acts | https://nbr.gov.bd/regulations/acts/finance-acts/eng
+n | VAT Acts | https://nbr.gov.bd/regulations/acts/vat-acts/eng
+n | Customs Acts | https://nbr.gov.bd/regulations/acts/customs-acts/eng
+n | Income Tax Acts | https://nbr.gov.bd/regulations/acts/income-tax-acts/eng
+n | Excise Act | https://nbr.gov.bd/regulations/acts/excise-acts/eng
+n | Administrative Acts | https://nbr.gov.bd/regulations/acts/administrative-acts/eng
+n | Other Relevant Acts | https://nbr.gov.bd/regulations/acts/other-relevant-acts/eng
+n | Rules | https://nbr.gov.bd/#
+n | Baggage Rules | https://nbr.gov.bd/information-library/baggage-rules/eng
+n | VAT Rules | https://nbr.gov.bd/regulations/rules/vat-rules/eng
+n | Income Tax Rules | https://nbr.gov.bd/regulations/rules/income-tax-rules/eng
+n | Customs Rules | https://nbr.gov.bd/regulations/rules/customs-rules/eng
+n | Excise Rules | https://nbr.gov.bd/regulations/rules/excise-rules/eng
+n | Other Relevant Rules | https://nbr.gov.bd/regulations/rules/other-relevant-rules/eng
+n | SROs | https://nbr.gov.bd/#
+n | VAT SROs | https://nbr.gov.bd/regulations/sros/vat-sros/eng
+n | Income Tax SROs | https://nbr.gov.bd/regulations/sros/income-tax-sros/eng
+n | Customs SROs | https://nbr.gov.bd/regulations/sros/customs-sros/eng
+n | Excise SROs | https://nbr.gov.bd/regulations/sros/excise-sros/eng
+n | Other Relevant SROs | https://nbr.gov.bd/regulations/sros/other-relevant-sros/eng
+n | General Orders | https://nbr.gov.bd/#
+n | VAT GOs | https://nbr.gov.bd/regulations/gos/vat-gos/eng
+n | Income Tax GOs | https://nbr.gov.bd/regulations/gos/income-tax-gos/eng
+n | Customs GOs | https://nbr.gov.bd/regulations/gos/customs-gos/eng
+n | Excise GOs | https://nbr.gov.bd/regulations/gos/excise-gos/eng
+n | Advance Ruling | https://nbr.gov.bd/information-library/ARBD/eng
+n | Bond Entitlement | https://nbr.gov.bd/information-library/BEBD/eng
+n | Policy | https://nbr.gov.bd/regulations/policy/eng
+n | Form | https://nbr.gov.bd/#
+n | e-Return Training Registration | https://nbr.gov.bd/form/e-return-training/eng
+n | VAT 1991 | https://nbr.gov.bd/form/vat/vat-1991/eng
+n | VAT 2012 | https://nbr.gov.bd/form/vat/vat-2012/eng
+n | Income Tax | https://nbr.gov.bd/form/income-tax/eng
+n | Other Relevant Forms | https://nbr.gov.bd/form/other-relevant-forms/eng
+n | Tax Types | https://nbr.gov.bd/#
+n | VAT eServices | https://nbr.gov.bd/taxtypes/vat-eservices/eng
+n | VAT FAQ | https://nbr.gov.bd/faq/vat-faq/eng
+n | VAT Strategic Statement | https://nbr.gov.bd/taxtypes/vat-stratigic-statment/eng
+n | VAT Compliance Guides | https://nbr.gov.bd/taxtypes/vat-compliance-guides/eng
+n | VAT Act | https://nbr.gov.bd/regulations/acts/vat-acts/eng
+n | VAT Forms | https://nbr.gov.bd/form/vat/vat-1991/eng
+n | VAT Appeal | https://nbr.gov.bd/taxtypes/vat-appeal/eng
+n | Customs Duty | https://nbr.gov.bd/#
+n | Operative Tariff | https://bangladeshcustoms.gov.bd/trade_info/operating_center
+n | Customs eServices | https://customs.gov.bd/index.jsf
+n | Customs FAQ | https://nbr.gov.bd/faq/customs-faq/eng
+n | Customs Appeal | https://nbr.gov.bd/taxtypes/customs-appeal/eng
+n | Excise Duty | https://nbr.gov.bd/#
+n | Surcharge | https://nbr.gov.bd/taxtypes/surcharge/eng
+n | Income Tax Paripatra | https://nbr.gov.bd/taxtypes/income-tax/income-tax-paripatra/eng
+n | Income Tax FAQ | https://nbr.gov.bd/faq/income-tax-faq/eng
+n | Income Tax Act | https://nbr.gov.bd/regulations/acts/income-tax-acts/eng
+n | Income Tax Forms | https://nbr.gov.bd/form/income-tax/eng
+n | Income Tax Appeal | https://nbr.gov.bd/taxtypes/income-tax-appeal/eng
+n | Tariff Schedule | https://nbr.gov.bd/taxtype/tariff-schedule/eng
+n | Budget | https://nbr.gov.bd/budget/budget/eng
+n | Project | https://nbr.gov.bd/#
+n | CMID (ACCESS Program) | https://nbr.gov.bd/project/cmid/eng
+n | BMAP | https://nbr.gov.bd/project/bmap/eng
+n | NSW | https://nbr.gov.bd/project/new-nsw/eng
+n | VOP VAT | https://nbr.gov.bd/project/vat/eng
+n | Publications | https://nbr.gov.bd/#
+n | VAT | https://nbr.gov.bd/publications/vat/eng
+n | Income Tax | https://nbr.gov.bd/publications/income-tax/eng
+n | Customs | https://nbr.gov.bd/publications/customs/eng
+n | General | https://nbr.gov.bd/publications/general/eng
+n | Research & Statistics | https://nbr.gov.bd/publications/research-statistics/eng
+n | All Publication | https://nbr.gov.bd/publications/all-publication/eng
+n | EFDMS | https://nbr.gov.bd/#
+n | List of Organizations (Devices of Genex) | https://nbr.gov.bd/uploads/publications/BIN_Holder_List.pdf
+n | List of Organizations | https://nbr.gov.bd//frontend_controllers/efd_controller/index/eng
+m | আয়কর পরিপত্র, ২০২৬-২০২৭ | https://nbr.gov.bd/uploads/news-scroller/Aykor_Poripothro_2026-2027_BG_Press_Modify_Copy.pdf
+m | আয়কর নির্দেশিকা, ২০২৬-২০২৭ | https://nbr.gov.bd/uploads/news-scroller/Aykor_Nirdashikha_2026-2027_BG_Press_Modify_Copy.pdf
+m | e-Return সম্পর্কিত সচরাচর জিজ্ঞাসা ও উত্তর, ২০২৬ | https://nbr.gov.bd/uploads/news-scroller/FAQ_e-Return_-_2026.pdf
+m | ২০২৩-২০২৪ করবর্ষের স্বাভাবিক ব্যক্তি শ্রেণির করদাতার ৩য় পর্যায়ে অডিটভুক্ত রিটার্ | https://nbr.gov.bd/uploads/publications/AUDIT_SELECTION_V3_2023-2024.pdf
+m | উৎসে কর কর্তন/সংগ্রহ সংক্রান্ত হটলাইন নাম্বার: 09612282727 | https://nbr.gov.bd/uploads/news-scroller/%E0%A6%89%E0%A7%8E%E0%A6%B8%E0%A7%87_%E0%A6%95%E0%A6%B0_%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%AA%E0%A6%A8%E0%A6%BE_%E0%A6%95%E0%A6%B2_%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0.jpeg
+m | ২০২৩-২০২৪ করবর্ষের স্বাভাবিক ব্যক্তি শ্রেণির করদাতার অডিটভুক্ত রিটার্ন এর তালিকা | https://nbr.gov.bd/uploads/news-scroller/AUDIT_SELECTION_2023-24.xlsx
+m | জাতীয় রাজস্ব বোর্ডের ওয়েবসাইটের কর্মকর্তা তালিকা হালনাগাদকরণ ফরম (জরুরি) | https://nbr.gov.bd/uploads/news-scroller/form11.doc
+m | e-VAT System এ স্বয়ংক্রিয়ভাবে অডিটের জন্য নির্বাচিত প্রতিষ্ঠানের তালিকা | https://nbr.gov.bd/uploads/news-scroller/Audit_BIN_List_(3).pdf
+m | আয়কর রিটার্ন অডিট নির্দেশনা, ২০২৫ | https://nbr.gov.bd/uploads/publications/Audit_Guideline_2025_Final.pdf
+m | Income Tax all Audit List (Assessment Year 2023-2024) | https://nbr.gov.bd/uploads/news-scroller/Audit_List_Assessment_Year_2023_2024.pdf
+m | জিরো (0) ট্যাক্স রিটার্ন দাখিল সংক্রান্ত প্রেস বিজ্ঞপ্তি | https://nbr.gov.bd/uploads/news-scroller/Zero_Return.jpg
+m | e-Return সম্পর্কিত সচরাচর জিজ্ঞাসা ও উত্তর, ২০২৫ | https://nbr.gov.bd/uploads/news-scroller/FAQ_e-Return_-_20251.pdf
+m | এ-চালান হেল্প ডেস্ক নাম্বার | https://nbr.gov.bd/uploads/news-scroller/27.iBAS_office_order_for_E-return_A-Challan_.pdf
+m | ট্যাক্স ও ভ্যাটের ই-পেমেন্ট সংক্রান্ত সমস্যা সমাধানের জন্য ক্লিক করুন | https://nbr.gov.bd/uploads/news-scroller/Instructions_of_e-Payment1.pdf
+m | 13 Digit BIN | javascript:void(0)
+m | eBIN | javascript:void(0)
+m |  | https://nbr.gov.bd/eservices/1/eng
+m |  | https://nbr.gov.bd/eservices/2/eng
+m |  | https://nbr.gov.bd/eservices/3/eng
+m |  | https://nbr.gov.bd/eservices/4/eng
+m |  | https://secure.incometax.gov.bd/
+m |  | https://nbr.gov.bd/information-library/baggage-rules/eng
+m |  | https://vat.gov.bd/
+m | Post Retirement leave (PRL) | https://nbr.gov.bd/information-library/prlbd/eng
+m | Focal Point Corner | http://nbr.portal.gov.bd/site/page/1ff2e44d-892b-42dc-a68b-c14dbd09c467
+m | Field Offices of NBR | http://nbr.gov.bd/useful-link/eng
+m | Transfer Posting | https://nbr.gov.bd/nbr_transferposting/eng
+m | Passport | https://nbr.gov.bd/information-library/passport/eng
+m | EX Bangladesh Leave | https://nbr.gov.bd/information-library/exbangladeshleave/eng
+m | Rest and Recreation Leave (RRL) | https://nbr.gov.bd/information-library/rrlbd/eng
+m | Joining Letter | https://nbr.gov.bd/information-library/JLBD/eng
+m | Discharge Office Order | https://nbr.gov.bd/information-library/DOO/eng
+m | Public Notice | https://nbr.gov.bd/information-library/publicnotice/eng
+m | Tender Notice | https://nbr.gov.bd/information-library/tendernotice/eng
+m | National Integrity Strategy | https://nbr.gov.bd/information-library/nisbd/eng
+m | APA (Field Office) | https://nbr.gov.bd/information-library/apafieldoffice/eng
+m | Governance Performance Monitoring | https://nbr.gov.bd/information-library/apa/eng
+m | Annual Procurement Plan (APP) | https://nbr.gov.bd/information-library/appbd/eng
+m | Double Taxation Avoidance Agreement | https://nbr.gov.bd/information-library/double-taxation-avoidance-agreement/eng
+m | Survey Reports | https://nbr.gov.bd/information-library/survey-reports/eng
+m | ADR | https://nbr.gov.bd/information-library/adr-content/eng
+m | VAT Agents/Advisors | https://cevta.gov.bd/list-of-licensee
+m | NBR Enlisted Software Firm | http://nbr.gov.bd/nbr-enlisted/eng
+m | NBR Approved Software User | https://nbr.gov.bd/nasu-link/eng
+m | Airport Customs | https://nbr.gov.bd/information-library/airport-customs/eng
+m |  | https://nbr.gov.bd/uploads/apbrtip/1._LMP_-_ACCESS_-_Restructuring_-_Final_Nov_2026__.pdf
+m |  | https://nbr.gov.bd/uploads/prlbd/NBR_20261208_0001.pdf
+m |  | https://nbr.gov.bd/uploads/apbrtip/2._SEP_-_ACCESS_-_Restructuring_-_Final_Nov_2026__1.pdf
+m |  | https://nbr.gov.bd/uploads/TransferPostingTax/com0812.pdf
+m |  | https://nbr.gov.bd/uploads/publications/ARMS1.pdf
+m |  | https://nbr.gov.bd/uploads/DOO/NBR_20261207_0002.pdf
+m |  | https://nbr.gov.bd/uploads/rrlbd/IMG_20261208_0001.pdf
+m |  | https://nbr.gov.bd/uploads/passport/noc_salina_sir.pdf
+m |  | https://nbr.gov.bd/uploads/exbangladeshleave/NBR_20261206_0005.pdf
+m |  | https://nbr.gov.bd/uploads/TransferPostingTax/%E0%A6%9C%E0%A6%A8%E0%A6%BE%E0%A6%AC_%E0%A6%AE%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AE%E0%A6%A6_%E0%A6%B0%E0%A7%81%E0%A6%AC%E0%A7%87%E0%A6%B2,_%E0%A6%95%E0%A6%B0_%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%A6%E0%A6%B0%E0%A7%8D%E0%A6%B6%E0%A6%95,_%E0%A6%95%E0%A6%B0_%E0%A6%85%E0%A6%9E%E0%A7%8D%E0%A6%9A%E0%A6%B2-%E0%A6%A8%E0%A7%8B%E0%A7%9F%E0%A6%BE%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A5%A4.pdf
+m |  | https://nbr.gov.bd/uploads/TransferPostingTax/08_01_0000_000_019_06_0004_21_796-2026-12-06-1796546557.pdf
+m |  | https://nbr.gov.bd/uploads/general-orders/NBR_20261206_0004.pdf
+m | more... | https://nbr.gov.bd/information-library/latest_updates/eng
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release25.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release_of_9-26_10-26.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/IMG-20260803-WA0005.jpg
+m |  | https://nbr.gov.bd/uploads/public-notice/eReturn_Press_Release-2026.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/press_19.jpeg
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release_pdf.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release_Fraud_Alert_1.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/NBR_Tax_collection_May_2026.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/E-Auction_Dhaka_Costoms_House.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release_E-Auction.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release_Fraud_Alert_.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8_%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_release_auction_mAY_2026.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release_School_Bus.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release-_Risk_Based_Audit_Selection.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B8_%E0%A6%B0%E0%A6%BF%E0%A6%B2%E0%A6%BF%E0%A6%9C.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/ICD_H_R.pdf
+m |  | https://nbr.gov.bd/uploads/public-notice/Press_Release_on_Commercial_Invoice.pdf
+m | more... | https://nbr.gov.bd/information-library/press-notes/eng
+m |  | https://nbr.gov.bd/ERROR:The%20filetype%20you%20are%20attempting%20to%20upload%20is%20not%20allowed.
+m |  | https://nbr.gov.bd/uploads/news-media/vdeo.jpg
+m |  | https://nbr.gov.bd/uploads/news-media/NBR_20250212_0001.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/NBR_20250121_0003.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/1p.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/Result_of_EFDMS_Lottery_March-2023.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/NBR_20221106_0001.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/IMG_20221005_0001.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/EFDMS_Sept_2022.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/IMG_20220805_0001.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/NBR_20220705_0002.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/NBR_20220605_0002.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/EFDMS_Lottery_Result_May_2022.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/NBR_20220405_0002.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/IMG_20220405_0001.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/IMG_20220305_0002.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/EFDMS_lottery_February_2022.pdf
+m |  | https://nbr.gov.bd/uploads/news-media/Annual_Procurement_Plan_2021-22.pdf
+m | more... | https://nbr.gov.bd/information-library/news-media/eng
+m | Organogram | https://nbr.gov.bd/about-us/organogram/eng
+m | Officers List | https://nbr.gov.bd/about-us/nbr-officers-list/eng
+m |  | https://nbr.gov.bd/information-library/tendernotice/eng
+m | কাস্টম হাউস,চট্টগ্রাম-এর ই- টেন্ডার বিজ্ঞপ্তি | https://nbr.gov.bd/uploads/tendernotice/NBR_20261203_0004.pdf
+m | কাস্টম হাউস,চট্টগ্রাম-এর নিলাম দরপত্র বিজ্ঞপ্তি | https://nbr.gov.bd/uploads/tendernotice/NBR_20261129_0002.pdf
+m | e-Tender Notice | https://nbr.gov.bd/uploads/tendernotice/NBR_20261125_0001.pdf
+m | কাস্টমস, এক্সাইজ ও ভ্যাট কমিশনারেট,… | https://nbr.gov.bd/uploads/tendernotice/%E0%A6%A8%E0%A6%BF%E0%A6%B2%E0%A6%BE%E0%A6%AE_%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF,_%E0%A6%B0%E0%A6%82%E0%A6%AA%E0%A7%81%E0%A6%B0.pdf
+m | more... | https://nbr.gov.bd/information-library/tendernotice/eng
+m | Citizens Charter of NBR | https://nbr.gov.bd/information-library/cconbr/eng
+m | Administration/Customs/VAT/Income Tax | https://nbr.gov.bd/information-library/citizen-charters/1/eng
+m | Quarterly/Annual Monitoring/Evaluation | https://nbr.gov.bd/information-library/qame/eng
+m | Focal Point Officer and Monitoring Committee | https://nbr.gov.bd/information-library/fpomc/eng
+m | GRS and Appellate Officers | https://nbr.gov.bd/information-library/gaobd/eng
+m | Monthly/Quarterly/Annual Monitoring/Evaluation Report | https://nbr.gov.bd/information-library/mqamebd/eng
+m | Complaint Submission (Online Application) | https://grs.gov.bd/
+m | Laws/Rules/Policies/Circulars/Guidelines/Notifications | https://nbr.gov.bd/information-library/lrpcgbd/eng
+m | Focal Point | https://nbr.gov.bd/information-library/fpbd/eng
+m | Policy/Order/Others | https://nbr.gov.bd/form/income-tax/eng
+m | Forms Portal | http://forms.mygov.bd/
+m | Vehicle Requisition Form | https://nbr.gov.bd/uploads/form/IMG_20180829_0004.pdf
+m | Innovation Workplan & Progress Report | https://nbr.gov.bd/information-library/iwpr/eng
+m | Innovation Team | https://nbr.gov.bd/information-library/itbd/eng
+m | Innovative Activities | https://nbr.gov.bd/information-library/iabd/eng
+m | Service Process Simplification | https://nbr.gov.bd/information-library/spsbd/eng
+m | Integrity Strategy Action Plan | https://nbr.gov.bd/information-library/nisbd/eng
+m | Focal Point Officer and Alternate Officer | https://nbr.gov.bd/information-library/nisfpoao/eng
+m | Quarterly/Semi-Annual Monitoring/Evaluation Report | https://nbr.gov.bd/information-library/nisqsamer/eng
+m | Laws/Rules/Policies/Circulars/Direction/Notifications | https://nbr.gov.bd/information-library/nislrpcdn/eng
+m | Annual Performance Agreement | https://nbr.gov.bd/information-library/apa/eng
+m | Annual Performance Agreement (Field Office) | https://nbr.gov.bd/information-library/apafieldoffice/eng
+m | APA Guidelines/Circular/APA Team | https://nbr.gov.bd/information-library/apagcat/eng
+m | Observation & Evaluation Report | https://nbr.gov.bd/information-library/apaoer/eng
+m | Officer-in-Charge and Appellate Authority | https://nbr.gov.bd/information-library/oicaa/eng
+m | Application/Appeal/Grivance Form | https://nbr.gov.bd/information-library/aaabd/eng
+m | Self-motivated Information | https://nbr.gov.bd/information-library/smibd/eng
+m | Laws/Rule /Policies/Circulars/Guidelines/Notifications | https://nbr.gov.bd/information-library/lrpcgn/eng
+m | Law/Rules/Policy/Guidelines | https://nbr.gov.bd/information-library/ictlrpg/eng
+m | ICT Policy, Workplan & Committee | https://nbr.gov.bd/information-library/ictpwc/eng
+m | Reports/Minutes | https://nbr.gov.bd/information-library/ictrm/eng
+m | Important Web Links | https://nbr.gov.bd/information-library/ictiwl/eng
+m | Right to Information | https://nbr.gov.bd/see-more-grs1/eng
+m |  | https://nbr.gov.bd/see-more-grs1/eng
+m | Officer-in-Charge and Appellate Authority | https://nbr.gov.bd/grs1_details/1/eng
+m | Application/Appeal Form | https://nbr.gov.bd/grs1_details/2/eng
+m | Self-motivated Information | http://www.grs1.gov.bd/
+m | Laws/Rule /Policies/Circulars/Guidelines | https://nbr.gov.bd/grs1_details/4/eng
+m | more... | https://nbr.gov.bd/see-more-grs1/eng
+m |  | https://nbr.gov.bd/business-org/eng
+m | The Federation of… | http://fbcci.org/
+m | Bangladesh Garments Manufacturers… | http://www.bgmea.com.bd/
+m | Metropolitan Chamber of… | http://www.mccibd.org/
+m | more... | https://nbr.gov.bd/business-org/eng
+m |  | https://nbr.gov.bd/events/eng
+m | 07/06/2015 New VAT Familiarization… | https://nbr.gov.bd/events-details/8/eng
+m | 31/05/2015 New VAT Familiarization… | https://nbr.gov.bd/events-details/7/eng
+m | 29/03/2015 New VAT Familiarization… | https://nbr.gov.bd/events-details/6/eng
+m | more... | https://nbr.gov.bd/events/eng
+m |  | https://mujib100.gov.bd/
+m | Profile | https://nbr.gov.bd/about-us/finance-minister-profile/eng
+m | Message | https://nbr.gov.bd/about-us/finance-minister-message/eng
+m | Profile | https://nbr.gov.bd/about-us/chairman-profile/eng
+m | Message | https://nbr.gov.bd/about-us/chairman-message/eng
+m | more... | https://nbr.gov.bd/all-eservices/eng
+m |  | https://nbr.gov.bd/publications/research-statistics/eng
+m | ২০২৫-২৬ অর্থবছরের জুন’২৬… | https://nbr.gov.bd/uploads/publications/%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AB-%E0%A7%A8%E0%A7%AC_%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%9C%E0%A7%81%E0%A6%A8%E2%80%99%E0%A7%A8%E0%A7%AC_%E0%A6%AE%E0%A6%BE%E0%A6%B8_%E0%A6%8F%E0%A6%AC%E0%A6%82_%E0%A6%9C%E0%A7%81%E0%A6%A8%E2%80%99%E0%A7%A8%E0%A7%AC_%E0%A6%AE%E0%A6%BE%E0%A6%B8_%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B8%E0%A7%8D%E0%A6%AC_%E0%A6%86%E0%A6%B9%E0%A6%B0%E0%A6%A3_(%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A7%9F%E0%A6%BF%E0%A6%95)_.pdf
+m | ২০২৫-২৬ অর্থবছরের জুলাই’২৫… | https://nbr.gov.bd/uploads/publications/%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AB-%E0%A7%A8%E0%A7%AC_%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%9C%E0%A7%81%E0%A6%B2%E0%A6%BE%E0%A6%87%E2%80%99%E0%A7%A8%E0%A7%AB_%E0%A6%AE%E0%A6%BE%E0%A6%B8_%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87_%E0%A6%AE%E0%A7%87%E2%80%99%E0%A7%A8%E0%A7%AC_%E0%A6%AE%E0%A6%BE%E0%A6%B8_%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4_%E0%A6%B9%E0%A6%BE%E0%A6%B2%E0%A6%A8%E0%A6%BE%E0%A6%97%E0%A6%BE%E0%A6%A6_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B8%E0%A7%8D%E0%A6%AC_%E0%A6%86%E0%A6%B9%E0%A6%B0%E0%A6%A3(%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A7%9F%E0%A6%BF%E0%A6%95)%E2%80%99.pdf
+m | ২০২৩-২৪ অর্থবছরের জুন’২৪… | https://nbr.gov.bd/uploads/publications/%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%A9-%E0%A7%A8%E0%A7%AA_%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5%E0%A6%AC%E0%A6%9B%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%9C%E0%A7%81%E0%A6%A8%E2%80%99%E0%A7%A8%E0%A7%AA_%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%AF%E0%A6%A8%E0%A7%8D%E0%A6%A4_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B8%E0%A7%8D%E0%A6%AC_%E0%A6%86%E0%A6%B9%E0%A6%B0%E0%A6%A3_%E0%A6%AC%E0%A6%BF%E0%A6%AC%E0%A6%B0%E0%A6%A3%E0%A7%80.pdf
+m | more... | https://nbr.gov.bd/publications/research-statistics/eng
+m |  | http://www.freevisitorcounters.com/
+m |  | https://www.freevisitorcounters.com/en/home/stats/id/1039286
+f | Useful Links | https://nbr.gov.bd/useful-link/eng
+f | Privacy Policy | https://nbr.gov.bd/privacy-policy/eng
+f | Terms of Use | https://nbr.gov.bd/terms-of-use/eng
+f | Site Map | https://nbr.gov.bd/site-map/eng
+f | A-Z Index | https://nbr.gov.bd/az-index/eng
+f | BCS(Tax) Academy | http://www.bcstaxacademy.gov.bd/
+f | Old Webmail | https://nbr.gov.bd/old-webmail/eng
+f | Dhrupadi Techno Consortium Ltd. (DTCL) | http://dtclbd.com/
