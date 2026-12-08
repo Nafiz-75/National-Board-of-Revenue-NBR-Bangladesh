@@ -27,6 +27,21 @@ npm run preview      # http://localhost:5181
 
 `dist/` is a static site. Deep links such as `/bn/services/vat/registration` work on any host that serves `404.html` for unknown paths (GitHub Pages, Netlify, most static hosts). To serve from a sub-path, set `BASE`: `BASE=/nbr-concept/ npm run build`.
 
+## Deploy to GitHub Pages
+
+The live site is the `gh-pages` branch: the contents of `dist/`, built for the repo's sub-path. Source stays on `main`.
+
+```bash
+# PowerShell
+$env:BASE="/National-Board-of-Revenue-NBR-Bangladesh/"; npm run build; Remove-Item Env:BASE
+# Git Bash: turn off path conversion, or BASE becomes "/Program Files/Git/…"
+MSYS_NO_PATHCONV=1 MSYS2_ENV_CONV_EXCL='*' BASE=/National-Board-of-Revenue-NBR-Bangladesh/ npm run build
+
+cd dist && touch .nojekyll && git init -b gh-pages && git add -A && git commit -m "Deploy"   && git push -f https://github.com/Nafiz-75/National-Board-of-Revenue-NBR-Bangladesh.git gh-pages && rm -rf .git
+```
+
+`dist/404.html` (a copy of `index.html`) makes deep links and old nbr.gov.bd paths work on Pages.
+
 ## Test it
 
 The QA suite drives the installed Google Chrome through Playwright, so no browser download is needed. Run it against the preview server:
