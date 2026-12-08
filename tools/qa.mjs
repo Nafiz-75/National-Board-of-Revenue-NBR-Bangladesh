@@ -57,8 +57,8 @@ if (run('templates')) {
       const row = { w, lang, tpl, route: r, ...m, consoleErrors: [...errs], axe: axe.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, target: v.nodes.slice(0, 3).map((x) => x.target.join(' ')) })) };
       results.push(row);
       if (w === 390 || w === 1440) await page.screenshot({ path: `${OUT}/shots/${lang}_${tpl.split(' ')[0]}_${w}.png`, fullPage: true });
-      const bad = row.overflow > 0 || row.consoleErrors.length || row.axe.length || row.h1 !== 1 || row.htmlLang !== lang;
-      console.log(bad ? 'FAIL' : 'ok  ', w, lang, tpl, bad ? JSON.stringify({ o: row.overflow, e: row.consoleErrors, axe: row.axe.map((a) => a.id + ':' + a.n), h1: row.h1, lang: row.htmlLang }) : '');
+      const bad = row.overflow > 0 || row.consoleErrors.length || row.axe.length || row.h1 !== 1 || row.htmlLang !== lang || row.small.length > 0;
+      console.log(bad ? 'FAIL' : 'ok  ', w, lang, tpl, bad ? JSON.stringify({ small: row.small, o: row.overflow, e: row.consoleErrors, axe: row.axe.map((a) => a.id + ':' + a.n), h1: row.h1, lang: row.htmlLang }) : '');
     }
     await ctx.close();
   }
@@ -92,6 +92,8 @@ if (run('keyboard')) {
       res.menuOpens = await page.locator('#mobile-menu').isVisible();
       res.menuExpanded = await page.getAttribute('.menu-toggle', 'aria-expanded');
       await page.keyboard.press('Escape');
+      // The menu closes with a ~130 ms exit animation; wait (max 1 s) for it to leave the DOM.
+      await page.locator('#mobile-menu').waitFor({ state: 'detached', timeout: 1000 }).catch(() => {});
       res.escapeCloses = !(await page.locator('#mobile-menu').isVisible());
       res.focusReturned = await page.evaluate(() => document.activeElement.classList.contains('menu-toggle'));
     }
@@ -195,7 +197,7 @@ if (run('journeys')) {
       let clicks = 0; let ok = true; const trail = [];
       for (const [kind, arg] of j.steps) {
         try {
-          if (kind === 'task') { await page.click(`.task-list a[href="/en/${arg}"]`); clicks++; }
+          if (kind === 'task') { await page.click(`.task-grid a[href="/en/${arg}"]`); clicks++; }
           else if (kind === 'nav' || kind === 'link') {
             const sel = `a[href="/en/${arg}"]`;
             if (kind === 'nav' && w < 900) { await page.click('.menu-toggle'); clicks++; await page.click(`#mobile-menu ${sel}`); }
@@ -262,9 +264,11 @@ if (run('links')) {
   }
   const rows = [...found.values()].map((h) => {
     const host = new URL(h.href).hostname;
-    return { ...h, host, inPortalOrOfficeList: allowedHosts.has(host), linkedFromNbr: linkedFromNbr.has(host) || host === 'nbr.gov.bd', sameTab: !h.target, relExternal: h.rel.includes('external') };
+    // Photo attribution links (licence deed, Commons file page) are required by the licences; they are not service destinations.
+    const attribution = ['commons.wikimedia.org', 'creativecommons.org'].includes(host);
+    return { ...h, host, attribution, inPortalOrOfficeList: allowedHosts.has(host), linkedFromNbr: linkedFromNbr.has(host) || host === 'nbr.gov.bd', sameTab: !h.target, relExternal: h.rel.includes('external') };
   });
-  const bad = rows.filter((r) => !r.inPortalOrOfficeList && !r.linkedFromNbr);
+  const bad = rows.filter((r) => !r.inPortalOrOfficeList && !r.linkedFromNbr && !r.attribution);
   console.log('external links', rows.length, 'unique;', rows.filter((r) => r.inPortalOrOfficeList || r.linkedFromNbr).length, 'verified;', bad.length, 'other:');
   bad.forEach((b) => console.log('   ', b.href, 'from', b.from));
   save('links', rows);

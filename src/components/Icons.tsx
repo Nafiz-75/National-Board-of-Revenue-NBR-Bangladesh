@@ -23,3 +23,11 @@ export const ConceptMark = ({ size = 40 }: P) => (
     <path d="M6 33h28" stroke="#FBFAF5" strokeWidth="2" />
   </svg>
 );
+
+// Task icons (same 24px grid, 1.8 stroke, round caps)
+export const IconReturn = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="m9 14 2 2 4-4" /></svg>);
+export const IconIdCard = ({ size, className }: P) => (<svg {...base(size)} className={className}><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="11" r="2" /><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 13h3" /></svg>);
+export const IconShop = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M4 9h16l-1.5-5h-13z" /><path d="M5 9v11h14V9" /><path d="M9 20v-6h6v6" /><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9" /></svg>);
+export const IconWallet = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M4 7a2 2 0 0 1 2-2h11v4" /><rect x="4" y="7" width="16" height="12" rx="2" /><path d="M16 13h2" /></svg>);
+export const IconBag = ({ size, className }: P) => (<svg {...base(size)} className={className}><rect x="5" y="7" width="14" height="13" rx="2" /><path d="M9 7V4h6v3M9 11v5M15 11v5" /></svg>);
+export const IconShip = ({ size, className }: P) => (<svg {...base(size)} className={className}><path d="M3 15h18l-2.5 4.5h-13z" /><rect x="6" y="9" width="5" height="6" /><rect x="11" y="9" width="5" height="6" /><rect x="8.5" y="4" width="5" height="5" /></svg>);

@@ -13,7 +13,7 @@ out = []
 w = out.append
 w('# QA report — NBR redesign concept\n')
 w('Run against the production build (`npm run build && npm run preview`) with `node tools/qa.mjs`, using Google Chrome through Playwright and axe-core. Raw results are in `research/qa/*.json`; screenshots are in `research/qa/shots/`.\n')
-w('> **Test-run note (8 Dec 2026).** These results come from the build made just before one last data fix. That fix stopped 5 field offices showing "N/A" as a website link and marked office names `lang="en"`. A rerun on the final build passed its first 58 checks with no failures, then was stopped by the system for low memory. Rerun `node tools/qa.mjs` to confirm end to end. After that, a visual review of the 390 px screenshots found two problems the automated checks had missed: the mobile header squeezed "Menu" and "বাংলা" until they wrapped, and the handoff text said "1 things". Both were fixed. `tools/check-header.mjs` verified the fix on the final build: 8 checks, at 320/360/390/768 px in both languages, with no wrapped header controls and no overflow.\n')
+w('> **Test-run note (9 Dec 2026, visual revision).** A full run on the photography and motion build passed every section except two. The journey script still clicked the old `.task-list` cards, which the redesign renamed to `.task-grid`. The Escape check read the mobile menu during its 130 ms exit animation. Both were test-script issues, not site faults. The script was fixed, and the keyboard, journey and template sections were rerun on the final build, which also has two CSS changes. One was cosmetic. The other gave the photo-credit "source" link a 24 px target: the first template rerun found it at 12 px. The run log had not shown this as a failure, because it only counted axe, overflow, console and heading problems. It now counts small targets too. Results below are from those reruns plus the full run (zoom, language, legacy, links). Earlier, on 8 Dec, a visual review of the 390 px screenshots found two problems the automated checks had missed: the mobile header wrapped its labels, and the text said "1 things". Both were fixed and verified with `tools/check-header.mjs`.\n')
 w('> Every result below is from automated or scripted checks. **No usability testing with people has been done.** See case study §11.2.\n')
 
 # Summary
@@ -24,7 +24,8 @@ lang_ok = sum(s['ok'] for s in lang['switches'])
 j_by = defaultdict(dict)
 for j in jr: j_by[j['id']][j['w']] = j
 leg_ok = [r for r in leg if not r['notFound']]
-link_bad = [l for l in links if not (l['inPortalOrOfficeList'] or l['linkedFromNbr'])]
+link_bad = [l for l in links if not (l['inPortalOrOfficeList'] or l['linkedFromNbr'] or l.get('attribution'))]
+link_attr = [l for l in links if l.get('attribution')]
 w('## Summary\n')
 w('| Check | Scope | Result |')
 w('|---|---|---|')
@@ -37,7 +38,7 @@ w(f"| Language switch mid-journey | {len(lang['switches'])} deep pages incl. fil
 w(f"| Back / forward keeps filters | register filtered by type + wing + page 2 → record → Back | {ok(lang['backForward']['ok'])} |")
 w(f"| Scripted journeys J1–J8 | 1440 and 390 | {ok(all(j['ok'] for j in jr))}: {sum(j['ok'] for j in jr)}/{len(jr)} reached the official destination |")
 w(f"| Old nbr.gov.bd URLs typed on the concept | {len(leg)} captured nbr.gov.bd URLs | {len(leg_ok)}/{len(leg)} land on a mapped page |")
-w(f"| External links are official destinations | {len(links)} unique off-site links on {len({l['from'] for l in links})} pages | {ok(not link_bad)}: {len(links) - len(link_bad)}/{len(links)} are in the verified portal/office list or linked from nbr.gov.bd itself |")
+w(f"| External links are official destinations | {len(links)} unique off-site links on {len({l['from'] for l in links})} pages | {ok(not link_bad)}: {len(links) - len(link_bad) - len(link_attr)}/{len(links) - len(link_attr)} service links are in the verified portal/office list or linked from nbr.gov.bd itself; the other {len(link_attr)} are photo-licence attribution links (Wikimedia Commons, Creative Commons) |")
 w('')
 
 # Templates detail
@@ -106,12 +107,14 @@ w('')
 
 # Known issues
 w('## 8. Known issues and limits\n')
-w('- **JavaScript bundle**: 939 kB (190 kB gzipped), mostly the bundled document and notice sample. Code-splitting the registers is the next performance step.')
+w('- **JavaScript bundle**: 1,073 kB (240 kB gzipped). Most of it is the bundled document and notice sample; the Motion library added about 50 kB gzipped in the visual revision. Code-splitting the registers (and loading Motion through `LazyMotion`) is the next performance step.')
+w('- **Photographs**: the homepage hero is 49–193 kB depending on screen width (`srcset`). Every other photo is lazy-loaded. Width and height are declared, so photos do not cause layout shift.')
+w('- **Reduced motion**: with `prefers-reduced-motion: reduce`, all entrance, count-up and page-change animations are off and the content renders in its final state (checked with `REDUCE=1 node tools/visual-shots.mjs`). Hover feedback (colour, shadow, a 2 px lift) still appears, but instantly, with no transition.')
 w('- **Sample data**: the registers hold the first page of each nbr.gov.bd archive (719 documents, 301 notices), not the full ~21,000 records.')
 w('- **Repeated title**: the SRO register appears twice in the template set (T05 and T05b, with different filters), so it shares one title. That is intended.')
 w('- **Automated checks miss visual crowding**: the 390 px header wrapped its button labels while passing every overflow and axe check. It was found by looking at the screenshots. Keep a human visual pass in QA.')
 w('- **Screen readers**: no manual NVDA/TalkBack pass has been done. axe checks the markup only.')
-w('- **Contrast in images**: there are no images apart from the SVG mark, so the image-text rules do not apply.')
+w('- **Text over photos**: the homepage hero puts white text on a photo under a 90–96% dark-green shade (mobile: a flat 90% shade). axe cannot measure contrast over images, so it reports these as “needs review”, not pass/fail. Worked out by hand: white on the shade colour (#04281B) is 15.9:1; at the 90% shade, even over a pure-white photo pixel, it is still about 11.9:1. Photo credits sit on an 80% black chip.')
 w('- **External reachability** is one automated check per host on 8 Dec 2026 (retried once for portals). It is shown on the Online systems page with its date.')
 open(os.path.join(ROOT, 'docs', 'qa-report.md'), 'w', encoding='utf8').write('\n'.join(out) + '\n')
 print('\n'.join(out[:20]))

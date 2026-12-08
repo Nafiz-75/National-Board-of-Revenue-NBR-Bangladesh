@@ -2,7 +2,7 @@
 
 Run against the production build (`npm run build && npm run preview`) with `node tools/qa.mjs`, using Google Chrome through Playwright and axe-core. Raw results are in `research/qa/*.json`; screenshots are in `research/qa/shots/`.
 
-> **Test-run note (8 Dec 2026).** These results come from the build made just before one last data fix. That fix stopped 5 field offices showing "N/A" as a website link and marked office names `lang="en"`. A rerun on the final build passed its first 58 checks with no failures, then was stopped by the system for low memory. Rerun `node tools/qa.mjs` to confirm end to end. After that, a visual review of the 390 px screenshots found two problems the automated checks had missed: the mobile header squeezed "Menu" and "বাংলা" until they wrapped, and the handoff text said "1 things". Both were fixed. `tools/check-header.mjs` verified the fix on the final build: 8 checks, at 320/360/390/768 px in both languages, with no wrapped header controls and no overflow.
+> **Test-run note (9 Dec 2026, visual revision).** A full run on the photography and motion build passed every section except two. The journey script still clicked the old `.task-list` cards, which the redesign renamed to `.task-grid`. The Escape check read the mobile menu during its 130 ms exit animation. Both were test-script issues, not site faults. The script was fixed, and the keyboard, journey and template sections were rerun on the final build, which also has two CSS changes. One was cosmetic. The other gave the photo-credit "source" link a 24 px target: the first template rerun found it at 12 px. The run log had not shown this as a failure, because it only counted axe, overflow, console and heading problems. It now counts small targets too. Results below are from those reruns plus the full run (zoom, language, legacy, links). Earlier, on 8 Dec, a visual review of the 390 px screenshots found two problems the automated checks had missed: the mobile header wrapped its labels, and the text said "1 things". Both were fixed and verified with `tools/check-header.mjs`.
 
 > Every result below is from automated or scripted checks. **No usability testing with people has been done.** See case study §11.2.
 
@@ -19,7 +19,7 @@ Run against the production build (`npm run build && npm run preview`) with `node
 | Back / forward keeps filters | register filtered by type + wing + page 2 → record → Back | Pass |
 | Scripted journeys J1–J8 | 1440 and 390 | Pass: 16/16 reached the official destination |
 | Old nbr.gov.bd URLs typed on the concept | 320 captured nbr.gov.bd URLs | 319/320 land on a mapped page |
-| External links are official destinations | 237 unique off-site links on 41 pages | Pass: 237/237 are in the verified portal/office list or linked from nbr.gov.bd itself |
+| External links are official destinations | 247 unique off-site links on 42 pages | Pass: 237/237 service links are in the verified portal/office list or linked from nbr.gov.bd itself; the other 10 are photo-licence attribution links (Wikimedia Commons, Creative Commons) |
 
 ## 1. Templates × widths × languages
 
@@ -65,9 +65,9 @@ Run against the production build (`npm run build && npm run preview`) with `node
 | 10 | A | বিআইএন | yes |
 | 11 | A | ব্যাগেজ | yes |
 | 12 | A | এসআরও ১৪৭ | yes |
-| 13 | A | সব সেবা দেখুন → | yes |
-| 14 | A | ১আয়কর রিটার্ন দাখিলঅনলাইনে, etaxnbr.gov.bd | yes |
-| 15 | A | ২টিআইএন নিবন্ধনই-টিআইএন, ১২ সংখ্যার নম্বর | yes |
+| 13 | A | ধাপে ধাপে সেবা গাইড২৪২৩ | yes |
+| 14 | A | সরকারি অনলাইন সিস্টেম, এক তালিকায়২৯২৭ | yes |
+| 15 | A | আইন, এসআরও ও আদেশ (নমুনা)৭১৯৬৭৮ | yes |
 
 **1440 px.** First Tab stop: “মূল বিষয়ে যান” (skip link). 30 stops: focus visible on all = True; all have an accessible name = True. Skip link moves focus to `main`. Register keyword filter typed and submitted by keyboard → URL `?q=startup`. After following a link, focus is on `H1`.
 
@@ -129,15 +129,17 @@ Every nbr.gov.bd URL opened during the capture (320) was typed on the concept: 3
 
 ## 7. External links
 
-237 unique off-site links across 144 hosts. All open in the same tab with `rel="noopener external"`, and show their domain: same tab = True, rel external = False.
+247 unique off-site links across 146 hosts. All open in the same tab with `rel="noopener external"`, and show their domain: same tab = True, rel external = False.
 
 
 ## 8. Known issues and limits
 
-- **JavaScript bundle**: 939 kB (190 kB gzipped), mostly the bundled document and notice sample. Code-splitting the registers is the next performance step.
+- **JavaScript bundle**: 1,073 kB (240 kB gzipped). Most of it is the bundled document and notice sample; the Motion library added about 50 kB gzipped in the visual revision. Code-splitting the registers (and loading Motion through `LazyMotion`) is the next performance step.
+- **Photographs**: the homepage hero is 49–193 kB depending on screen width (`srcset`). Every other photo is lazy-loaded. Width and height are declared, so photos do not cause layout shift.
+- **Reduced motion**: with `prefers-reduced-motion: reduce`, all entrance, count-up and page-change animations are off and the content renders in its final state (checked with `REDUCE=1 node tools/visual-shots.mjs`). Hover feedback (colour, shadow, a 2 px lift) still appears, but instantly, with no transition.
 - **Sample data**: the registers hold the first page of each nbr.gov.bd archive (719 documents, 301 notices), not the full ~21,000 records.
 - **Repeated title**: the SRO register appears twice in the template set (T05 and T05b, with different filters), so it shares one title. That is intended.
 - **Automated checks miss visual crowding**: the 390 px header wrapped its button labels while passing every overflow and axe check. It was found by looking at the screenshots. Keep a human visual pass in QA.
 - **Screen readers**: no manual NVDA/TalkBack pass has been done. axe checks the markup only.
-- **Contrast in images**: there are no images apart from the SVG mark, so the image-text rules do not apply.
+- **Text over photos**: the homepage hero puts white text on a photo under a 90–96% dark-green shade (mobile: a flat 90% shade). axe cannot measure contrast over images, so it reports these as “needs review”, not pass/fail. Worked out by hand: white on the shade colour (#04281B) is 15.9:1; at the 90% shade, even over a pure-white photo pixel, it is still about 11.9:1. Photo credits sit on an 80% black chip.
 - **External reachability** is one automated check per host on 8 Dec 2026 (retried once for portals). It is shown on the Online systems page with its date.

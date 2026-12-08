@@ -30,6 +30,7 @@ No interviews, usability sessions, surveys or analytics were available. Nothing 
 10. [Design system](#10-design-system)
 11. [Testing plan and presentation narrative](#11-testing-plan-and-presentation-narrative)
 12. [Verified results](#12-verified-results)
+13. [Visual revision: photography and motion (Dec 2026)](#13-visual-revision-photography-and-motion-dec-2026)
 
 ---
 
@@ -269,7 +270,7 @@ Files: `docs/wireframes/` (low-fidelity and mid-fidelity, desktop 1440 and mobil
 ## 10. Design system [PROPOSAL]
 Tokens: `src/styles/tokens.css`. Components: `src/components/`.
 
-- **Character:** civic and documentary, like a well-set government gazette. No gradients, hero photographs, stock imagery or tile grids.
+- **Character:** civic and documentary, like a well-set government gazette. No gradients, hero photographs, stock imagery or tile grids. *(Revised at the owner's request: §13 adds real, credited photographs, card depth and restrained motion. The IA, copy, handoff pattern and the rules above stay the same.)*
 - **Colour** (from the national flag, used sparingly):
 
   | Token | Value | Use |
@@ -381,3 +382,97 @@ Every row has a redesign route or an explicit disposition (merged, handoff, reti
 
 ### 12.5 What these results do not show
 They do not show that people find the right path, understand the handoff, or trust the domain names. That needs the research in §5.2 and §11.2, which is **[PENDING]**.
+
+---
+
+## 13. Visual revision: photography and motion (Dec 2026)
+
+**Why.** The project owner reviewed the first build and found that it "looks AI-generated": flat, text-only and generic. The goal stayed the same: a task-first, bilingual, accessible concept that hands people over to the right official system. This revision changes only the look and feel. The IA (§6), journeys (§7), copy (§8), handoff pattern and the "not official" labelling are unchanged. §10's original "no hero photographs" rule has been replaced by the rules below. **[PROPOSAL]**
+
+### 13.1 Method
+- **Direction:** from the UI/UX Pro Max design-system search for "government public service tax authority civic trust". It recommended:
+  - high contrast and accessible type;
+  - clear focus rings and skip links;
+  - a staggered list entrance (300–450 ms);
+  - avoiding "ornate design, low contrast, motion effects, AI purple/pink gradients".
+
+  The project's flag-green palette and Noto type were kept, not replaced by the generic navy/Atkinson suggestion.
+- **References (21st.dev):**
+  - [Facts Hero](https://21st.dev/@sajad/components/facts-hero): a hero photo with an "at a glance" card and rolling numbers.
+  - [Alternating Rows With Stats](https://21st.dev/@olewandowski1/components/features-2): a photo-plus-text band.
+
+  Their structure and behaviour were adapted to the project's own tokens; no Tailwind or shadcn styling was copied.
+- **Motion:** uses the `motion` library (the current name of Framer Motion), with one shared vocabulary in `src/components/Motion.tsx`:
+  - deceleration easing `[0.22, 1, 0.36, 1]`, 180 / 450 / 700 ms;
+  - movements of 8–28 px;
+  - opacity and transform only, no layout animation.
+
+### 13.2 What changed
+| Area | Before | After |
+|---|---|---|
+| Homepage start | White band: heading and search | Full-width photo of Motijheel, Dhaka under a 90–96% dark-green shade. Headline, lede and search rise in (load-in, once). Gold search button. "Try" examples as chips. An "at a glance" card with **real counts from the site's own data**: 24 service guides, 29 official systems, 719 documents (sample), 124 field offices, plus the 333 helpline. Each count rolls up once when it scrolls into view. |
+| Most needed | Ruled numbered list | Six cards with a task icon, a 50 ms staggered entrance and a hover lift |
+| By subject | Text list with a left rule | Photo cards: income tax (Dhaka offices), VAT (New Market), customs (Chittagong port), travel (Shahjalal airport). Payments and help use an icon panel, because no real, relevant photo was found. |
+| Official systems note | Blue bordered box | Navy band with a port photograph |
+| Category pages, About NBR | Text heading | Heading with a credited photo (About: the NBR building's gate, Segunbagicha) |
+| Header, footer | 3 px green rule | Green rule with a short flag-red segment. The nav underline grows on hover and marks the current section. |
+| Page change | Instant | 280 ms fade-up of the new page. Filter and paging changes do not replay it. |
+| Mobile menu | Instant | 180 ms fade/slide; it closes faster than it opens |
+
+### 13.3 Photographs: sources and rules
+All are real photographs from Wikimedia Commons, cropped and resized to WebP by `tools/photos.py`. The cropped versions keep the original licence.
+
+| Photo | Author | Licence | Used on |
+|---|---|---|---|
+| [Motijheel Commercial Area](https://commons.wikimedia.org/wiki/File:Motijheel_Commercial_Area_1.png) (2024) | Bikrampur | CC0 | Homepage hero |
+| [Dhaka](https://commons.wikimedia.org/wiki/File:Dhaka_(31939069165).jpg) (2016) | ASaber91 | CC BY 2.0 | Income tax |
+| [Dhaka New Market](https://commons.wikimedia.org/wiki/File:DHAKA_NEW_MARKET.jpg) (2019) | Fxxabir | CC BY-SA 4.0 | VAT |
+| [Containers, Port of Chittagong](https://commons.wikimedia.org/wiki/File:Stacking_Intermodal_container_in_Port_of_Chittagong_(13).jpg) (2015) | Moheen Reeyad | CC BY-SA 4.0 | Customs |
+| [Straddle carrier, Port of Chittagong](https://commons.wikimedia.org/wiki/File:Straddle_carrier_from_Port_of_Chittagong_(05).JPG) (2015) | Moheen Reeyad | CC BY-SA 4.0 | Official-systems band |
+| [Shahjalal Airport Terminal 2](https://commons.wikimedia.org/wiki/File:Hazrat_Shahjalal_International_Airport,_Dhaka_02.jpg) (2024) | Tarunsamanta | CC BY-SA 4.0 | Travel and baggage |
+| [National Board of Revenue Bhaban](https://commons.wikimedia.org/wiki/File:National_Board_of_Revenue_Bhaban.jpg) (2021) | Dead.rabbit | CC BY-SA 4.0 | About NBR |
+
+**Rules applied:**
+- **Credits:** every photo carries a visible credit (place, author, licence). The full list, with licence and source links, is at `/about-this-concept#photo-credits`.
+- **Alt text:** written in both languages and describes what is shown. The subject-card images are decorative (`alt=""`), because the card title says the same thing.
+- **Excluded content:**
+  - No AI-generated images and no NBR logo.
+  - No photos of ministers or officials. Commons has many Income Tax Fair and VAT Day photos, but they show identifiable politicians, so they were left out.
+  - The NBR building photo is cropped to the building and gate sign, leaving out the street-level campaign posters.
+  - The Motijheel crop removes a video-channel watermark.
+- **Weight:**
+  - The hero image is 49 / 119 / 193 kB at 720 / 1280 / 1920 px wide, picked with `srcset` and loaded eagerly with high priority. Every other photo is lazy-loaded and 18–170 kB.
+  - Width and height are declared, so photos do not shift the layout.
+
+### 13.4 Accessibility and motion rules
+- **Contrast over photos:** text over a photo sits under a dark-green shade of 90–96% (a flat 90% on mobile). White on the shade colour `#04281B` is 15.9:1, and about 11.9:1 even if the pixel behind is pure white. Photo credits sit on an 80% black chip. axe cannot measure contrast over images, so this was worked out by hand.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, every entrance, count-up, page-change and menu animation is turned off, and the content renders in its final state (`REDUCE=1 node tools/visual-shots.mjs`). Motion's own setting would still fade opacity, so `Reveal` renders a plain element instead.
+- **Counters:** each count-up keeps its final value in a visually hidden span for screen readers; the moving digits are `aria-hidden`.
+- **No dependence on animation:**
+  - Nothing waits for an animation before it works.
+  - Reveals run once and use transform and opacity only.
+  - The page fade does not replay when filters or the page number change.
+  - Focus still moves to the new page's `h1`.
+- **Focus on dark surfaces:** the focus ring switches to gold (`#FFD27A`) in the hero and the navy band, where the standard blue ring would have too little contrast.
+
+### 13.5 Verified results after the revision [TESTED]
+Production build, 9 Dec 2026, `node tools/qa.mjs`. Full detail: `docs/qa-report.md`.
+
+| Check | Result |
+|---|---|
+| axe-core WCAG 2.0/2.1/2.2 A+AA, 210 page checks (21 templates × 2 languages × 5 widths) | **0 violations**, 0 horizontal overflow, 0 console errors |
+| Targets ≥ 24 px | **0 undersized**, after one fix: the first rerun found the photo-credit "source" link was 12 px high |
+| Keyboard, 30 Tab stops at 1440 and 390 | 30/30 visible focus and named; mobile menu opens with Enter and closes with Escape, and focus returns to the button |
+| 200% zoom, 42 pages | 0 overflow, 0 clipped |
+| Language switch / Back-forward | 6/6 / pass |
+| Journeys J1–J8 | **16/16, same click counts as §12.2**. The new visuals added no steps. |
+| Old nbr.gov.bd links | 319/320 |
+| External links | 247 unique: 237 service links (all verified official destinations) and 10 photo-licence attribution links |
+
+**Cost:**
+- The JavaScript bundle grew from 939 kB (190 kB gzipped) to 1,073 kB (240 kB gzipped). Loading Motion through `LazyMotion`, and code-splitting the registers, would win this back.
+- The homepage now downloads one hero photo of 49–193 kB, depending on screen width.
+
+**Before/after screens:** `docs/screens/after-*.png`, regenerated for this revision. The new ones are `after-category-vat-1440.png` and `after-about-1440.png`.
+
+**Still not shown:** whether people find the photos helpful or distracting, or trust the site more because of them. That needs the usability research in §11.2, which is still **[PENDING]**.

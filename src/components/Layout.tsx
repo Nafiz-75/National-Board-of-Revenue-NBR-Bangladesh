@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { switchLangPath, t, useLang, type Lang, type StringKey } from '../lib/i18n';
 import { ConceptMark, IconClose, IconMenu, IconSearch, IconPhone } from './Icons';
 import { SearchForm } from './SearchForm';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { DUR, EASE_OUT } from './Motion';
 
 const NAV: { key: StringKey; path: string }[] = [
   { key: 'services', path: 'services' },
@@ -23,6 +25,7 @@ export function Layout() {
   const mainRef = useRef<HTMLElement>(null);
   const lastPath = useRef(loc.pathname);
   const other: Lang = lang === 'bn' ? 'en' : 'bn';
+  const reduce = useReducedMotion();
 
   // html lang follows the route language (WCAG 3.1.1)
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
@@ -94,8 +97,10 @@ export function Layout() {
             </ul>
           </div>
         </nav>
+        <AnimatePresence initial={false}>
         {menuOpen && (
-          <nav id="mobile-menu" className="mobile-menu" aria-label={lang === 'bn' ? 'প্রধান' : 'Main'}>
+          <motion.nav id="mobile-menu" className="mobile-menu" aria-label={lang === 'bn' ? 'প্রধান' : 'Main'}
+            {...(reduce ? {} : { initial: { opacity: 0, y: -8 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -6, transition: { duration: DUR.fast * 0.7 } }, transition: { duration: DUR.fast, ease: EASE_OUT } })}>
             <div className="wrap">
               <ul>
                 <li><NavLink to={`/${lang}`} end>{t('home', lang)} <span aria-hidden="true">›</span></NavLink></li>
@@ -106,8 +111,9 @@ export function Layout() {
               </ul>
               <p className="help-line"><IconPhone size={16} className="inline-ico" /> {lang === 'bn' ? 'আয়কর তথ্য: ৩৩৩ · ভ্যাট: ১৬৫৫৫' : 'Income tax info: 333 · VAT: 16555'}</p>
             </div>
-          </nav>
+          </motion.nav>
         )}
+        </AnimatePresence>
         {(searchOpen && !onSearchPage) && (
           <div className="search-panel" id="site-search">
             <div className="wrap">
@@ -117,7 +123,10 @@ export function Layout() {
         )}
       </header>
       <main id="main" ref={mainRef} tabIndex={-1}>
-        <Outlet />
+        {/* Route change: a short fade-up of the new page (opacity + 8px). Filters and paging (query changes) do not replay it. */}
+        <motion.div key={loc.pathname} {...(reduce ? {} : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.28, ease: EASE_OUT } })}>
+          <Outlet />
+        </motion.div>
       </main>
       <Footer lang={lang} />
     </>

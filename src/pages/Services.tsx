@@ -9,6 +9,8 @@ import { usePageTitle } from '../lib/meta';
 import { NotFound } from './NotFound';
 import { IconCheck, IconPhone } from '../components/Icons';
 import { hostCheck } from '../components/HostStatus';
+import { Photo } from '../components/Photo';
+import { CATEGORY_PHOTO } from '../data/photos';
 
 export function ServicesIndex() {
   const lang = useLang();
@@ -54,9 +56,12 @@ export function CategoryPage() {
     <>
       <Crumbs items={[{ label: t('services', lang), to: `/${lang}/services` }, { label: c.title[lang] }]} />
       <div className="wrap">
-        <header className="page-head">
-          <h1>{c.title[lang]}</h1>
-          <p className="lede">{c.intro[lang]}</p>
+        <header className={`page-head${CATEGORY_PHOTO[c.slug] ? ' with-photo' : ''}`}>
+          <div>
+            <h1>{c.title[lang]}</h1>
+            <p className="lede">{c.intro[lang]}</p>
+          </div>
+          {CATEGORY_PHOTO[c.slug] && <Photo id={CATEGORY_PHOTO[c.slug]!} sizes="(min-width: 900px) 420px, 100vw" priority />}
         </header>
         <ul className="service-list">
           {list.map((s) => {

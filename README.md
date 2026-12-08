@@ -51,6 +51,7 @@ npm run build && npm run preview     # terminal 1
 node tools/qa.mjs                    # terminal 2: all sections (~10 min)
 node tools/qa.mjs journeys           # or one section: templates | keyboard | zoom | lang | journeys | legacy | links | summary
 node tools/check-header.mjs          # narrow-width header check; serves dist/ itself, no preview server needed
+node tools/visual-shots.mjs          # full-page screenshots after scrolling (so reveal animations have run); REDUCE=1 for reduced motion
 python -I tools/qa-report.py         # regenerate docs/qa-report.md from research/qa/*.json
 ```
 
@@ -75,11 +76,14 @@ node tools/wireframes.mjs            # docs/wireframes/*.png
 
 ```
 src/
-  components/   Layout (header, nav, footer), Ext/HandoffButton, Rows, Pager, Crumbs, SearchForm, HostStatus, Icons
+  components/   Layout (header, nav, footer), Ext/HandoffButton, Rows, Pager, Crumbs, SearchForm, HostStatus, Icons,
+                Photo (credited photographs), Motion (Reveal, CountUp; reduced-motion aware)
   pages/        Home, Services (index/category/guide), Documents, Notices, Info (portals, contact, help, about, search, sitemap, route map, concept), NotFound
-  data/         documents/notices/offices JSON (captured), services.ts (verified service facts), institution.ts, routeMap.ts, portal-checks.json
+  data/         documents/notices/offices JSON (captured), services.ts (verified service facts), institution.ts, routeMap.ts, portal-checks.json,
+                photos.ts (photo sources, authors, licences, alt text)
+  assets/photos/ responsive WebP crops of Wikimedia Commons photographs (made by tools/photos.py)
   lib/          i18n (bn/en, digits, dates, language switch), page titles
-  styles/       tokens.css, base.css, pages.css
+  styles/       tokens.css, base.css, pages.css, visual.css (photography, cards, depth)
 research/       live capture, extracted data, comparables, verified service facts, QA output
 docs/           case study, screen inventory, QA report, wireframes, screens, research instruments
 tools/          capture, extraction, inventory, wireframe and QA scripts
@@ -90,6 +94,8 @@ tools/          capture, extraction, inventory, wireframe and QA scripts
 The raw live-site capture (`research/live-capture/2026-12-08/html/`, `shots/`, `pages.json`, link dumps and crawl logs; about 267 MB) is kept locally and not published. It includes officials' personal contact details from nbr.gov.bd pages, which this project links to rather than republishes. The derived, non-personal results are included: `documents.json`, `queue-remaining.json`, `portal-recheck.json`, `states/`, `research/extracted/*.json`, the screen inventory and the before/after screenshots. The rebuild steps above need the raw capture.
 
 ## Content sources
+
+- **Photographs** are real photos from Wikimedia Commons (CC0, CC BY 2.0 and CC BY-SA 4.0). Each one is credited on the page where it appears, and sources and licences are listed on /about-this-concept#photo-credits and in `src/data/photos.ts`. The cropped versions keep their original licence. There are no AI-generated images and no NBR logo.
 
 - Documents, notices and offices were captured from nbr.gov.bd on 8 Dec 2026. Each document links to NBR's original file. The registers hold a **sample**: the first page of each archive.
 - Service guidance uses only the facts in `research/verified-service-facts.md`, and each service page cites its sources.

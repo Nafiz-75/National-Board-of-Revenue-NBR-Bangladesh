@@ -13,6 +13,9 @@ import { num, t, useLang } from '../lib/i18n';
 import { usePageTitle } from '../lib/meta';
 import { IconPhone } from '../components/Icons';
 import { NotFound } from './NotFound';
+import { Photo } from '../components/Photo';
+import { PHOTOS } from '../data/photos';
+import { IconExternal } from '../components/Icons';
 
 
 /* ------------------------------------------------------------------ Online systems */
@@ -212,9 +215,12 @@ export function AboutIndex() {
     <>
       <Crumbs items={[{ label: t('about', lang) }]} />
       <div className="wrap">
-        <header className="page-head">
-          <h1>{bn ? 'জাতীয় রাজস্ব বোর্ড সম্পর্কে' : 'About the National Board of Revenue'}</h1>
-          <p className="lede">{bn ? 'বাংলাদেশের কর প্রশাসনের শীর্ষ সংস্থা — আয়কর, ভ্যাট ও কাস্টমস।' : 'The apex body of tax administration in Bangladesh — income tax, VAT and customs.'}</p>
+        <header className="page-head with-photo">
+          <div>
+            <h1>{bn ? 'জাতীয় রাজস্ব বোর্ড সম্পর্কে' : 'About the National Board of Revenue'}</h1>
+            <p className="lede">{bn ? 'বাংলাদেশের কর প্রশাসনের শীর্ষ সংস্থা — আয়কর, ভ্যাট ও কাস্টমস।' : 'The apex body of tax administration in Bangladesh — income tax, VAT and customs.'}</p>
+          </div>
+          <Photo id="bhaban" className="square" sizes="(min-width: 900px) 420px, 100vw" />
         </header>
         <div className="directory">
           {INFO_GROUPS.map((g) => (
@@ -483,6 +489,24 @@ export function AboutConcept() {
           <h2>{bn ? 'তথ্য কোথা থেকে' : 'Where the content comes from'}</h2>
           <p>{bn ? `৮ ডিসেম্বর ২০২৬-এ nbr.gov.bd থেকে সংগৃহীত: ${num(DOCUMENTS.length, lang)}টি নথি, ${num(NOTICES.length, lang)}টি বিজ্ঞপ্তি, ${num(OFFICES.length, lang)}টি মাঠ অফিস, ${num(PORTALS.length, lang)}টি সরকারি অনলাইন সিস্টেম। প্রতিটি নথির লিংক এনবিআরের আসল ফাইলে যায়।` : `Captured from nbr.gov.bd on 8 Dec 2026: ${DOCUMENTS.length} documents, ${NOTICES.length} notices, ${OFFICES.length} field offices and ${PORTALS.length} official online systems. Every document link opens NBR’s original file.`}</p>
           <p>{bn ? 'সেবার বিবরণ এনবিআরের প্রশ্নোত্তর পাতা ও পোর্টালের নিজস্ব পাতা থেকে; প্রতিটি সেবা পাতায় উৎস দেওয়া আছে।' : 'Service guidance comes from NBR’s FAQ pages and the portals’ own pages; each service page lists its sources.'}</p>
+          <h2 id="photo-credits">{bn ? 'ছবির উৎস ও লাইসেন্স' : 'Photo sources and licences'}</h2>
+          <p>{bn
+            ? 'সব ছবি উইকিমিডিয়া কমন্স থেকে নেওয়া আসল আলোকচিত্র, উন্মুক্ত লাইসেন্সে। আকার ছোট করা ও কাটা (ক্রপ) হয়েছে; পরিবর্তিত ছবিও একই লাইসেন্সে। কোনো ছবি এআই দিয়ে তৈরি নয়, এবং এনবিআরের লোগো ব্যবহার করা হয়নি।'
+            : 'Every photo is a real photograph from Wikimedia Commons, used under an open licence. They have been cropped and resized; the adapted versions keep the same licence. No image is AI-generated, and NBR’s logo is not used.'}</p>
+          <ul className="credits">
+            {Object.values(PHOTOS).map((p) => (
+              <li key={p.id}>
+                <img src={p.src} alt="" width={88} height={66} loading="lazy" decoding="async" />
+                <p>
+                  <b>{p.place[lang]}</b><br />
+                  {bn ? 'ছবি' : 'Photo'}: <span lang="en">{p.author}</span> · {num(p.taken.slice(0, 4), lang)}<br />
+                  <a href={p.licenseUrl} rel="noopener external license">{p.license}</a>
+                  {' · '}
+                  <a href={p.source} rel="noopener external">{bn ? 'মূল ফাইল' : 'Original file'}<IconExternal /></a>
+                </p>
+              </li>
+            ))}
+          </ul>
           <h2>{bn ? 'কেস স্টাডি' : 'Case study'}</h2>
           <p>{bn ? 'গবেষণা, সমস্যা, নকশার সিদ্ধান্ত ও পরীক্ষার ফলাফল প্রকল্পের docs/case-study.md ফাইলে।' : 'Research, findings, design decisions and test results are in the project’s docs/case-study.md.'}</p>
         </article></div>
