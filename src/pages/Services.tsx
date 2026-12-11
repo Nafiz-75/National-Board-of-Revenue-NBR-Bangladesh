@@ -1,3 +1,4 @@
+import { serviceArt } from '../data/art';
 import { Link, useParams } from 'react-router-dom';
 import { CATEGORIES, DOCUMENTS, SERVICES } from '../data';
 import { DocRow } from '../components/Rows';
@@ -159,9 +160,12 @@ export function ServicePage() {
             {s.before && s.before.length > 0 && (
               <section aria-labelledby="before-h" className="before">
                 <h2 id="before-h">{bn ? 'শুরু করার আগে যা লাগবে' : 'What you need before you start'}</h2>
-                <ul className="checklist">
-                  {s.before.map((b, i) => <li key={i}><IconCheck size={18} /> <span>{L(b)}</span></li>)}
-                </ul>
+                <div className={`before-panel${serviceArt(`${s.category}/${s.slug}`) ? ' has-art' : ''}`}>
+                  <ul className="checklist">
+                    {s.before.map((b, i) => <li key={i}><IconCheck size={18} /> <span>{L(b)}</span></li>)}
+                  </ul>
+                  {serviceArt(`${s.category}/${s.slug}`) && <img className="before-art" src={serviceArt(`${s.category}/${s.slug}`)} alt="" width="384" height="384" loading="lazy" decoding="async" />}
+                </div>
               </section>
             )}
             {s.steps && (

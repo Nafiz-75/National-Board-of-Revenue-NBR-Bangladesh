@@ -321,12 +321,18 @@ All text pairs were checked at 4.5:1 or better by axe on every template; large d
 - **IBM Plex Mono** for domains, reference numbers and hotlines, so a domain always reads as a domain.
 - All fonts are self-hosted.
 
+### 10.3a Corners, depth and illustration
+- **Three radii, used everywhere:** 8 px for inputs and buttons, 14 px for cards, 22 px for feature panels (the subject card, the e-Return banner, the notices panel).
+- **One light source.** Cards lift with a fine 1 px border and a faint shadow that falls down and slightly out (`--sh-card`); feature panels and the selected subject use a deeper version (`--sh-lift`). Dense lists, registers and tables stay flat, with hairline dividers.
+- **Illustration where it helps, one subject per place.** Each audience tab has its own set of task illustrations on mint tiles. A service guide with a “What you need before you start” checklist shows the illustration for that service beside the checklist (on a phone it follows the list, so the heading, the key facts and the action come first). The hero artwork is used once; the e-Return banner, the “Help by phone” card and the task tiles each have their own drawing.
+- **The e-Return banner** places its artwork flush to the panel's right edge and fades it into the mint field over its left quarter, so it reads as one surface rather than a picture beside text.
+
 ### 10.4 Layout
 1920 px is the design reference, with a 1680 px content column and gutters up to 56 px. Below 1100 px the hero stacks with the illustration below the search, and cards fall to one column. The scale is a 4 px base (4, 8, 12, 16, 20, 24, 32, 40, 48, 64).
 
 ### 10.5 Components
 - **Navigation:** concept bar, sticky header that condenses on scroll, nav with a gliding highlight, mobile menu, breadcrumbs, command palette.
-- **Home:** illustrated hero with search, “Popular” chips and the 333 helpline; a “Latest notices” band (three newest public notices); the “Find your task” finder, with six audience tabs and an illustration on every task; a band of eight official portals with their domains; “Browse by subject”, a feature card that changes as a subject is chosen; notice tabs with a help sidebar; and an e-Return banner.
+- **Home:** illustrated hero with search, “Popular” chips and the 333 helpline; a “Latest notices” band (three newest public notices); the “Find your task” finder, with six audience tabs and an illustration on every task; a band of eight official portals with their domains; “Browse by subject”, a raised feature card that changes as a subject is chosen, beside a list of subject cards; a “Latest notices” panel with a dated timeline, a help-by-phone card and a site-at-a-glance strip; and an e-Return banner.
 - **Content:** register row (date, title, meta, file button), document “memo” header, service checklist, numbered steps, callouts for caution, urgent and external.
 - **Search and filters:** search form, filter panel whose state lives in the URL (shareable; Back works).
 - **Hand-off:** a box that names the destination in monospace and warns users to enter passwords and OTPs there, never here.

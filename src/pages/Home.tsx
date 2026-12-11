@@ -10,6 +10,7 @@ import { CountUp, Reveal } from '../components/Motion';
 import { Intents } from '../components/Intents';
 import { PortalBand } from '../components/Marquee';
 import { Subjects } from '../components/Subjects';
+import { PhoneArt } from '../components/Art';
 import heroArt from '../assets/art/hero-1962.webp';
 import heroArtSm from '../assets/art/hero-1200.webp';
 import weave from '../assets/art/weave.webp';
@@ -119,51 +120,52 @@ export function Home() {
         <p className="subjects-foot"><Link className="more-link" to={`/${lang}/about-this-concept#photo-credits`}>{bn ? 'ছবির উৎস ও লাইসেন্স' : 'Photo sources and licences'} <IconExternal size={14} /></Link></p>
       </section>
 
-      <div className="wrap home-grid section">
-        <Reveal as="section" className="home-notices" labelledBy="notices-h">
-          <div className="section-head">
-            <h2 id="notices-h">{bn ? 'সর্বশেষ বিজ্ঞপ্তি' : 'Latest notices'}</h2>
-            <Link className="more-link" to={`/${lang}/notices`}>{bn ? 'সব বিজ্ঞপ্তি' : 'All notices'} <IconArrow size={16} /></Link>
-          </div>
-          <NoticeTabs />
-        </Reveal>
-
-        <aside className="home-side" aria-label={bn ? 'সাহায্য ও এক নজরে' : 'Help and at a glance'}>
-          <Reveal as="section" className="side-card help-card" delay={0.06} labelledBy="help-h">
-            <h2 id="help-h">{bn ? 'ফোনে সাহায্য' : 'Help by phone'}</h2>
-            <p className="side-label">{bn ? 'আয়কর তথ্য ও সেবা' : 'Income tax information'}</p>
-            <p className="big-number"><IconPhone size={26} /><a href="tel:333">{num(333, lang)}</a></p>
-            <dl className="hotlines">
-              <div><dt>{bn ? 'ভ্যাট অনলাইন' : 'VAT online'}</dt><dd><a href="tel:16555">16555</a></dd></div>
-              <div><dt>{bn ? 'ই-রিটার্ন' : 'e-Return'}</dt><dd><a href="tel:09643717171">09643 717171</a></dd></div>
-              <div><dt>{bn ? 'বিএসডব্লিউ' : 'BSW'}</dt><dd><a href="tel:16139">16139</a></dd></div>
-            </dl>
-          </Reveal>
-          <Reveal as="section" className="side-card stats-card" delay={0.12} labelledBy="facts-h">
-            <div className="side-head">
-              <h2 id="facts-h">{bn ? 'এই সাইটে এক নজরে' : 'This site at a glance'}</h2>
-              <span>{fmtDate('2026-12-08', lang)}</span>
+      <section className="wrap section news6" aria-labelledby="notices-h">
+        <div className="news6-card">
+        <div className="news6-grid">
+          <Reveal className="news6-main">
+            <div className="news6-head">
+              <h2 id="notices-h">{bn ? 'সর্বশেষ বিজ্ঞপ্তি' : 'Latest notices'}</h2>
+              <span className="news6-rule" aria-hidden="true" />
+              <Link className="news6-all" to={`/${lang}/notices`}>{bn ? 'বিজ্ঞপ্তির আর্কাইভ' : 'View notice archive'} <IconArrow size={18} /></Link>
             </div>
-            <ul className="stat-grid">
-              {facts.map((f) => (
-                <li key={f.to}><Link to={`/${lang}/${f.to}`} data-figma="Stat"><b><CountUp value={f.n} lang={lang} /></b><span>{bn ? f.bn : f.en}</span></Link></li>
-              ))}
-            </ul>
+            <NoticeTabs />
           </Reveal>
-          <Reveal as="section" className="side-card pro-card" delay={0.18} labelledBy="pro-h">
-            <h2 id="pro-h">{bn ? 'নম্বর বা নথি জানা আছে?' : 'Know the number or document?'}</h2>
-            <ul className="doc-jump">
-              {(['sro', 'go', 'form', 'act'] as const).map((k) => (
-                <li key={k}><Link to={`/${lang}/documents?type=${k}`}>{DOC_TYPES[k][lang]}</Link> <span className="num">{num(counts[k], lang)}</span></li>
-              ))}
-            </ul>
-            {paripatra && (
-              <p className="pin"><span className="tag general">{DOC_TYPES.paripatra[lang]}</span>{' '}
-                <Link to={`/${lang}/documents/${paripatra.id}`} lang={pick(paripatra.title, lang).lang}>{pick(paripatra.title, lang).text}</Link></p>
-            )}
-          </Reveal>
-        </aside>
-      </div>
+          <aside className="news6-side" aria-label={bn ? 'সাহায্য ও নথি' : 'Help and documents'}>
+            <Reveal as="section" className="news6-help" delay={0.06} labelledBy="help-h">
+              <PhoneArt className="news6-phone" />
+              <h2 id="help-h">{bn ? 'ফোনে সাহায্য' : 'Help by phone'}</h2>
+              <p className="side-label">{bn ? 'আয়কর তথ্য ও সেবা' : 'Income tax information'}</p>
+              <p className="big-number"><IconPhone size={30} /><a href="tel:333">{num(333, lang)}</a></p>
+              <dl className="hotlines">
+                <div><dt>{bn ? 'ভ্যাট অনলাইন' : 'VAT online'}</dt><dd><a href="tel:16555">16555</a></dd></div>
+                <div><dt>{bn ? 'ই-রিটার্ন' : 'e-Return'}</dt><dd><a href="tel:09643717171">09643 717171</a></dd></div>
+                <div><dt>{bn ? 'বিএসডব্লিউ' : 'BSW'}</dt><dd><a href="tel:16139">16139</a></dd></div>
+              </dl>
+              <h2 className="news6-doc-h" id="pro-h">{bn ? 'নথি খুঁজুন' : 'Find a document'}</h2>
+              <ul className="doc-jump">
+                {(['sro', 'go', 'form', 'act'] as const).map((k) => (
+                  <li key={k}><Link to={`/${lang}/documents?type=${k}`}>{DOC_TYPES[k][lang]}</Link> <span className="num">{num(counts[k], lang)}</span></li>
+                ))}
+              </ul>
+              {paripatra && (
+                <Link className="news6-circular" to={`/${lang}/documents/${paripatra.id}`} lang={pick(paripatra.title, lang).lang}>
+                  <span>{pick(paripatra.title, lang).text}</span> <IconArrow size={18} />
+                </Link>
+              )}
+            </Reveal>
+          </aside>
+        </div>
+        <Reveal as="section" className="news6-glance" labelledBy="facts-h">
+          <h2 id="facts-h">{bn ? 'এই সাইটে এক নজরে' : 'This site at a glance'} <span>· {fmtDate('2026-12-08', lang)}</span></h2>
+          <ul>
+            {facts.map((f) => (
+              <li key={f.to}><Link to={`/${lang}/${f.to}`} data-figma="Stat"><b><CountUp value={f.n} lang={lang} /></b><span>{bn ? f.bn : f.en}</span></Link></li>
+            ))}
+          </ul>
+        </Reveal>
+        </div>
+      </section>
 
       <section className="wrap section" aria-labelledby="cta-h">
         <Reveal className="cta6">
@@ -181,14 +183,14 @@ export function Home() {
               <li>{bn ? 'যাচাই করে জমা দিন' : 'Review and submit'}</li>
             </ol>
           </div>
-          <img className="cta6-art" src={weave} alt="" width="1456" height="840" loading="lazy" decoding="async" />
+          <img className="cta6-art" src={weave} alt="" width="907" height="523" loading="lazy" decoding="async" />
         </Reveal>
       </section>
     </div>
   );
 }
 
-/** Notices filtered by kind. ARIA tabs pattern: arrow keys move between tabs; the panel lists the six newest. */
+/** Notices filtered by kind. ARIA tabs pattern: arrow keys move between tabs; the panel lists the six newest, grouped on a dated rail. */
 function NoticeTabs() {
   const lang = useLang();
   const bn = lang === 'bn';
@@ -206,24 +208,38 @@ function NoticeTabs() {
     setTab(TABS[j]);
     refs.current[j]?.focus();
   };
+  const parts = (iso?: string) => {
+    if (!iso) return null;
+    const d = new Date(`${iso}T00:00:00Z`);
+    const loc2 = bn ? 'bn-BD' : 'en-GB';
+    return {
+      day: num(d.getUTCDate(), lang).toString().padStart(bn ? 1 : 2, '0'),
+      month: d.toLocaleDateString(loc2, { month: 'short', timeZone: 'UTC' }),
+      year: d.toLocaleDateString(loc2, { year: 'numeric', timeZone: 'UTC' }),
+    };
+  };
   return (
     <>
-      <div className="tabs" role="tablist" aria-label={bn ? 'বিজ্ঞপ্তির ধরন' : 'Notice type'}>
+      <div className="tabs news6-tabs" role="tablist" aria-label={bn ? 'বিজ্ঞপ্তির ধরন' : 'Notice type'}>
         {TABS.map((k, i) => (
           <button key={k} ref={(el) => { refs.current[i] = el; }} type="button" role="tab" id={`nt-${k}`} aria-selected={tab === k} aria-controls="nt-panel"
             tabIndex={tab === k ? 0 : -1} className="tab" onClick={() => setTab(k)} onKeyDown={(e) => onKey(e, i)}>
-            {tab === k && <motion.span layoutId="notice-pill" className="intent-pill" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
             <span>{label(k)}</span>
+            {tab === k && <motion.span layoutId="notice-line" className="intent-line red" transition={{ type: 'spring', stiffness: 460, damping: 38 }} />}
           </button>
         ))}
       </div>
       <div id="nt-panel" role="tabpanel" aria-labelledby={`nt-${tab}`} className="notice-panel">
-        <ul className="notice-list">
-          {rows.map((n) => {
+        <ol className="notice-rail">
+          {rows.map((n, i) => {
             const p = pick(n.title as { bn: string; en?: string }, lang);
+            const dt = parts(n.date);
+            const first = i === 0 || rows[i - 1].date !== n.date;
             return (
-              <li key={n.id} data-figma="Notice row">
-                <span className="n-ico" aria-hidden="true"><IconDoc size={20} /></span>
+              <li key={n.id} className={first ? 'is-first' : undefined} data-figma="Notice row">
+                <span className="n-date">{first && dt && (<><b>{dt.day}</b><span>{dt.month}</span><span>{dt.year}</span></>)}</span>
+                <span className="n-dot" aria-hidden="true" />
+                <span className="n-ico" aria-hidden="true"><IconDoc size={22} /></span>
                 <div className="n-body">
                   <Link to={`/${lang}/notices/${n.id}`} state={{ from: loc.pathname }} lang={p.lang} className="n-title">{p.text}</Link>
                   <span className="n-meta">
@@ -232,13 +248,11 @@ function NoticeTabs() {
                     {p.lang !== lang && <span className="tag lang">{p.lang === 'bn' ? t('onlyBn', lang) : t('onlyEn', lang)}</span>}
                   </span>
                 </div>
-                <a className="btn outline sm" href={n.file} rel="noopener" aria-label={`${bn ? 'দেখুন' : 'View'} ${fileExt(n.file)}: ${p.text}`}>
-                  {bn ? 'দেখুন' : 'View'} <IconExternal size={14} />
-                </a>
+                <a className="n-open" href={n.file} rel="noopener" aria-label={`${bn ? 'দেখুন' : 'View'} ${fileExt(n.file)}: ${p.text}`}><IconArrow size={22} /></a>
               </li>
             );
           })}
-        </ul>
+        </ol>
         {rows.length === 0 && <p className="meta-note">{bn ? 'এই ধরনের কোনো সাম্প্রতিক বিজ্ঞপ্তি নেই।' : 'No recent notices of this type.'}</p>}
         <p className="meta-note">{bn
           ? `কর্মী প্রশাসনের আদেশ (বদলি, পিআরএল) এখানে নেই — বিজ্ঞপ্তি তালিকায় পাবেন। তথ্য সংগ্রহ: ${fmtDate('2026-12-08', lang)}।`

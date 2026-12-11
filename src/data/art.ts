@@ -17,3 +17,27 @@ export const TOP_COLUMNS: { art: string; bn: string; en: string; tasks: number[]
   { art: 'customs-and-travel', bn: 'কাস্টমস ও ভ্রমণ', en: 'Customs and travel', tasks: [4, 5] },
 ];
 export const topArt = (n: string) => taskArt('most-needed-categories', n);
+
+/** Illustration for a service guide, keyed `category/slug`. Each page gets its own subject; services without artwork show none. */
+export const SERVICE_ART: Record<string, [string, string]> = {
+  'income-tax/e-return': ['individual-taxpayer', 'file-e-return'],
+  'income-tax/e-tin': ['individual-taxpayer', 'register-e-tin'],
+  'income-tax/return-verify': ['individual-taxpayer', 'verify-return-psr'],
+  'income-tax/source-tax': ['individual-taxpayer', 'tax-deducted-at-source'],
+  'income-tax/support-ticket': ['individual-taxpayer', 'e-return-support'],
+  'payments/a-chalan': ['individual-taxpayer', 'pay-by-a-chalan'],
+  'vat/registration': ['business-owner', 'vat-registration'],
+  'vat/returns': ['business-owner', 'file-vat-returns'],
+  'vat/bin-search': ['business-owner', 'check-business-bin'],
+  'vat/vat-agents': ['business-owner', 'vat-agents-and-advisers'],
+  'vat/learn-vat': ['business-owner', 'learn-vat-online'],
+  'customs/asycuda': ['importer-exporter', 'customs-declarations'],
+  'customs/bsw': ['importer-exporter', 'trade-licenses-permits'],
+  'customs/tariff': ['importer-exporter', 'duty-rates-and-hs-codes'],
+  'customs/bond': ['importer-exporter', 'bonded-businesses'],
+  'customs/e-auction': ['importer-exporter', 'customs-e-auctions'],
+  'customs/advance-ruling': ['importer-exporter', 'advance-rulings'],
+  'travel/baggage-rules': ['traveler', 'baggage-rules'],
+  'travel/travel-tax': ['traveler', 'pay-travel-tax'],
+};
+export const serviceArt = (key: string): string => { const a = SERVICE_ART[key]; return a ? taskArt(a[0], a[1]) : ''; };
