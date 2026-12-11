@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { useRef, useState, type ComponentType, type KeyboardEvent } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { CATEGORIES, DOCUMENTS, NOTICES, NOTICE_KINDS, DOC_TYPES, OFFICES, PORTALS, SERVICES } from '../data';
 import type { NoticeKind, NoticeRecord } from '../data/types';
 import { CATEGORY_PHOTO, PHOTOS } from '../data/photos';
@@ -8,20 +8,21 @@ import { isStaffNotice } from './Notices';
 import { SearchForm } from '../components/SearchForm';
 import { fileExt } from '../components/Rows';
 import { Photo, PhotoCredit } from '../components/Photo';
-import { CountUp, DUR, EASE_OUT, Reveal, itemVariants, listVariants } from '../components/Motion';
+import { CountUp, Reveal } from '../components/Motion';
+import { Intents } from '../components/Intents';
+import { SystemsTicker } from '../components/Marquee';
+import type { OrbitNode } from '../components/Hero3D';
+import { ScrollTrigger, useGsap, useMagnetic, prefersReduced } from '../lib/fx';
 import { fmtDate, num, pick, t, useLang } from '../lib/i18n';
 import { usePageTitle } from '../lib/meta';
-import { IconArrow, IconBag, IconChevronRight, IconDoc, IconExternal, IconIdCard, IconPhone, IconReturn, IconShip, IconShop, IconWallet } from '../components/Icons';
+import { IconArrow, IconDoc, IconExternal, IconPhone } from '../components/Icons';
 
-type Ico = ComponentType<{ size?: number; className?: string }>;
-const TOP_TASKS: { to: string; bn: string; en: string; bnHint: string; enHint: string; Icon: Ico }[] = [
-  { to: 'services/income-tax/e-return', bn: 'আয়কর রিটার্ন দাখিল', en: 'File an income-tax return', bnHint: 'অনলাইনে, etaxnbr.gov.bd', enHint: 'Online, at etaxnbr.gov.bd', Icon: IconReturn },
-  { to: 'services/income-tax/e-tin', bn: 'টিআইএন নিবন্ধন', en: 'Get a TIN', bnHint: 'ই-টিআইএন, ১২ সংখ্যার নম্বর', enHint: 'e-TIN, a 12-digit number', Icon: IconIdCard },
-  { to: 'services/vat/registration', bn: 'ভ্যাট নিবন্ধন (বিআইএন)', en: 'Register for VAT (BIN)', bnHint: 'দোকান বা ব্যবসার জন্য', enHint: 'For a shop or business', Icon: IconShop },
-  { to: 'services/payments/a-chalan', bn: 'কর পরিশোধ', en: 'Pay tax', bnHint: 'এ-চালান ও ই-পেমেন্ট', enHint: 'A-Chalan and ePayment', Icon: IconWallet },
-  { to: 'services/travel/baggage-rules', bn: 'ব্যাগেজ রুলস', en: 'Baggage rules', bnHint: 'বিদেশ থেকে কী আনা যায়', enHint: 'What you can bring from abroad', Icon: IconBag },
-  { to: 'services/customs/asycuda', bn: 'আমদানি-রপ্তানি শুল্কায়ন', en: 'Import and export clearance', bnHint: 'অ্যাসাইকুডা ও বিএসডব্লিউ', enHint: 'ASYCUDA and BSW', Icon: IconShip },
-];
+const Hero3D = lazy(() => import('../components/Hero3D'));
+
+/** Splits a line into words so GSAP can lift them one by one; the text stays whole for screen readers and without JS. */
+const Words = ({ text }: { text: string }) => (
+  <>{text.split(' ').map((w, i) => (<span key={i}><span className="w"><span className="wi">{w}</span></span>{' '}</span>))}</>
+);
 
 const TABS: ('all' | NoticeKind)[] = ['all', 'press', 'update', 'public-notice', 'tender'];
 
@@ -29,12 +30,11 @@ export function Home() {
   const lang = useLang();
   const bn = lang === 'bn';
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
+  const root = useRef<HTMLDivElement>(null);
   usePageTitle(bn ? 'প্রথম পাতা' : 'Home');
   const paripatra = DOCUMENTS.find((d) => d.type === 'paripatra');
   const counts = Object.fromEntries((['act', 'sro', 'form', 'go'] as const).map((k) => [k, DOCUMENTS.filter((d) => d.type === k).length]));
-  // Hero load-in: skipped entirely with reduced motion.
-  const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: DUR.slow, ease: EASE_OUT, delay } });
 
   const facts = [
     { n: SERVICES.length, bn: 'সেবা গাইড', en: 'Service guides', to: 'services' },
@@ -42,74 +42,105 @@ export function Home() {
     { n: DOCUMENTS.length, bn: 'আইন, এসআরও ও আদেশ', en: 'Acts, SROs and orders', to: 'documents' },
     { n: OFFICES.length, bn: 'মাঠ অফিসের ঠিকানা', en: 'Field office addresses', to: 'contact' },
   ];
-  const latest = NOTICES.filter((n) => !isStaffNotice(n)).slice(0, 3);
   const popular = bn ? ['ই-রিটার্ন', 'টিআইএন', 'কর পরিশোধ', 'ভ্যাট'] : ['e-Return', 'TIN', 'Tax payment', 'VAT'];
+  const latest = NOTICES.filter((n) => !isStaffNotice(n)).slice(0, 3);
+
+  // Six subject areas, three rings, opposite sides of each ring
+  const SHORT: Record<string, { bn: string; en: string }> = {
+    'income-tax': { bn: 'আয়কর', en: 'Income tax' }, vat: { bn: 'ভ্যাট', en: 'VAT' }, customs: { bn: 'কাস্টমস', en: 'Customs' },
+    travel: { bn: 'ভ্রমণ', en: 'Travel' }, payments: { bn: 'পরিশোধ', en: 'Payments' }, help: { bn: 'সাহায্য', en: 'Help' },
+  };
+  const nodes: OrbitNode[] = useMemo(() => CATEGORIES.map((c, i) => ({
+    id: c.slug, label: (SHORT[c.slug] ?? c.title)[lang], to: `/${lang}/services/${c.slug}`, ring: (i % 3) as 0 | 1 | 2, phase: i * 1.9 + 0.4,
+  })), [lang]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useMagnetic(root);
+
+  // Hero: one timeline. Words lift out of their masks, the disc scales in, the nodes and notice cards follow.
+  useGsap(root, (g) => {
+    const tl = g.timeline({ defaults: { ease: 'power3.out' } });
+    tl.from('.hero-kicker', { opacity: 0, y: 14, duration: 0.5 })
+      .from('.hero h1 .wi', { yPercent: 115, duration: 0.8, stagger: 0.07 }, '-=0.25')
+      .from('.hero .lede', { opacity: 0, y: 18, duration: 0.6 }, '-=0.45')
+      .from('.hero .search-form', { opacity: 0, y: 22, scale: 0.98, duration: 0.6 }, '-=0.4')
+      .from('.hero .try > *', { opacity: 0, y: 10, duration: 0.4, stagger: 0.05 }, '-=0.35')
+      .from('.orbit-disc', { scale: 0.7, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.2)
+      .from('.hero-disc', { scale: 0, rotate: -40, duration: 0.8, ease: 'back.out(1.8)' }, 0.9)
+      .from('.orbit-node', { opacity: 0, scale: 0.6, duration: 0.5, stagger: 0.08 }, 1.0)
+      .from('.now-card', { opacity: 0, y: 46, duration: 0.7, stagger: 0.1 }, 0.9);
+    // the stage drifts slower than the page; the copy holds
+    g.to('.orbit-stage', { yPercent: -7, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    // section headings: a red rule draws under each, once
+    g.utils.toArray<HTMLElement>('.section-head h2').forEach((h) => {
+      g.fromTo(h, { '--rule': 0 }, { '--rule': 1, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
+    });
+    // photographs in the subject mosaic move a little against their frames
+    g.utils.toArray<HTMLElement>('.subject-img img').forEach((img) => {
+      g.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('li'), start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    return () => ScrollTrigger.getAll().forEach((s) => s.kill());
+  }, []);
 
   return (
-    <div className="home">
+    <div className="home" ref={root}>
       <section className="hero" aria-labelledby="start-h" data-fc="Hero">
-        <div className="hero-field">
+        <div className="wrap hero-grid">
           <div className="hero-copy">
-            <motion.p className="hero-kicker" {...rise(0)}>{bn ? 'জাতীয় রাজস্ব বোর্ড · আয়কর, ভ্যাট ও কাস্টমস' : 'National Board of Revenue · Income tax, VAT and customs'}</motion.p>
-            <motion.h1 id="start-h" {...rise(0.05)}>{bn ? 'আপনি কী করতে চান?' : 'What do you need to do?'}</motion.h1>
-            <motion.p className="lede" {...rise(0.1)}>{bn
+            <p className="hero-kicker">{bn ? 'জাতীয় রাজস্ব বোর্ড · আয়কর, ভ্যাট ও কাস্টমস' : 'National Board of Revenue · Income tax, VAT and customs'}</p>
+            <h1 id="start-h" aria-label={bn ? 'আপনি কী করতে চান?' : 'What do you need to do?'}><span aria-hidden="true"><Words text={bn ? 'আপনি কী করতে চান?' : 'What do you need to do?'} /></span></h1>
+            <p className="lede">{bn
               ? 'আয়কর, ভ্যাট ও কাস্টমসের সেবা, ই-রিটার্ন, পরিশোধ, বিজ্ঞপ্তি ও তথ্য — এক জায়গায়। কোন বিভাগ বা পোর্টাল, তা জানার দরকার নেই।'
-              : 'Find income tax, VAT and customs services, e-Return, payments, notices and information in one place — without needing to know which wing or portal handles it.'}</motion.p>
-            <motion.div {...rise(0.16)}>
-              <SearchForm big onSubmit={(v) => navigate(`/${lang}/search?q=${encodeURIComponent(v)}`)} />
-              <p className="try">
-                <span>{bn ? 'জনপ্রিয়:' : 'Popular:'}</span>
-                {popular.map((q) => (
-                  <Link key={q} className="try-chip" to={`/${lang}/search?q=${encodeURIComponent(q)}`}>{q}</Link>
-                ))}
-              </p>
-            </motion.div>
+              : 'Find income tax, VAT and customs services, e-Return, payments, notices and information in one place — without needing to know which wing or portal handles it.'}</p>
+            <SearchForm big onSubmit={(v) => navigate(`/${lang}/search?q=${encodeURIComponent(v)}`)} />
+            <p className="try">
+              <span>{bn ? 'জনপ্রিয়:' : 'Popular:'}</span>
+              {popular.map((q) => (<Link key={q} className="try-chip" to={`/${lang}/search?q=${encodeURIComponent(q)}`}>{q}</Link>))}
+            </p>
           </div>
+
+          <div className="orbit-stage">
+            <figure className="orbit-disc">
+              <Photo id="nbrHero" className="orbit-photo" sizes="(min-width: 1100px) 44vw, 90vw" priority credit="none" />
+            </figure>
+            <Suspense fallback={null}><Hero3D nodes={nodes} reduced={reduce || prefersReduced()} /></Suspense>
+            <a className="hero-disc" href="tel:333" data-magnet aria-label={bn ? 'আয়কর সহায়তা ৩৩৩' : 'Income tax help 333'}>
+              <small>{bn ? 'আয়কর সহায়তা' : 'Income tax help'}</small>{' '}
+              <b>{num(333, lang)}</b>
+            </a>
+            <div className="hero-credit"><PhotoCredit id="nbrHero" /></div>
+          </div>
+          <ul className="orbit-chips" aria-label={bn ? 'বিষয়' : 'Subjects'}>
+            {CATEGORIES.map((c) => (<li key={c.slug}><Link to={`/${lang}/services/${c.slug}`}>{c.title[lang]}</Link></li>))}
+          </ul>
         </div>
-        <div className="hero-stage">
-          <Photo id="nbrHero" className="hero-photo" sizes="(min-width: 1024px) 45vw, 100vw" priority credit="none" />
-          <motion.aside className="now-card" aria-labelledby="now-h" {...(reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: DUR.slow, ease: EASE_OUT, delay: 0.3 } })}>
-            <div className="now-head">
-              <h2 id="now-h">{bn ? 'এখন যা চলছে' : 'Right now'}</h2>
-              <Link className="more-link" to={`/${lang}/notices`}>{bn ? 'সব বিজ্ঞপ্তি' : 'All notices'} <IconArrow size={16} /></Link>
-            </div>
-            <ul className="now-list">
-              {latest.map((n) => {
-                const p = pick(n.title as { bn: string; en?: string }, lang);
-                return (
-                  <li key={n.id}>
-                    <Link to={`/${lang}/notices/${n.id}`} lang={p.lang}>{p.text}</Link>
-                    <span>{n.date && <time dateTime={n.date}>{fmtDate(n.date, lang)}</time>} · {NOTICE_KINDS[n.kind][lang]}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.aside>
-          <a className="hero-disc" href="tel:333" aria-label={bn ? 'আয়কর সহায়তা ৩৩৩' : 'Income tax help 333'}>
-            <small>{bn ? 'আয়কর সহায়তা' : 'Income tax help'}</small>{' '}
-            <b>{num(333, lang)}</b>
-          </a>
-          <div className="hero-credit"><PhotoCredit id="nbrHero" /></div>
+
+        <div className="wrap now-band" aria-labelledby="now-h">
+          <div className="now-title">
+            <h2 id="now-h">{bn ? 'এখন যা চলছে' : 'Right now'}</h2>
+            <Link className="more-link" to={`/${lang}/notices`}>{bn ? 'সব বিজ্ঞপ্তি' : 'All notices'} <IconArrow size={16} /></Link>
+          </div>
+          {latest.map((n) => {
+            const p = pick(n.title as { bn: string; en?: string }, lang);
+            return (
+              <article key={n.id} className="now-card" data-spot>
+                <p className="now-meta">{n.date && <time dateTime={n.date}>{fmtDate(n.date, lang)}</time>}<span>{NOTICE_KINDS[n.kind][lang]}</span></p>
+                <Link to={`/${lang}/notices/${n.id}`} lang={p.lang} className="now-link">{p.text}</Link>
+              </article>
+            );
+          })}
         </div>
       </section>
 
       <section className="wrap section tasks-section" aria-labelledby="tasks-h" data-fc="Most needed">
         <div className="section-head side-head-col">
-          <h2 id="tasks-h">{bn ? 'সবচেয়ে বেশি প্রয়োজনীয়' : 'Most needed'}</h2>
+          <h2 id="tasks-h">{bn ? 'আপনার কাজ খুঁজুন' : 'Find your task'}</h2>
+          <p className="section-sub">{bn ? 'আপনি কে, সেটা বাছুন। সেই অনুযায়ী কাজগুলো দেখাবে।' : 'Pick who you are. The tasks for you appear.'}</p>
           <Link className="more-link" to={`/${lang}/services`}>{bn ? 'সব সেবা দেখুন' : 'View all services'} <IconArrow size={16} /></Link>
         </div>
-        <motion.ol className="task-grid" variants={reduce ? undefined : listVariants} initial={reduce ? undefined : 'hidden'} whileInView={reduce ? undefined : 'show'} viewport={{ once: true, amount: 0.2 }}>
-          {TOP_TASKS.map((tk) => (
-            <motion.li key={tk.to} variants={reduce ? undefined : itemVariants}>
-              <Link to={`/${lang}/${tk.to}`} className="task-card" data-figma="Task card">
-                <span className="task-ico" aria-hidden="true"><tk.Icon size={24} /></span>
-                <span className="task-body"><b>{bn ? tk.bn : tk.en}</b><span>{bn ? tk.bnHint : tk.enHint}</span></span>
-                <IconChevronRight className="task-arrow" />
-              </Link>
-            </motion.li>
-          ))}
-        </motion.ol>
+        <Intents />
       </section>
+
+      <SystemsTicker />
 
       <section className="wrap section" aria-labelledby="wings-h" data-fc="By subject">
         <div className="section-head">
@@ -121,10 +152,10 @@ export function Home() {
             const ph = CATEGORY_PHOTO[c.slug];
             return (
               <Reveal as="li" key={c.slug} delay={reduce ? 0 : (i % 3) * 0.06}>
-                <Link to={`/${lang}/services/${c.slug}`} className="subject-card" data-figma="Subject card">
+                <Link to={`/${lang}/services/${c.slug}`} className="subject-card" data-figma="Subject card" data-spot>
                   {ph && (
                     <span className="subject-img">
-                      <img src={PHOTOS[ph].src} srcSet={PHOTOS[ph].srcSet} sizes="(min-width: 1024px) 400px, (min-width: 700px) 50vw, 100vw"
+                      <img src={PHOTOS[ph].src} srcSet={PHOTOS[ph].srcSet} sizes="(min-width: 1280px) 640px, (min-width: 700px) 50vw, 100vw"
                         width={PHOTOS[ph].width} height={PHOTOS[ph].height} alt="" loading="lazy" decoding="async" />
                     </span>
                   )}
@@ -195,7 +226,7 @@ export function Home() {
               ? 'ই-রিটার্ন দাখিল হয় এনবিআরের সরকারি সিস্টেম etaxnbr.gov.bd-তে। কী কী লাগবে আর কোন ধাপে কী করতে হবে, আগে দেখে নিন।'
               : 'e-Return is filed on NBR’s official system, etaxnbr.gov.bd. See what you need and each step before you start.'}</p>
             <div className="cluster">
-              <Link className="btn red" to={`/${lang}/services/income-tax/e-return`}>{bn ? 'ই-রিটার্ন গাইড দেখুন' : 'Start the e-Return guide'} <IconArrow size={18} /></Link>
+              <Link className="btn red" data-magnet to={`/${lang}/services/income-tax/e-return`}>{bn ? 'ই-রিটার্ন গাইড দেখুন' : 'Start the e-Return guide'} <IconArrow size={18} /></Link>
               <Link className="cta-sub" to={`/${lang}/portals`}>{bn ? 'সব সরকারি অনলাইন সিস্টেম' : 'All official online systems'}</Link>
             </div>
           </div>
@@ -229,7 +260,10 @@ function NoticeTabs() {
       <div className="tabs" role="tablist" aria-label={bn ? 'বিজ্ঞপ্তির ধরন' : 'Notice type'}>
         {TABS.map((k, i) => (
           <button key={k} ref={(el) => { refs.current[i] = el; }} type="button" role="tab" id={`nt-${k}`} aria-selected={tab === k} aria-controls="nt-panel"
-            tabIndex={tab === k ? 0 : -1} className="tab" onClick={() => setTab(k)} onKeyDown={(e) => onKey(e, i)}>{label(k)}</button>
+            tabIndex={tab === k ? 0 : -1} className="tab" onClick={() => setTab(k)} onKeyDown={(e) => onKey(e, i)}>
+            {tab === k && <motion.span layoutId="notice-pill" className="intent-pill" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+            <span>{label(k)}</span>
+          </button>
         ))}
       </div>
       <div id="nt-panel" role="tabpanel" aria-labelledby={`nt-${tab}`} className="notice-panel">

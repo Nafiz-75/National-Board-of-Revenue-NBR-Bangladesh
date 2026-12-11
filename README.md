@@ -3,12 +3,13 @@
 > **Not an official website.** This is an independent concept for the National Board of Revenue (Bangladesh) website, built from a live-site audit on 8 Dec 2026. It is not approved by NBR. It collects no logins, payments, tax IDs or taxpayer records; every transaction links to the official system it names.
 
 - **Live concept:** https://nafiz-75.github.io/National-Board-of-Revenue-NBR-Bangladesh/
-- **Case study:** [`docs/case-study.md`](docs/case-study.md) (audit, findings, IA, journeys, wireframes, design system, testing, verified results)
+- **Case study (summary):** [`CASE-STUDY.md`](CASE-STUDY.md)
+- **Full case study:** [`docs/case-study.md`](docs/case-study.md) (audit, findings, IA, journeys, wireframes, design system, before/after screens, testing, verified results)
 - **Screen inventory:** [`docs/screen-inventory.csv`](docs/screen-inventory.csv)
 - **QA report:** [`docs/qa-report.md`](docs/qa-report.md)
 - **Wireframes:** [`docs/wireframes/`](docs/wireframes) · **Before/after screens:** [`docs/screens/`](docs/screens)
 - **Research instruments (not yet run):** [`docs/research/`](docs/research)
-- **Design system v3 (9 Dec 2026):** dark-green and gold dashboard layout built from the owner's mockup. Tokens and components are in `src/styles/visual.css`; see case study §14.
+- **Design system:** flag green and red on cool neutrals, Bricolage Grotesque and Noto type. Tokens are in `src/styles/` (`tokens.css`, `visual.css`, `system.css`); see case study §10.
 
 ## Run it
 
@@ -92,13 +93,11 @@ tools/          capture, extraction, inventory, wireframe and QA scripts
 
 ## What is not in this repository
 
-**Figma importer.** `figma-plugin/` (case study §14.6) is kept locally and is not in this repository: its `ui.html` is about 3.5 MB of generated data. To use it, go to Figma desktop → Plugins → Development → Import plugin from manifest, and choose `figma-plugin/manifest.json`.
-
 The raw live-site capture (`research/live-capture/2026-12-08/html/`, `shots/`, `pages.json`, link dumps and crawl logs; about 267 MB) is kept locally and not published. It includes officials' personal contact details from nbr.gov.bd pages, which this project links to rather than republishes. The derived, non-personal results are included: `documents.json`, `queue-remaining.json`, `portal-recheck.json`, `states/`, `research/extracted/*.json`, the screen inventory and the before/after screenshots. The rebuild steps above need the raw capture.
 
 ## Content sources
 
-- **Photographs** are real photos from Wikimedia Commons (CC0, CC BY 2.0 and CC BY-SA 4.0). Each one is credited on the page where it appears, and sources and licences are listed on /about-this-concept#photo-credits and in `src/data/photos.ts`. The cropped versions keep their original licence. There are no AI-generated images and no NBR logo.
+- **Photographs** are real photos from Wikimedia Commons (CC0, CC BY 2.0 and CC BY-SA 4.0). Each one is credited on the page where it appears, and sources and licences are listed on /about-this-concept#photo-credits and in `src/data/photos.ts`. The cropped versions keep their original licence. The NBR logo is not used.
 
 - Documents, notices and offices were captured from nbr.gov.bd on 8 Dec 2026. Each document links to NBR's original file. The registers hold a **sample**: the first page of each archive.
 - Service guidance uses only the facts in `research/verified-service-facts.md`, and each service page cites its sources.

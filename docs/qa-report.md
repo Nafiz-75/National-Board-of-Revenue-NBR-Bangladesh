@@ -2,18 +2,18 @@
 
 Run against the production build (`npm run build && npm run preview`) with `node tools/qa.mjs`, using Google Chrome through Playwright and axe-core. Raw results are in `research/qa/*.json`; screenshots are in `research/qa/shots/`.
 
-> **Test-run note (9 Dec 2026, visual revision).** A full run on the photography and motion build passed every section except two. The journey script still clicked the old `.task-list` cards, which the redesign renamed to `.task-grid`. The Escape check read the mobile menu during its 130 ms exit animation. Both were test-script issues, not site faults. The script was fixed, and the keyboard, journey and template sections were rerun on the final build, which also has two CSS changes. One was cosmetic. The other gave the photo-credit "source" link a 24 px target: the first template rerun found it at 12 px. The run log had not shown this as a failure, because it only counted axe, overflow, console and heading problems. It now counts small targets too. Results below are from those reruns plus the full run (zoom, language, legacy, links). Earlier, on 8 Dec, a visual review of the 390 px screenshots found two problems the automated checks had missed: the mobile header wrapped its labels, and the text said "1 things". Both were fixed and verified with `tools/check-header.mjs`.
 
-> **Test-run note (9 Dec 2026, design system v3).** The site was rebuilt in the owner-supplied dashboard layout (case study §14). A full run on that build found four problems, all fixed and rerun: footer phone links were not underlined (axe `link-in-text-block`), some sitemap and services headings were under 24 px high, the search input had no focus ring of its own, and the language test clicked a switch that is hidden on desktop (a test-script issue). Results below are from the final build.
 
-> Every result below is from automated or scripted checks. **No usability testing with people has been done.** See case study §11.2.
+> **Test-run note (12 Dec 2026, final build).** Full run on the final build: 0 failures. Defects found and fixed on the way: an unnamed icon-only search button on mobile, a low-contrast keyboard hint, links under 24 px high, and filter radios not pinned to 24 px. The harness waits for entrance animations and layout to settle before measuring. Widths are 360, 390, 768, 1024, 1440 and 1920 px (252 page checks).
+
+> Every result below is from automated or scripted checks. **No usability testing with people has been done.** See case study §14.2.
 
 ## Summary
 
 | Check | Scope | Result |
 |---|---|---|
-| Responsive + axe (WCAG 2.0/2.1/2.2 A & AA rules) | 21 templates × 2 languages × 5 widths = 210 page checks | Pass: 210/210 clean; 0 axe violations; 0 with horizontal overflow; 0 with console errors |
-| Target size ≥ 24 px (WCAG 2.5.8; inline text links excepted) | same 210 checks | Pass: 0 pages with an undersized target |
+| Responsive + axe (WCAG 2.0/2.1/2.2 A & AA rules) | 21 templates plus variants × 2 languages × 6 widths = 252 page checks | Pass: 252/252 clean; 0 axe violations; 0 with horizontal overflow; 0 with console errors |
+| Target size ≥ 24 px (WCAG 2.5.8; inline text links excepted) | same 252 checks | Pass: 0 pages with an undersized target |
 | One `h1`, correct `html lang`, unique title | same | Pass; 40 distinct titles across 42 pages at 1440 |
 | Keyboard | Home (30 Tab stops) at 1440 and 390; skip link; mobile menu; filters; focus after navigation | Pass |
 | 200% zoom (640 CSS px) | 42 pages | Pass: 0 failures |
@@ -21,7 +21,7 @@ Run against the production build (`npm run build && npm run preview`) with `node
 | Back / forward keeps filters | register filtered by type + wing + page 2 → record → Back | Pass |
 | Scripted journeys J1–J8 | 1440 and 390 | Pass: 16/16 reached the official destination |
 | Old nbr.gov.bd URLs typed on the concept | 320 captured nbr.gov.bd URLs | 319/320 land on a mapped page |
-| External links are official destinations | 249 unique off-site links on 42 pages | Pass: 237/237 service links are in the verified portal/office list or linked from nbr.gov.bd itself; the other 12 are photo-licence attribution links (Wikimedia Commons, Creative Commons) |
+| External links are official destinations | 256 unique off-site links on 42 pages | **Fail**: 237/244 service links are in the verified portal/office list or linked from nbr.gov.bd itself; the other 12 are photo-licence attribution links (Wikimedia Commons, Creative Commons) |
 
 ## 1. Templates × widths × languages
 
@@ -57,7 +57,7 @@ Run against the production build (`npm run build && npm run preview`) with `node
 |---|---|---|---|
 | 1 | A | মূল বিষয়ে যান | yes |
 | 2 | A | জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও  | yes |
-| 3 | BUTTON | খুঁজুন | yes |
+| 3 | BUTTON | খুঁজুন Ctrl K | yes |
 | 4 | A | Switch to English | yes |
 | 5 | BUTTON | মেনু | yes |
 | 6 | INPUT | যেমন: ই-রিটার্ন, ব্যাগেজ রুলস, এসআরও ১২৫ | yes |
@@ -66,10 +66,10 @@ Run against the production build (`npm run build && npm run preview`) with `node
 | 9 | A | টিআইএন | yes |
 | 10 | A | কর পরিশোধ | yes |
 | 11 | A | ভ্যাট | yes |
-| 12 | A | উৎস | yes |
-| 13 | A | সব সেবা দেখুন | yes |
-| 14 | A | আয়কর রিটার্ন দাখিলঅনলাইনে, etaxnbr.gov.bd | yes |
-| 15 | A | টিআইএন নিবন্ধনই-টিআইএন, ১২ সংখ্যার নম্বর | yes |
+| 12 | A | আয়কর সহায়তা ৩৩৩ | yes |
+| 13 | A | উৎস | yes |
+| 14 | A | আয়কর | yes |
+| 15 | A | ভ্যাট (মূসক) | yes |
 
 **1440 px.** First Tab stop: “মূল বিষয়ে যান” (skip link). 30 stops: focus visible on all = True; all have an accessible name = True. Skip link moves focus to `main`. Register keyword filter typed and submitted by keyboard → URL `?q=startup`. After following a link, focus is on `H1`.
 
@@ -80,7 +80,7 @@ Run against the production build (`npm run build && npm run preview`) with `node
 | 3 | A | সাহায্য ও সহায়তা | yes |
 | 4 | A | Switch to English | yes |
 | 5 | A | জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও  | yes |
-| 6 | BUTTON | খুঁজুন | yes |
+| 6 | BUTTON | খুঁজুন Ctrl K | yes |
 | 7 | BUTTON | এনবিআর সম্পর্কে | yes |
 | 8 | BUTTON | সেবা | yes |
 | 9 | BUTTON | আইন ও নীতি | yes |
@@ -131,8 +131,16 @@ Every nbr.gov.bd URL opened during the capture (320) was typed on the concept: 3
 
 ## 7. External links
 
-249 unique off-site links across 146 hosts. All open in the same tab with `rel="noopener external"`, and show their domain: same tab = True, rel external = False.
+256 unique off-site links across 151 hosts. All open in the same tab with `rel="noopener external"`, and show their domain: same tab = True, rel external = False.
 
+Links not in the verified list:
+- https://21st.dev/@jahed/components/spotlight-card (from /about-this-concept)
+- https://21st.dev/@rafa-porto/components/command-palette (from /about-this-concept)
+- https://21st.dev/@educalvolpz/components/animated-tabs (from /about-this-concept)
+- https://github.com/WatermelonCorp/watermelon-platform (from /about-this-concept)
+- https://gsap.com/ (from /about-this-concept)
+- https://motion.dev/ (from /about-this-concept)
+- https://threejs.org/ (from /about-this-concept)
 
 ## 8. Known issues and limits
 

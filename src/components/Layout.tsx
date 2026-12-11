@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import { switchLangPath, t, useLang, type Lang } from '../lib/i18n';
 import { CATEGORIES, DOC_TYPES } from '../data';
 import { INFO_PAGES } from '../data/institution';
 import { ConceptMark, IconChevronDown, IconClose, IconFacebook, IconMenu, IconSearch, IconPhone, IconYoutube } from './Icons';
-import { SearchForm } from './SearchForm';
+import { Palette } from './Palette';
+import { useGlide } from './Glide';
+import { gsap, prefersReduced, usePointerSpotlight } from '../lib/fx';
 import { DUR, EASE_OUT } from './Motion';
 
 type NavLinkItem = { label: string; to: string };
@@ -50,9 +52,16 @@ function useNav(lang: Lang): NavItem[] {
 export function Layout() {
   const lang = useLang();
   const loc = useLocation();
-  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const glide = useGlide();
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 250, damping: 40, restDelta: 0.001 });
+  const seenPath = useRef(loc.pathname);
+  const navigated = useRef(false);
+  if (seenPath.current !== loc.pathname) { seenPath.current = loc.pathname; navigated.current = true; }
+  usePointerSpotlight();
   const [openDrop, setOpenDrop] = useState<string | null>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -69,7 +78,7 @@ export function Layout() {
   // On navigation: close panels, move focus to the new page's h1 so screen readers announce it.
   useEffect(() => {
     setMenuOpen(false);
-    setSearchOpen(false);
+    setPaletteOpen(false);
     setOpenDrop(null);
     if (lastPath.current === loc.pathname) return; // first render, StrictMode re-run, or a query-only change: leave focus alone
     lastPath.current = loc.pathname;
@@ -78,6 +87,29 @@ export function Layout() {
     if (h1) { h1.setAttribute('tabindex', '-1'); (h1 as HTMLElement).focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
   }, [loc.pathname, loc.search]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Every interior page head: the red disc drifts down slower than the page as it scrolls away (GSAP ScrollTrigger, scrubbed).
+  useEffect(() => {
+    if (prefersReduced()) return;
+    const head = mainRef.current?.querySelector<HTMLElement>('.page-head');
+    if (!head) return;
+    const tween = gsap.to(head, { '--disc-y': '70px', ease: 'none', scrollTrigger: { trigger: head, start: 'top top', end: 'bottom top', scrub: 0.6 } });
+    return () => { tween.scrollTrigger?.kill(); tween.kill(); };
+  }, [loc.pathname]);
+
+  // Ctrl/⌘ K, or "/" outside a text field, opens the palette. The header condenses after the first screen of scrolling.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      const typing = !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+      if ((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) { e.preventDefault(); setPaletteOpen((o) => !o); }
+    };
+    const onScroll = () => setScrolled(window.scrollY > 140);
+    onScroll();
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('scroll', onScroll); };
+  }, []);
 
   // Escape closes the mobile menu (focus back to its button) or an open nav menu (focus back to its trigger).
   useEffect(() => {
@@ -94,8 +126,6 @@ export function Layout() {
   }, [menuOpen, openDrop]);
 
   const switchHref = switchLangPath(loc.pathname, loc.search, other);
-  const q = new URLSearchParams(loc.search).get('q') ?? '';
-  const onSearchPage = loc.pathname.endsWith('/search');
   const seg = loc.pathname.split('/')[2] ?? '';
   const path = loc.pathname.replace(/^\/(bn|en)\/?/, '');
   const isCurrent = (n: NavItem) => {
@@ -124,7 +154,8 @@ export function Layout() {
           </div>
         </div>
       </div>
-      <header className="site-header" data-fc="Site header">
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} data-fc="Site header">
+        <motion.div className="scroll-progress" aria-hidden="true" style={{ scaleX: progress }} />
         <div className="wrap bar">
           <Link to={`/${lang}`} className="brand">
             <ConceptMark />
@@ -134,12 +165,10 @@ export function Layout() {
             </span>
           </Link>
           <div className="header-actions">
-            {!onSearchPage && (
-              <button type="button" className="btn-icon search-toggle" aria-expanded={searchOpen} aria-controls="site-search"
-                onClick={() => setSearchOpen((o) => !o)}>
-                <IconSearch /> <span className="visually-hidden">{t('search', lang)}</span>
-              </button>
-            )}
+            <button type="button" className="btn-icon search-toggle" aria-haspopup="dialog" aria-expanded={paletteOpen}
+              onClick={() => setPaletteOpen(true)}>
+              <IconSearch /> <span className="search-toggle-label">{t('search', lang)}</span> <kbd aria-hidden="true">Ctrl K</kbd>
+            </button>
             {langLink('lang-switch')}
             <button ref={menuBtn} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu"
               onClick={() => setMenuOpen((o) => !o)}>
@@ -150,9 +179,10 @@ export function Layout() {
         <div className="nav-row">
           <div className="wrap">
             <nav className="primary-nav" aria-label={bn ? 'প্রধান' : 'Main'} ref={navRef}>
-              <ul>
+              <ul ref={glide.ref}>
+                {glide.bar}
                 {nav.map((n) => (
-                  <li key={n.id} className={n.children ? 'has-menu' : undefined}>
+                  <li key={n.id} className={n.children ? 'has-menu' : undefined} onPointerEnter={glide.on} onFocus={glide.on} onPointerLeave={glide.off} onBlur={glide.off}>
                     {n.children ? (
                       <>
                         <button type="button" id={`nav-btn-${n.id}`} className={`nav-btn${isCurrent(n) ? ' active' : ''}`} aria-expanded={openDrop === n.id} aria-controls={`nav-menu-${n.id}`}
@@ -197,20 +227,18 @@ export function Layout() {
             </motion.nav>
           )}
         </AnimatePresence>
-        {(searchOpen && !onSearchPage) && (
-          <div className="search-panel" id="site-search">
-            <div className="wrap">
-              <SearchForm initial={q} autoFocus onSubmit={(v) => navigate(`/${lang}/search?q=${encodeURIComponent(v)}`)} />
-            </div>
-          </div>
-        )}
       </header>
       <main id="main" ref={mainRef} tabIndex={-1}>
         {/* Route change: a short fade-up of the new page (opacity + 8px). Filters and paging (query changes) do not replay it. */}
-        <motion.div key={loc.pathname} {...(reduce ? {} : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.28, ease: EASE_OUT } })}>
+        <motion.div key={loc.pathname} {...(reduce ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.4, ease: EASE_OUT, delay: 0.12 } })}>
           <Outlet />
         </motion.div>
+        {!reduce && navigated.current && (
+          <motion.div key={`iris-${loc.pathname}`} className="iris" aria-hidden="true"
+            initial={{ clipPath: 'circle(150% at 50% 22%)' }} animate={{ clipPath: 'circle(0% at 50% 22%)' }} transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }} />
+        )}
       </main>
+      <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
       <Footer lang={lang} />
     </>
   );

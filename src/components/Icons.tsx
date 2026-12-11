@@ -18,9 +18,9 @@ export const IconFilter = ({ size, className }: P) => (<svg {...base(size)} clas
 /** Simplified seal placeholder: a green disc with a red circle (flag motif) — not the official NBR logo. */
 export const ConceptMark = ({ size = 40 }: P) => (
   <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" focusable="false" className="brand-mark">
-    <circle cx="20" cy="20" r="19" fill="#076B47" />
-    <circle cx="20" cy="20" r="15.5" fill="none" stroke="#EDBF3C" strokeWidth="1.5" />
-    <circle cx="18.5" cy="20" r="7.5" fill="#C8102E" />
+    <circle cx="20" cy="20" r="19" fill="#006A4E" />
+    <circle cx="20" cy="20" r="15.5" fill="none" stroke="#F4F8F6" strokeWidth="1.5" />
+    <circle cx="18.5" cy="20" r="7.5" fill="#E0243B" />
   </svg>
 );
 

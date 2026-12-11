@@ -21,7 +21,7 @@
    },
    {
     "tag": "BUTTON",
-    "text": "খুঁজুন",
+    "text": "খুঁজুন Ctrl K",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -75,13 +75,85 @@
    },
    {
     "tag": "A",
+    "text": "আয়কর সহায়তা ৩৩৩",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
     "text": "উৎস",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
+    "text": "আয়কর",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ভ্যাট (মূসক)",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "কাস্টমস ও আমদানি-রপ্তানি",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "বিদেশ ভ্রমণ ও ব্যাগেজ",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "কর ও শুল্ক পরিশোধ",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "সাহায্য, অভিযোগ ও তথ্য অধিকার",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "সব বিজ্ঞপ্তি",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "LMP - ACCESS - Restructuring",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "SEP - ACCESS - Restructuring",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ঝুঁকি ব্যবস্থাপনার ভিত্তিতে আমদানি-রপ্তানি পণ্য চা",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
     "text": "সব সেবা দেখুন",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "BUTTON",
+    "text": "সবচেয়ে প্রয়োজনীয়",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -112,78 +184,6 @@
    {
     "tag": "A",
     "text": "ব্যাগেজ রুলসবিদেশ থেকে কী আনা যায়",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "আমদানি-রপ্তানি শুল্কায়নঅ্যাসাইকুডা ও বিএসডব্লিউ",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "ছবির উৎস ও লাইসেন্স",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "আয়করব্যক্তি, কোম্পানি ও প্রতিষ্ঠানের আয়ের উপর কর",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "ভ্যাট (মূসক)মূল্য সংযোজন কর ও টার্নওভার কর: বিআইএন",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "কাস্টমস ও আমদানি-রপ্তানিপণ্য আমদানি-রপ্তানি, শুল্ক",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "বিদেশ ভ্রমণ ও ব্যাগেজবিমানবন্দরে কী আনা যায়, ব্যা",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "কর ও শুল্ক পরিশোধএ-চালান ও অনলাইন পেমেন্টের সরকারি",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "সাহায্য, অভিযোগ ও তথ্য অধিকারহটলাইন, অভিযোগ প্রতিক",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "সব বিজ্ঞপ্তি",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "BUTTON",
-    "text": "সব বিজ্ঞপ্তি",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "LMP - ACCESS - Restructuring",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "দেখুন PDF: LMP - ACCESS - Restructuring",
     "visibleFocus": true,
     "onScreen": true
    }
@@ -237,7 +237,7 @@
    },
    {
     "tag": "BUTTON",
-    "text": "খুঁজুন",
+    "text": "খুঁজুন Ctrl K",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -321,67 +321,67 @@
    },
    {
     "tag": "A",
+    "text": "আয়কর",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ভ্যাট",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "কাস্টমস",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ভ্রমণ",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "পরিশোধ",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "সাহায্য",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "আয়কর সহায়তা ৩৩৩",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
     "text": "উৎস",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "সব সেবা দেখুন",
+    "text": "সব বিজ্ঞপ্তি",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "আয়কর রিটার্ন দাখিলঅনলাইনে, etaxnbr.gov.bd",
+    "text": "LMP - ACCESS - Restructuring",
     "visibleFocus": true,
     "onScreen": true
    },
    {
     "tag": "A",
-    "text": "টিআইএন নিবন্ধনই-টিআইএন, ১২ সংখ্যার নম্বর",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "ভ্যাট নিবন্ধন (বিআইএন)দোকান বা ব্যবসার জন্য",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "কর পরিশোধএ-চালান ও ই-পেমেন্ট",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "ব্যাগেজ রুলসবিদেশ থেকে কী আনা যায়",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "আমদানি-রপ্তানি শুল্কায়নঅ্যাসাইকুডা ও বিএসডব্লিউ",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "ছবির উৎস ও লাইসেন্স",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "আয়করব্যক্তি, কোম্পানি ও প্রতিষ্ঠানের আয়ের উপর কর",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "ভ্যাট (মূসক)মূল্য সংযোজন কর ও টার্নওভার কর: বিআইএন",
+    "text": "SEP - ACCESS - Restructuring",
     "visibleFocus": true,
     "onScreen": true
    }

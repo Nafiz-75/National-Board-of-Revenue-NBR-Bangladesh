@@ -11,7 +11,7 @@ const app = JSON.parse(fs.readFileSync('research/extracted/app-data.json', 'utf8
 const docs = JSON.parse(fs.readFileSync('src/data/documents.json', 'utf8'));
 const notices = JSON.parse(fs.readFileSync('src/data/notices.json', 'utf8'));
 const pages = JSON.parse(fs.readFileSync('research/live-capture/2026-12-08/pages.json', 'utf8'));
-const WIDTHS = [360, 390, 768, 1024, 1440];
+const WIDTHS = [360, 390, 768, 1024, 1440, 1920];
 const only = process.argv[2]; // optional: run one section
 const run = (name) => !only || only === name;
 
@@ -44,6 +44,7 @@ if (run('templates')) {
       errs.length = 0;
       await page.goto(`${BASE}/${lang}${r ? '/' + r : ''}`, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(r ? 350 : 2800); // let entrance animations and control layout settle (axe reads mid-fade colours otherwise)
       const m = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         htmlLang: document.documentElement.lang, title: document.title, h1: document.querySelectorAll('h1').length,

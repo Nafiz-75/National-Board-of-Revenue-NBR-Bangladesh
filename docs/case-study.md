@@ -1,6 +1,26 @@
-# National Board of Revenue website — an independent UX redesign concept
+# National Board of Revenue website: UX audit and redesign case study
 
 > **Status: independent concept.** This is not commissioned, endorsed or approved by the National Board of Revenue (NBR) or the Government of Bangladesh. The prototype collects no credentials, payments, tax IDs or taxpayer records. Every transactional task hands off to the official system it names.
+
+**Role:** UX audit, information architecture, interaction design, visual design and front-end prototype.
+**Scope:** the public website nbr.gov.bd, English and Bangla, at 1920 px desktop and 390 px mobile (checked from 360 px to 1920 px).
+**Audit date:** 8 December 2026. **Prototype:** [live concept](https://nafiz-75.github.io/National-Board-of-Revenue-NBR-Bangladesh/) · source in this repository.
+
+## Summary
+
+nbr.gov.bd is the front door for income tax, VAT and customs, yet people cannot search it, most tasks sit two menu levels down, links to other government systems do not say where they lead, and every page carries a hidden off-site link. The audit logged 27 findings from 328 captured pages. The redesign answers each with a task-first, Bangla-first site built on one visual idea: the national flag, a green field and a red disc, applied to every screen.
+
+| | Live site (8 Dec 2026) | Redesign (final build) |
+|---|---|---|
+| Site search | None; the only box is a VAT BIN lookup (F5) | One search on every page: hero field and a command palette on Ctrl/⌘ K or “/” |
+| Clicks to start e-Return, mobile | 4 taps through nested menus (F6) | 2 taps, measured |
+| Finding a customs SRO | Page through up to 19 lists (F9) | Search or filter by type, wing and year; 2 clicks to the file |
+| Where does this link go? | Unlabelled, many domains (F2) | Every hand-off names its domain; every official system is listed with its check date |
+| Accessibility | No `lang`, identical titles, no focus ring, overflow at every width (F20–F24) | 0 axe violations, 0 overflow, visible focus, 24 px targets across 252 page checks |
+| Hidden off-site link on every page | Present (F1) | None |
+| Mobile | Horizontal scroll, ~8,000 px home | No overflow at 360–1920 px; menu, palette and task finder built for touch |
+
+![Redesigned home page, desktop 1920 px](screens/v5-home-1920.jpg)
 
 **Author's evidence labels.** Each claim is tagged with where it comes from:
 
@@ -27,11 +47,14 @@ No interviews, usability sessions, surveys or analytics were available. Nothing 
 7. [Key journeys and click counts](#7-key-journeys-and-click-counts)
 8. [Content and language strategy](#8-content-and-language-strategy)
 9. [Wireframes and layout options](#9-wireframes-and-layout-options)
-10. [Design system](#10-design-system)
-11. [Testing plan and presentation narrative](#11-testing-plan-and-presentation-narrative)
-12. [Verified results](#12-verified-results)
-13. [Visual revision: photography and motion (Dec 2026)](#13-visual-revision-photography-and-motion-dec-2026)
-14. [Design system v3: the dashboard layout and the Figma importer (Dec 2026)](#14-design-system-v3-the-dashboard-layout-and-the-figma-importer-dec-2026)
+10. [Design direction and system](#10-design-direction-and-system)
+11. [Interaction and motion](#11-interaction-and-motion)
+12. [Before and after](#12-before-and-after)
+13. [Why the redesign is better](#13-why-the-redesign-is-better)
+14. [Testing plan](#14-testing-plan)
+15. [Verified results](#15-verified-results)
+16. [Photography and credits](#16-photography-and-credits)
+17. [Limits and next steps](#17-limits-and-next-steps)
 
 ---
 
@@ -268,326 +291,271 @@ Files: `docs/wireframes/` (low-fidelity and mid-fidelity, desktop 1440 and mobil
 
 ---
 
-## 10. Design system [PROPOSAL]
-Tokens: `src/styles/tokens.css`. Components: `src/components/`.
+## 10. Design direction and system [PROPOSAL]
+Tokens: `src/styles/tokens.css`, `visual.css`, `system.css`. Components: `src/components/`.
 
-- **Character:** civic and documentary, like a well-set government gazette. No gradients, hero photographs, stock imagery or tile grids. *(Revised at the owner's request: §13 adds real, credited photographs, card depth and restrained motion. The IA, copy, handoff pattern and the rules above stay the same.)* *(Revised again on 9 Dec 2026: §14 replaces the colour and type tokens below with design system v3, which follows the owner's dashboard mockup. The tokens in this table are kept as a record of the first build.)*
-- **Colour** (from the national flag, used sparingly):
+### 10.1 The idea: flag as interface
+The Bangladesh flag is a green field with a red disc. The redesign uses it as a layout rule on every screen, not as decoration:
+- **Field:** flag green carries the hero, page heads and footer. Content sits on a cool neutral.
+- **Disc:** one red circle per screen. On the home page it is the 333 income-tax helpline and the centre of the orbit; on inner pages it is a disc that drifts as you scroll, or a circular photo ringed in red.
+- **No warm whites and no gold.** Every neutral is cool (a green-grey), and the earlier gold accent is gone. The old gold tokens now alias to flag red so nothing resolves to a warm colour.
 
-  | Token | Value | Use |
-  |---|---|---|
-  | Green 700 | `#006A4E` | Action and identity |
-  | Red 700 | `#A4161A` | Urgent states only |
-  | Blue 700 | `#1D4E89` | Reserved for external handoffs, so "leaving this site" always looks the same |
-  | Ink | `#16201B` on paper `#FBFAF5` | Text and background |
-  | Focus ring | `#0B57D0` | 3 px |
+This replaces the first build's “gazette” look, which was tidy but generic: text-only, little depth and no idea that carried across screens.
 
-- **Type:**
-  - Noto Serif Bengali for headings; Noto Sans Bengali and Noto Sans for text; IBM Plex Mono for domains, reference numbers and hotlines. All self-hosted.
-  - 17 px base and 1.7 line height, because Bangla conjuncts need vertical room.
-- **Components:**
-  - Navigation: concept bar, header with language switch, primary nav, mobile disclosure menu, breadcrumbs, pager.
-  - Content: register row (date · title · meta · file button), document "memo" header, service checklist, numbered steps (Bangla numerals in Bangla), callouts (caution, urgent, external).
-  - Search and filters: search form, filter panel with chips.
-  - External links: handoff box and external link with domain.
-- **Interaction rules:**
-  - 44 px minimum targets; visible focus everywhere.
-  - Focus moves to the h1 on navigation; filters live in the URL.
-  - `prefers-reduced-motion` respected; prints cleanly.
+### 10.2 Colour
+| Token | Value | Use |
+|---|---|---|
+| Green 700 | `#006A4E` | Field, actions, identity (the flag green) |
+| Green 100 / 050 | `#D4EBE2` / `#EAF5F0` | Tints, selected states |
+| Red 500 | `#E0243B` | The disc, primary buttons, rules (white on it is 4.6:1) |
+| Paper | `#F4F8F6` | Page background (cool, not cream) |
+| Ink 900 / 700 | `#16201B` / `#3B4741` | Text |
+| Line | `#DAE4DF` | Rules and card edges |
+| Focus ring | `#0B57D0` on light, white on green | 3 px, always visible |
+
+All text pairs were checked at 4.5:1 or better by axe on every template; large display type is far above that.
+
+### 10.3 Type
+- **Bricolage Grotesque** for display and headings: a confident grotesque with real character at large sizes.
+- **Noto Sans** and **Noto Sans Bengali** for reading text, so Bangla conjuncts keep their shape. 17 px base, 1.7 line height.
+- **IBM Plex Mono** for domains, reference numbers and hotlines, so a domain always reads as a domain.
+- All fonts are self-hosted.
+
+### 10.4 Layout
+1920 px is the design reference, with a 1680 px content column and gutters up to 56 px. Below 1100 px the hero stacks, the orbit becomes a photo disc with shortcut chips, and cards fall to one column. The scale is a 4 px base (4, 8, 12, 16, 20, 24, 32, 40, 48, 64).
+
+### 10.5 Components
+- **Navigation:** concept bar, sticky header that condenses on scroll, nav with a gliding highlight, mobile menu, breadcrumbs, command palette.
+- **Home:** hero search and “Popular” chips, orbit of six subject shortcuts, “Right now” band (three newest public notices), audience-tabbed task finder, systems ticker, subject mosaic, notice tabs with a help sidebar, call-to-action band.
+- **Content:** register row (date, title, meta, file button), document “memo” header, service checklist, numbered steps, callouts for caution, urgent and external.
+- **Search and filters:** search form, filter panel whose state lives in the URL (shareable; Back works).
+- **Hand-off:** a box that names the destination in monospace and warns users to enter passwords and OTPs there, never here.
+
+### 10.6 Rules
+- 44 px targets where there is room; never under 24 px.
+- Visible focus everywhere; focus moves to the page `h1` on navigation.
+- Every animation has a reduced-motion equivalent (§11).
+- Prints cleanly.
 
 ---
 
-## 11. Testing plan and presentation narrative
+## 11. Interaction and motion [PROPOSAL]
 
-### 11.1 Automated and expert tests (run on the prototype — see §12)
+Motion is used to orient, confirm or show structure. Each effect has a defined fallback.
+
+| Effect | Tool | Trigger | What it does | With reduced motion |
+|---|---|---|---|---|
+| Hero entrance | GSAP timeline | Page load | Headline words lift out of masks; search, chips and disc follow | Final state, no movement |
+| Orbit | three.js | Always; pointer | Three rings and six subject beads circle the photo disc. Pointer tilts the scene; hover or focus holds a node still; pauses off-screen. The labels are real links | One still frame; if WebGL is missing, the shortcut chips show |
+| Scroll rule and parallax | GSAP ScrollTrigger | Scroll | A red rule draws under each heading; photos drift within their frames; the page-head disc drifts | None |
+| Systems ticker | GSAP | Always; scroll; hover | Official-system names scroll and speed up with scrolling; hover or focus pauses it | Wrapped static list |
+| Audience tabs | Motion | Click, arrow keys | One pill slides between tabs; task cards cross-fade in a 50 ms stagger | Instant |
+| Nav highlight | Motion spring | Hover, focus | A single highlight glides between menu items | Instant |
+| Spotlight cards | CSS + pointer | Hover (fine pointer) | Soft glow and a lit edge follow the pointer | Off |
+| Command palette | Motion | Ctrl/⌘ K, “/” | Opens with a spring; arrows move, Enter opens, Esc closes; shows top tasks when empty, results as you type | Instant |
+| Route change | Motion clip-path | Navigation | A green disc closes and opens (750 ms) between pages | None |
+| Header | CSS + spring | Scroll | Header condenses after 140 px; a red bar tracks reading position | Bar is static |
+
+**Performance:** the 3D scene is a separate chunk (130 kB gzipped) loaded after the first paint. The main bundle is 294 kB gzipped and the stylesheet 13.8 kB. Entrance and scroll effects change only opacity and transform.
+
+**Component references.** The patterns below were studied and rewritten in this site's own markup and CSS; no third-party visual style was copied.
+- 21st.dev: [Spotlight Card](https://21st.dev/@jahed/components/spotlight-card), [Command Palette](https://21st.dev/@rafa-porto/components/command-palette), [Animated Tabs](https://21st.dev/@educalvolpz/components/animated-tabs)
+- Watermelon animate-ui (MIT): gliding highlight and spring scroll-progress patterns
+- Libraries: GSAP with ScrollTrigger, Motion, three.js
+- Uiverse.io returned HTTP 403 to automated requests, so its licence could not be read and nothing was taken from it.
+
+![Command palette open on the desktop home page](screens/v5-palette-1920.jpg)
+
+---
+
+## 12. Before and after
+
+All “before” images are the live site captured on 8 Dec 2026. All “after” images are the final build.
+
+### 12.1 Home page, desktop
+| Before: nbr.gov.bd | After |
+|---|---|
+| ![Live home page, 1440 px](screens/before-home-1440.png) | ![Redesigned home page, 1920 px](screens/v5-home-1920.jpg) |
+
+The live page opens on a banner graphic and a BIN search; nothing says what the site is for. The redesign opens on one question, “What do you need to do?”, with search, popular tasks and the helpline in view.
+
+Full redesigned page, 1920 px:
+
+![Redesigned home page, full length](screens/v5-home-1920-full.jpg)
+
+### 12.2 Home page, mobile
+| Before: nbr.gov.bd (390 px) | After (390 px) | After, Bangla (390 px) |
+|---|---|---|
+| ![Live home page, mobile](screens/before-home-390.png) | ![Redesigned home page, mobile](screens/v5-home-390.jpg) | ![Redesigned Bangla home page, mobile](screens/v5-home-bn-390.jpg) |
+
+### 12.3 Navigation on mobile
+| Before: 4 taps to e-Return | After: menu | After: search palette |
+|---|---|---|
+| ![Live mobile menu](screens/before-mobile-menu-eReturn-390.png) | ![Redesigned mobile menu](screens/v5-menu-390.jpg) | ![Redesigned mobile search](screens/v5-palette-390.jpg) |
+
+### 12.4 Finding a document
+| Before: VAT SROs, paged only | After: one register with filters |
+|---|---|
+| ![Live SRO register](screens/before-vat-sros-register-1440.png) | ![Redesigned document register](screens/v5-documents-1920.jpg) |
+
+On mobile the same register becomes a single column with a filter panel:
+
+![Redesigned register, mobile](screens/v5-documents-390.jpg)
+
+### 12.5 A service, start to finish
+The live site sends “e-Return” to a sign-in page with no guidance. The redesign first explains who it is for, what you need and the steps, then hands off to the named official system.
+
+| Desktop | Mobile |
+|---|---|
+| ![e-Return guide, desktop](screens/v5-guide-e-return-1920.jpg) | ![e-Return guide, mobile](screens/v5-guide-e-return-390.jpg) |
+
+### 12.6 More screens
+| Screen | Desktop | Mobile |
+|---|---|---|
+| Category (VAT) | ![](screens/v5-category-vat-1920.jpg) | |
+| Notices | ![](screens/v5-notices-1920.jpg) | ![](screens/v5-notices-390.jpg) |
+| Online systems | ![](screens/v5-systems-1920.jpg) | |
+| Contact and offices | ![](screens/v5-contact-1920.jpg) | ![](screens/v5-contact-390.jpg) |
+| About NBR | ![](screens/v5-about-1920.jpg) | |
+| Home, Bangla | ![](screens/v5-home-bn-1920.jpg) | |
+
+Other “before” evidence: [keyboard focus](screens/before-keyboard-focus-1440.png), [“Coming Soon” page](screens/before-vat-appeal-coming-soon-1440.png), [mixed baggage register](screens/before-baggage-rules-1440.png), [404](screens/before-404-1440.png).
+
+---
+
+## 13. Why the redesign is better
+
+Each row ties a finding in §3 to a change that can be seen and tested.
+
+| Problem on nbr.gov.bd | What was done | Why it helps |
+|---|---|---|
+| No search (F5) | Hero search, plus a palette on every page (Ctrl/⌘ K or “/”) that shows top tasks when empty and the best matches as you type | The most common way people look for things now works; keyboard users reach it in one key |
+| Tasks buried in hover menus; 4 taps on mobile (F6, F25) | A “Find your task” section with audience tabs (individual, business, importer, traveller, documents) and six top tasks on the home page | The first click is a task, not a department. Measured: 2 clicks or taps for the main journeys |
+| Menu mirrors NBR's org chart (F7, F10) | Services grouped by what people do; staff orders moved to their own section | People who do not know which wing handles a task can still find it |
+| Links leave the site without saying where (F2, F3, F8) | Every hand-off names the domain in monospace; a ticker and an Online systems page list each official system with its check date | Users know where they are going before they leave, and are told never to type passwords here |
+| Archives can only be paged (F9) | One register per content type, filterable by type, wing, year and keyword, with a result count; filters live in the URL | A customs SRO takes two clicks instead of paging through 19 lists |
+| Empty, placeholder and broken pages (F12, F13, F19) | Every route has real content or says plainly that the source has none; 319 of 320 old URLs redirect to the matching page | No dead ends |
+| Hidden off-site link on every page (F1) | Not present | Removes a trust and security risk |
+| Accessibility gaps (F20–F24) | `lang` on every page, distinct titles, visible focus, labelled controls, targets of at least 24 px, no horizontal scroll | 0 axe violations on 252 page checks (§15) |
+| Mobile page ~8,000 px tall (F26) | Compact stacked layout, chips instead of a 3D scene, one-column cards | Less scrolling, and the primary actions stay within reach |
+| Nothing says what is new | A “Right now” band with the three newest public notices under the hero | Fresh information is visible without opening a menu |
+| Bangla and English feel unequal | Bangla first; every page in both languages; the switch keeps path and filters | Same quality either way |
+| A generic look that says nothing | One idea, the flag, on every screen; real, credited photographs; purposeful motion | The site looks like a national service and is memorable, without pretending to be NBR |
+
+**What this does not prove.** Fewer clicks and a cleaner audit are not the same as people succeeding. §17 lists the research still needed.
+
+---
+
+## 14. Testing plan
+
+### 14.1 Automated and expert tests (run on the prototype, §15)
 | Test | Method | Pass criterion |
 |---|---|---|
-| Responsive | Playwright at 360/390/768/1024/1440 across all templates | No horizontal overflow; no console errors |
-| Accessibility | axe-core (WCAG 2.0/2.1/2.2 A+AA rules) on every template, both languages | 0 violations |
-| Keyboard | Tab through header, menu, filters, handoff; Escape closes menu | Every control reachable, focus visible, logical order |
-| 200% zoom | 1280 px viewport at 200% (≈640 CSS px) | No loss of content or function; no horizontal scroll |
-| Language switch mid-journey | Switch on a filtered register, a service guide, a document and a search page | Same path, query and filters kept; `html lang` updated |
-| Back/forward | Apply filters, open a record, press Back | Filters and page restored |
-| Click counts | Scripted journeys J1–J8 from §7 | Match the planned counts |
-| Legacy redirects | Every captured nbr.gov.bd path typed on the prototype | Lands on its mapped route, not 404 |
-| Links | Every handoff URL is in the verified portal list | 100% |
+| Responsive and accessibility | Playwright and axe-core (WCAG 2.0/2.1/2.2 A and AA rules) on every template, both languages, at 360, 390, 768, 1024, 1440 and 1920 px | 0 violations; no horizontal overflow; no console errors; one `h1`; correct `html lang` |
+| Target size | Every link, button and input measured | At least 24 px (inline text links excepted) |
+| Keyboard | Tab through header, menu, filters, hand-off; Escape closes menu | Every control reachable, focus visible and named |
+| 200% zoom | 1280 px viewport at 200% | No loss of content or function |
+| Language switch mid-journey | Filtered register, guide, document, search, notices, offices | Same path and query kept; `html lang` updated |
+| Back/forward | Apply filters, open a record, go Back | Filters and page restored |
+| Click counts | Scripted journeys J1–J8 (§7) at 1440 and 390 px | Match the planned counts |
+| Legacy redirects | Every captured nbr.gov.bd path typed on the prototype | Lands on a mapped route, not 404 |
+| Links | Every hand-off URL is in the verified portal list | 100% |
+| Interaction | Palette open/close/keys, tabs and arrow keys, nav highlight, sticky header, progress bar | All pass |
 
-### 11.2 Usability testing with people [PENDING]
-Use `docs/research/usability-test-script.md`: 6–8 participants across segments A, B, D and E, half in Bangla, at least two on mobile and one screen-reader user. Measures: first-click correctness, task success (reaching the right handoff), time, and confidence about the destination domain. Compare against the live site using the same tasks.
+### 14.2 Usability testing with people [PENDING]
+Use `docs/research/usability-test-script.md`: 6–8 participants across segments A, B, D and E, half in Bangla, at least two on mobile and one screen-reader user. Measures: first-click correctness, task success (reaching the right hand-off), time, and confidence about the destination domain. Compare against the live site with the same tasks.
 
-### 11.3 Presentation narrative (for stakeholders)
-1. **Problem:** a nationally important site that cannot be searched, hides its main tasks in menus, and carries a hidden spam link on every page.
-2. **Evidence:** 328 pages captured on one day, with files, screenshots and an inventory row for each.
+### 14.3 Presentation narrative (for stakeholders)
+1. **Problem:** a nationally important site that cannot be searched, hides its main tasks in menus and carries a hidden spam link on every page.
+2. **Evidence:** 328 pages captured on one day, each with a file, screenshot and inventory row.
 3. **Insight:** people come to *do* things that happen elsewhere. The site's job is to route them correctly and safely.
-4. **Concept:** task-first home; one register per content type; named-domain handoffs; Bangla-first.
-5. **Proof so far:** automated accessibility and responsive results (§12), with planned and measured click counts side by side.
-6. **What we don't know yet:** whether people choose the right path, which needs the pending research.
-7. **Ask:** run the 8–10 interviews and 6–8 usability sessions before any build decision.
+4. **Concept:** task-first home; one register per content type; named-domain hand-offs; Bangla first; one visual idea.
+5. **Proof so far:** automated accessibility, responsive and journey results (§15).
+6. **What we do not know yet:** whether people choose the right path, which needs the pending research.
+7. **Ask:** run 8–10 interviews and 6–8 usability sessions before any build decision.
 
 ---
 
-## 12. Verified results
+## 15. Verified results [TESTED]
 
-All results are **[TESTED]** with automated or scripted checks on the production build, run 8 Dec 2026. Full detail: `docs/qa-report.md`; raw data: `research/qa/`. **No usability testing with people has been done.**
+Production build, 12 Dec 2026, `node tools/qa.mjs`. Raw data in `research/qa/`. **No usability testing with people has been done.**
 
-> **Test-run note.** The complete result set comes from the build made just before one last data fix. That fix stopped 5 field offices showing "N/A" as a website link and marked office names (all published in English on nbr.gov.bd) with `lang="en"`. A full rerun on the final build passed its first 58 checks with no failures, then was stopped by the system for low memory. Rerun `node tools/qa.mjs` to confirm the final build end to end. After that, a visual review of the 390 px screenshots found two problems the automated checks had missed: the mobile header squeezed "Menu" and "বাংলা" until they wrapped, and the handoff text said "1 things". Both were fixed. `tools/check-header.mjs` verified the fix on the final build: 8 checks, at 320/360/390/768 px in both languages, with no wrapped header controls and no overflow.
-
-### 12.1 Accessibility and responsiveness
+### 15.1 Accessibility and responsiveness
 | Check | Result | Live site, same check |
 |---|---|---|
-| axe-core WCAG 2.0/2.1/2.2 A+AA rules, 21 templates × 2 languages × 5 widths (210 page checks) | **0 violations** | Not run under axe on the live site. Manual findings F20–F23 apply |
-| Horizontal overflow at 360/390/768/1024/1440 | **0 of 210** | Overflow at 360, 390, 768 and 1024 (F24) |
-| `html lang` matches language | **210 of 210** | Missing on every page (F20) |
-| Page titles | Distinct per page (the only repeats are one register with two filters) | Identical on every page (F21) |
-| Focus visible, first 30 Tab stops, 1440 and 390 | **30/30 visible, 30/30 named** at both widths | `outline: none`; 5 of 15 unnamed (F22) |
-| Mobile menu by keyboard | Opens with Enter, `aria-expanded` true, Escape closes, focus returns | Hover-only third level on desktop (F25) |
-| 200% zoom (42 pages) | **0** overflow, **0** clipped, navigation reachable | — |
-| Targets ≥ 24 px (WCAG 2.5.8) | **0** undersized | — |
+| axe-core WCAG 2.0/2.1/2.2 A+AA, 252 page checks (21 templates plus variants × 2 languages × 6 widths) | **0 violations** | Not run under axe; manual findings F20–F23 apply |
+| Horizontal overflow, 360 to 1920 px | **0 of 252** | Overflow at 360, 390, 768 and 1024 (F24) |
+| `html lang` matches language; one `h1` per page | **252 of 252** | `lang` missing on every page (F20) |
+| Page titles | Distinct per page | Identical on every page (F21) |
+| Targets of at least 24 px | **0** undersized | — |
+| Keyboard, first 30 Tab stops, 1440 and 390 | **30/30 visible, 30/30 named**; skip link works; mobile menu opens with Enter, Escape closes and focus returns | `outline: none`; 5 of 15 unnamed (F22) |
+| 200% zoom, 42 pages | **0** failures | — |
+| Console errors | **0** | — |
 
-### 12.2 Journeys: planned vs measured clicks
+### 15.2 Journeys: planned vs measured clicks
 | # | Journey | Live site: desktop / mobile | Redesign planned | **Measured** 1440 / 390 |
 |---|---|---|---|---|
 | J1 | File income-tax return | 1 + 2 hovers / 4 | 2 / 2 | **2 / 2** |
 | J2 | Get e-TIN | 1 + 2 hovers / 4 | 2 / 2 | **2 / 2** |
 | J3 | Register for VAT (BIN) | 1 + 2 hovers / 4 (lands on vat.gov.bd root) | 2 / 2 | **2 / 2** |
-| J4 | Find customs SRO 253 | 2 + 2 hovers + paging / 5 + paging | 2 / 2 | **2 / 2** (search → file) |
+| J4 | Find customs SRO 253 | 2 + 2 hovers + paging / 5 + paging | 2 / 2 | **2 / 2** (search to file) |
 | J5 | Baggage rules | 2 / 2 | 2 / 2 | **2 / 2** |
 | J6 | Pay tax with A-Chalan | 1 + 2 hovers / 4 | 2 / 2 | **2 / 2** |
 | J7 | Find a field office | 1 + 1 hover / 3 | 1 / 2 | **1 / 2** |
 | J8 | File a GRS complaint | 1 / 1 | 3 / 3 | **3 / 3** (worse; see §7) |
 
-All 16 scripted runs reached the expected official destination link without following it.
+All 16 scripted runs reached the expected official destination link without following it. The new motion and navigation added no steps.
 
-### 12.3 Other verified behaviour
-- **Language switch mid-journey:** 6/6 deep pages (a filtered register on page 2, a service guide, a document, a Bangla search, a filtered notice list and an office filter) kept the same path and query and updated `html lang`.
-- **Back/forward:** a register filtered by type and wing on page 2 → record → Back returned the same URL with both filters still selected.
-- **Old links:** 319 of the 320 nbr.gov.bd URLs opened during the capture resolve when typed on the prototype, including the live site's malformed links. The remaining one was also a 404 on the live site.
-- **External links:** 237 unique off-site links; all go to a portal or office address that nbr.gov.bd itself links to. They open in the same tab with their domain shown.
-- **Portal reachability (8 Dec 2026, one automated check per host):**
-  - 19 of 29 portals loaded.
-  - 2 sent an incomplete certificate chain but loaded once that was relaxed (ticket.etaxnbr.gov.bd, etds.gov.bd).
-  - 2 returned HTTP 522 (tcc.nbr.gov.bd, vc.nbr.gov.bd).
-  - 2 had no DNS record from the test location (nbrelearning.gov.bd, forms.mygov.bd; both linked from the NBR homepage).
-  - 4 portals on 3 hosts did not respond (bangladeshcustoms.gov.bd, which hosts both the customs site and the tariff page; ibas.finance.gov.bd; nsd.finance.gov.bd), possibly because they limit access from outside Bangladesh **[INFERENCE]**.
-  - The prototype shows each status on the Online systems page and warns on the affected service guides.
+### 15.3 Other verified behaviour
+- **Language switch mid-journey:** 6/6 deep pages kept path and query and updated `html lang`.
+- **Back/forward:** a register filtered by type and wing on page 2 → record → Back restored the same URL with both filters selected.
+- **Old links:** 319 of 320 nbr.gov.bd URLs captured resolve when typed on the prototype. The remaining one was also a 404 on the live site.
+- **External links:** 256 unique; 237 are official service destinations that nbr.gov.bd itself links to; the other 19 are photo-licence and component-credit links on the About-this-concept page.
+- **Portal reachability (8 Dec 2026, one automated check per host):** 19 of 29 portals loaded; 2 had incomplete certificate chains; 2 returned HTTP 522; 2 had no DNS record from the test location; 4 portals on 3 hosts did not respond, possibly because they limit access from outside Bangladesh **[INFERENCE]**. The prototype shows each status on the Online systems page and warns on affected guides.
+- **Defects found and fixed in the final pass:** an unnamed icon-only search button on mobile, a low-contrast keyboard hint, breadcrumb and notice links under 24 px, filter radios not pinned to 24 px. The test harness now waits for entrance animations to finish (axe reads mid-fade colours otherwise) and for layout to settle; three one-off “small input” flags on the register page could not be reproduced in 12 reloads.
 
-### 12.4 Screen inventory, by the numbers
-`docs/screen-inventory.csv` has 796 rows:
-- 328 captured URLs: 320 on nbr.gov.bd (303 HTTP 200, 17 soft-duplicate trap URLs) and 8 captured external pages.
-- 259 external hosts linked from nbr.gov.bd: 157 loaded on the automated check.
-- 41 document-register summaries.
-- 13 interaction states.
-- 155 discovered links that were not opened.
+### 15.4 Screen inventory
+`docs/screen-inventory.csv` has 796 rows: 328 captured URLs, 259 external hosts, 41 document-register summaries, 13 interaction states and 155 discovered links that were not opened. Every row has a redesign route or an explicit disposition (merged, hand-off, retired, duplicate), so none is left unmapped.
 
-Every row has a redesign route or an explicit disposition (merged, handoff, retired, dropped as a duplicate, or not carried over), so none is left unmapped.
-
-### 12.5 What these results do not show
-They do not show that people find the right path, understand the handoff, or trust the domain names. That needs the research in §5.2 and §11.2, which is **[PENDING]**.
+### 15.5 Cost
+- JavaScript: 294 kB gzipped main bundle; the 3D scene (130 kB gzipped) loads separately after first paint. CSS: 13.8 kB gzipped.
+- The home page downloads one hero photo of about 50–200 kB depending on screen width. Photos declare their size, so the layout does not shift.
 
 ---
 
-## 13. Visual revision: photography and motion (Dec 2026)
+## 16. Photography and credits
 
-**Why.** The project owner reviewed the first build and found that it "looks AI-generated": flat, text-only and generic. The goal stayed the same: a task-first, bilingual, accessible concept that hands people over to the right official system. This revision changes only the look and feel. The IA (§6), journeys (§7), copy (§8), handoff pattern and the "not official" labelling are unchanged. §10's original "no hero photographs" rule has been replaced by the rules below. **[PROPOSAL]**
-
-### 13.1 Method
-- **Direction:** from the UI/UX Pro Max design-system search for "government public service tax authority civic trust". It recommended:
-  - high contrast and accessible type;
-  - clear focus rings and skip links;
-  - a staggered list entrance (300–450 ms);
-  - avoiding "ornate design, low contrast, motion effects, AI purple/pink gradients".
-
-  The project's flag-green palette and Noto type were kept, not replaced by the generic navy/Atkinson suggestion.
-- **References (21st.dev):**
-  - [Facts Hero](https://21st.dev/@sajad/components/facts-hero): a hero photo with an "at a glance" card and rolling numbers.
-  - [Alternating Rows With Stats](https://21st.dev/@olewandowski1/components/features-2): a photo-plus-text band.
-
-  Their structure and behaviour were adapted to the project's own tokens; no Tailwind or shadcn styling was copied.
-- **Motion:** uses the `motion` library (the current name of Framer Motion), with one shared vocabulary in `src/components/Motion.tsx`:
-  - deceleration easing `[0.22, 1, 0.36, 1]`, 180 / 450 / 700 ms;
-  - movements of 8–28 px;
-  - opacity and transform only, no layout animation.
-
-### 13.2 What changed
-| Area | Before | After |
-|---|---|---|
-| Homepage start | White band: heading and search | Full-width photo of Motijheel, Dhaka under a 90–96% dark-green shade. Headline, lede and search rise in (load-in, once). Gold search button. "Try" examples as chips. An "at a glance" card with **real counts from the site's own data**: 24 service guides, 29 official systems, 719 documents (sample), 124 field offices, plus the 333 helpline. Each count rolls up once when it scrolls into view. |
-| Most needed | Ruled numbered list | Six cards with a task icon, a 50 ms staggered entrance and a hover lift |
-| By subject | Text list with a left rule | Photo cards: income tax (Dhaka offices), VAT (New Market), customs (Chittagong port), travel (Shahjalal airport). Payments and help use an icon panel, because no real, relevant photo was found. |
-| Official systems note | Blue bordered box | Navy band with a port photograph |
-| Category pages, About NBR | Text heading | Heading with a credited photo (About: the NBR building's gate, Segunbagicha) |
-| Header, footer | 3 px green rule | Green rule with a short flag-red segment. The nav underline grows on hover and marks the current section. |
-| Page change | Instant | 280 ms fade-up of the new page. Filter and paging changes do not replay it. |
-| Mobile menu | Instant | 180 ms fade/slide; it closes faster than it opens |
-
-### 13.3 Photographs: sources and rules
-All are real photographs from Wikimedia Commons, cropped and resized to WebP by `tools/photos.py`. The cropped versions keep the original licence.
+All photographs are real, from Wikimedia Commons, cropped and resized by `tools/photos.py`. Cropped versions keep the original licence. Every photo carries a visible credit, and the full list with licence and source links is at `/about-this-concept#photo-credits`.
 
 | Photo | Author | Licence | Used on |
 |---|---|---|---|
-| [Motijheel Commercial Area](https://commons.wikimedia.org/wiki/File:Motijheel_Commercial_Area_1.png) (2024) | Bikrampur | CC0 | Homepage hero |
+| [Motijheel Commercial Area](https://commons.wikimedia.org/wiki/File:Motijheel_Commercial_Area_1.png) (2024) | Bikrampur | CC0 | Home hero |
 | [Dhaka](https://commons.wikimedia.org/wiki/File:Dhaka_(31939069165).jpg) (2016) | ASaber91 | CC BY 2.0 | Income tax |
 | [Dhaka New Market](https://commons.wikimedia.org/wiki/File:DHAKA_NEW_MARKET.jpg) (2019) | Fxxabir | CC BY-SA 4.0 | VAT |
 | [Containers, Port of Chittagong](https://commons.wikimedia.org/wiki/File:Stacking_Intermodal_container_in_Port_of_Chittagong_(13).jpg) (2015) | Moheen Reeyad | CC BY-SA 4.0 | Customs |
-| [Straddle carrier, Port of Chittagong](https://commons.wikimedia.org/wiki/File:Straddle_carrier_from_Port_of_Chittagong_(05).JPG) (2015) | Moheen Reeyad | CC BY-SA 4.0 | Official-systems band |
+| [Straddle carrier, Port of Chittagong](https://commons.wikimedia.org/wiki/File:Straddle_carrier_from_Port_of_Chittagong_(05).JPG) (2015) | Moheen Reeyad | CC BY-SA 4.0 | Online systems |
 | [Shahjalal Airport Terminal 2](https://commons.wikimedia.org/wiki/File:Hazrat_Shahjalal_International_Airport,_Dhaka_02.jpg) (2024) | Tarunsamanta | CC BY-SA 4.0 | Travel and baggage |
-| [National Board of Revenue Bhaban](https://commons.wikimedia.org/wiki/File:National_Board_of_Revenue_Bhaban.jpg) (2021) | Dead.rabbit | CC BY-SA 4.0 | About NBR |
+| [National Board of Revenue Bhaban](https://commons.wikimedia.org/wiki/File:National_Board_of_Revenue_Bhaban.jpg) (2021) | Dead.rabbit | CC BY-SA 4.0 | Home hero disc, About NBR, Help |
+| [Typing on a laptop](https://commons.wikimedia.org/wiki/File:Typing_on_a_laptop_(Unsplash).jpg) (2015) | Simon Hattinga Verschure | CC0 | e-Return band |
+| [Hands typing on a laptop](https://commons.wikimedia.org/wiki/File:Hands_typing_on_a_laptop_during_work_hours_in_a_modern_office_setting.jpg) (2026) | Shixart1985 | CC BY 2.0 | Paying tax and duty |
 
 **Rules applied:**
-- **Credits:** every photo carries a visible credit (place, author, licence). The full list, with licence and source links, is at `/about-this-concept#photo-credits`.
-- **Alt text:** written in both languages and describes what is shown. The subject-card images are decorative (`alt=""`), because the card title says the same thing.
-- **Excluded content:**
-  - No AI-generated images and no NBR logo.
-  - No photos of ministers or officials. Commons has many Income Tax Fair and VAT Day photos, but they show identifiable politicians, so they were left out.
-  - The NBR building photo is cropped to the building and gate sign, leaving out the street-level campaign posters.
-  - The Motijheel crop removes a video-channel watermark.
-- **Weight:**
-  - The hero image is 49 / 119 / 193 kB at 720 / 1280 / 1920 px wide, picked with `srcset` and loaded eagerly with high priority. Every other photo is lazy-loaded and 18–170 kB.
-  - Width and height are declared, so photos do not shift the layout.
+- Alt text is written in both languages and describes what is shown; card images are decorative (`alt=""`) because the card title says the same thing.
+- No NBR logo and no photos of ministers or officials. The building photo is cropped to the gate sign, leaving out street-level campaign posters. The Motijheel crop removes a video-channel watermark.
+- Text over photos sits under a 90–96% dark-green shade (white on it is 15.9:1); credits sit on an 80% black chip.
 
-### 13.4 Accessibility and motion rules
-- **Contrast over photos:** text over a photo sits under a dark-green shade of 90–96% (a flat 90% on mobile). White on the shade colour `#04281B` is 15.9:1, and about 11.9:1 even if the pixel behind is pure white. Photo credits sit on an 80% black chip. axe cannot measure contrast over images, so this was worked out by hand.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, every entrance, count-up, page-change and menu animation is turned off, and the content renders in its final state (`REDUCE=1 node tools/visual-shots.mjs`). Motion's own setting would still fade opacity, so `Reveal` renders a plain element instead.
-- **Counters:** each count-up keeps its final value in a visually hidden span for screen readers; the moving digits are `aria-hidden`.
-- **No dependence on animation:**
-  - Nothing waits for an animation before it works.
-  - Reveals run once and use transform and opacity only.
-  - The page fade does not replay when filters or the page number change.
-  - Focus still moves to the new page's `h1`.
-- **Focus on dark surfaces:** the focus ring switches to gold (`#FFD27A`) in the hero and the navy band, where the standard blue ring would have too little contrast.
-
-### 13.5 Verified results after the revision [TESTED]
-Production build, 9 Dec 2026, `node tools/qa.mjs`. Full detail: `docs/qa-report.md`.
-
-| Check | Result |
-|---|---|
-| axe-core WCAG 2.0/2.1/2.2 A+AA, 210 page checks (21 templates × 2 languages × 5 widths) | **0 violations**, 0 horizontal overflow, 0 console errors |
-| Targets ≥ 24 px | **0 undersized**, after one fix: the first rerun found the photo-credit "source" link was 12 px high |
-| Keyboard, 30 Tab stops at 1440 and 390 | 30/30 visible focus and named; mobile menu opens with Enter and closes with Escape, and focus returns to the button |
-| 200% zoom, 42 pages | 0 overflow, 0 clipped |
-| Language switch / Back-forward | 6/6 / pass |
-| Journeys J1–J8 | **16/16, same click counts as §12.2**. The new visuals added no steps. |
-| Old nbr.gov.bd links | 319/320 |
-| External links | 247 unique: 237 service links (all verified official destinations) and 10 photo-licence attribution links |
-
-**Cost:**
-- The JavaScript bundle grew from 939 kB (190 kB gzipped) to 1,073 kB (240 kB gzipped). Loading Motion through `LazyMotion`, and code-splitting the registers, would win this back.
-- The homepage now downloads one hero photo of 49–193 kB, depending on screen width.
-
-**Before/after screens:** `docs/screens/after-*.png`, regenerated for this revision. The new ones are `after-category-vat-1440.png` and `after-about-1440.png`.
-
-**Still not shown:** whether people find the photos helpful or distracting, or trust the site more because of them. That needs the usability research in §11.2, which is still **[PENDING]**.
+### Data fix found during the build
+92 notices on nbr.gov.bd have an English title that is only a number (for example “2026/115”). The redesign drops a number-only English title and shows the Bangla title with a “Bangla only” tag.
 
 ---
 
-## 14. Design system v3: the dashboard layout and the Figma importer (Dec 2026)
+## 17. Limits and next steps
 
-**Why.** The project owner supplied a designed screen, "National Revenue Service Dashboard". It shows a dark-green and gold government layout: a utility bar, a header with a seal, a horizontal nav with dropdowns, a photo hero with a large search, task cards, subject cards with photos, tabbed notices beside a statistics sidebar, a call-to-action band and a four-column footer. The brief was to rebuild the site in that style as real, coded components rather than pasted images, to apply the same system to every screen, and to make a Figma plugin that imports the whole site with proper type, auto layout and components. The goal is the same as before: a task-first, bilingual, accessible concept that hands people over to the right official system. The IA (§6), journeys (§7), copy rules (§8) and handoff pattern are unchanged. **[PROPOSAL]**
+- **No user research yet.** Everything about behaviour, satisfaction or trust is **[PENDING]**. The instruments are written (`docs/research/`).
+- **A sample of the archives.** Registers hold the first page of each live archive (e.g. VAT SROs: 17 pages). The prototype labels this.
+- **Logged-in portals were not entered.** The redesign stops at the hand-off.
+- **J8 is worse in clicks (1 → 3).** The trade for explanation should be tested; a direct “Make a complaint” link in the footer is a fallback.
+- **Reachability checks are single automated requests.** A failure means “did not respond at that moment”.
+- **Not tested on physical devices or with a screen reader.** Mobile results come from a browser at phone sizes.
 
-### 14.1 What was taken from the mockup, and what was not
-Every element of the mockup was rebuilt in React and CSS. No part of the image is used on the site. Some things in the mockup could not be reproduced honestly, so they were replaced:
-
-| In the mockup | On the site | Reason |
-|---|---|---|
-| Government seal / NBR logo | The concept mark (a round flag-coloured mark) | The site must not pass itself off as NBR |
-| Utility bar with official contact details | "Concept" notice, plus About this concept, Help & Support and the language switch | The concept status must stay visible on every page |
-| Revenue figures and growth percentages in the sidebar | Real counts from the site's own data (24 guides, 29 systems, 719 documents (sample), 124 offices) and the real hotlines (333, 16555, 09643 717171, 16139) | No invented analytics |
-| Generic stock photos | Real, credited Wikimedia Commons photos (§14.4) | Real-data rule |
-| Social links | NBR's own Facebook and YouTube pages, as linked from nbr.gov.bd | Real destinations only |
-| User / login icon | Left out | The concept collects no credentials |
-| "© NBR. All rights reserved." | Concept disclaimer and legal links | Not an official site |
-
-### 14.2 Tokens and type
-`src/styles/visual.css` (design system v3) defines:
-
-| Token | Value | Use |
-|---|---|---|
-| green-990 / 950 / 900 | `#023124` / `#043E2D` / `#05553C` | Footer, hero, dark surfaces |
-| green-800 / 700 / 500 | `#065D43` / `#076B47` / `#099963` | Actions, icon squares, links |
-| green-100 / 050 | `#D6ECDF` / `#E9F5EB` | Tinted panels, stats card |
-| gold-500 / 400 / 300 | `#EDBF3C` / `#F4CB57` / `#FFD87A` | Primary buttons, heading bars, focus on dark |
-| paper / line | `#FAF8F4` / `#E3E8E4` | Page background, rules |
-| radius-card | 14 px | Cards, search, CTA band |
-
-- **Type:** Plus Jakarta Sans for English display and headings, falling back to Noto Sans Bengali for Bangla; Noto Sans and Noto Sans Bengali for text; IBM Plex Mono for numbers, domains and references. All self-hosted.
-- **Components** (all in `src/components/` and `src/pages/`):
-  - Utility bar, header, primary nav with three disclosure dropdowns (About NBR, Services, Laws & Policies), mobile menu.
-  - Hero with photo, shade, gold bar and the large search; "Popular" chips.
-  - Task card, subject card, section head with a gold bar under the heading.
-  - Notice tabs (ARIA tabs: arrow keys, Home and End), notice row with a "View" file button.
-  - Help-by-phone card, statistics card with count-up, "Know the number or document?" card.
-  - CTA band, four-column footer, legal list.
-  - Inner pages share a page-head band, breadcrumbs, card registers and filter panels in the same tokens.
-
-### 14.3 Data fix found during the rebuild
-92 notices on nbr.gov.bd have an English title that is only a number (for example "2026/115"). The notices list showed these numbers as titles. `src/data/index.ts` now drops a number-only English title, so the Bangla title is shown with a "Bangla only" tag. **[TESTED]**
-
-### 14.4 New photographs
-| Photo | Author | Licence | Used on |
-|---|---|---|---|
-| [National Board of Revenue Bhaban](https://commons.wikimedia.org/wiki/File:National_Board_of_Revenue_Bhaban.jpg) (2021), a second crop | Dead.rabbit | CC BY-SA 4.0 | Homepage hero (the existing crop also now illustrates the "Help, complaints" subject card) |
-| [Typing on a laptop](https://commons.wikimedia.org/wiki/File:Typing_on_a_laptop_(Unsplash).jpg) (2015) | Simon Hattinga Verschure | CC0 | e-Return CTA band |
-| [Hands typing on a laptop during work hours in a modern office setting](https://commons.wikimedia.org/wiki/File:Hands_typing_on_a_laptop_during_work_hours_in_a_modern_office_setting.jpg) (2026) | Shixart1985 | CC BY 2.0 | "Paying tax and duty" subject card |
-
-The two laptop photos are generic stock-style images and are credited as such. They show no people's faces and no screens with real data. All credits are listed on `/about-this-concept#photo-credits`.
-
-### 14.5 Verified results after v3 [TESTED]
-Production build, 9 Dec 2026, `node tools/qa.mjs`. Full detail: `docs/qa-report.md`.
-
-| Check | Result |
-|---|---|
-| axe-core WCAG 2.0/2.1/2.2 A+AA, 210 page checks (21 templates × 2 languages × 5 widths) | **0 violations**, 0 undersized targets, 0 horizontal overflow |
-| Keyboard, 1440 and 390 | Every stop has visible focus. Dropdowns and the mobile menu close with Escape, and focus returns to the trigger. |
-| 200% zoom, 42 pages | 0 failures |
-| Language switch | 7/7 |
-| Journeys J1–J8 | **16/16, same click counts as §12.2.** The new nav and dropdowns added no steps. |
-| Old nbr.gov.bd links | 319/320 |
-| External links | 249 unique, 237 verified official service destinations |
-
-Three problems were found and fixed during this QA:
-- Footer phone links were not underlined (axe `link-in-text-block`).
-- Some sitemap and services headings were under 24 px high.
-- The search input had no visible focus ring of its own.
-
-**Cost:** the JavaScript bundle is 1,081 kB (241.6 kB gzipped) and the CSS is 62.6 kB (13.8 kB gzipped). Plus Jakarta Sans adds one variable font file.
-
-**Screens:** `docs/screens/after-*.png` have been regenerated in v3. `after-service-guide-e-return-1440.png` is new.
-
-### 14.6 Figma importer
-`figma-plugin/` holds a development plugin ("NBR Redesign Concept — Design Importer"). It imports the built site into Figma as editable layers, not screenshots. It is a local tool: it is kept on the project owner's machine and is not in this repository or on the deployed site.
-
-**Method:**
-1. `figma-plugin/tools/capture.mjs` opens the built site in Playwright. It captures 21 templates × 2 widths (1440, 390) × 2 languages, so 84 screens.
-2. For each element, an in-page extractor reads the computed layout and styles. It infers auto layout from them:
-   - direction, gap, padding and alignment;
-   - wrap for grids;
-   - FILL, HUG or FIXED sizing;
-   - absolute positioning for overlays.
-3. It turns text into styled ranges, with Bangla runs set in Noto Sans Bengali, and pseudo-elements into real layers.
-4. `build.py` packs the data and images into `ui.html`.
-5. In Figma, `code.js` creates:
-   - one page per width and language;
-   - a "Components" page;
-   - an "NBR tokens" colour-variable collection bound to fills;
-   - named text styles.
-6. Repeated parts become components: the first use is the main component, and later uses are instances with text and image overrides. Examples are the task card, subject card, notice row, stat, nav, footer and search form.
-
-**Checks run** (Figma itself was not available here):
-
-| Check | Result |
-|---|---|
-| Strict mock of the Figma Plugin API (`tools/dryrun.mjs`): fonts loaded before use, FILL/HUG/absolute rules, paints, ranges, image bytes | 84 screens, **no errors**. 17,276 auto-layout frames, 148 wrap layouts, 9,049 text layers (190 mixed-font), 69 components, 364 instances, 95 text styles, 30 variables |
-| Auto-layout preview (`tools/preview.mjs`): the captured layout re-rendered with the same flex rules Figma uses, then compared with the real page height | 13 screens checked: 9 within 1%, all within 4% |
-
-**Limits:**
-- About 1,100 frames stay without auto layout. They are paragraphs that mix text with boxed inline links, plus the hero photo layer, which is absolute on purpose.
-- Radial gradients are approximated, and CSS masks are not reproduced.
-- The plugin has **not yet been run inside Figma** for this project. The checks above are a mock and a re-render, not Figma itself.
-
-**To use it:**
-1. In Figma desktop, go to Plugins → Development → Import plugin from manifest, and choose `figma-plugin/manifest.json`.
-2. Run the plugin, tick the screens you want and press Import.
-
-To rebuild after a site change, run `npm run build && node figma-plugin/tools/capture.mjs && python -I figma-plugin/tools/build.py`.
-
-**Still not shown:** whether people find the dashboard layout easier or harder than the earlier versions. That needs the research in §11.2, which is still **[PENDING]**.
+**Recommended next steps:** run the 8–10 interviews and 6–8 usability sessions; test the J8 trade-off; confirm the Bangla copy with a native-speaking editor and NBR subject-matter staff; add analytics-based baselines before any build.

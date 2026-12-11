@@ -489,6 +489,20 @@ export function AboutConcept() {
           <h2>{bn ? 'তথ্য কোথা থেকে' : 'Where the content comes from'}</h2>
           <p>{bn ? `৮ ডিসেম্বর ২০২৬-এ nbr.gov.bd থেকে সংগৃহীত: ${num(DOCUMENTS.length, lang)}টি নথি, ${num(NOTICES.length, lang)}টি বিজ্ঞপ্তি, ${num(OFFICES.length, lang)}টি মাঠ অফিস, ${num(PORTALS.length, lang)}টি সরকারি অনলাইন সিস্টেম। প্রতিটি নথির লিংক এনবিআরের আসল ফাইলে যায়।` : `Captured from nbr.gov.bd on 8 Dec 2026: ${DOCUMENTS.length} documents, ${NOTICES.length} notices, ${OFFICES.length} field offices and ${PORTALS.length} official online systems. Every document link opens NBR’s original file.`}</p>
           <p>{bn ? 'সেবার বিবরণ এনবিআরের প্রশ্নোত্তর পাতা ও পোর্টালের নিজস্ব পাতা থেকে; প্রতিটি সেবা পাতায় উৎস দেওয়া আছে।' : 'Service guidance comes from NBR’s FAQ pages and the portals’ own pages; each service page lists its sources.'}</p>
+          <h2 id="ui-credits">{bn ? 'ইন্টারফেস উপাদানের উৎস' : 'Interface components and libraries'}</h2>
+          <p>{bn
+            ? 'অ্যানিমেশন ও ইন্টারঅ্যাকশনে এই কাজগুলো থেকে ধারণা ও কাঠামো নেওয়া হয়েছে এবং এই সাইটের নিজস্ব স্টাইলে নতুন করে লেখা হয়েছে।'
+            : 'These sources supplied the patterns behind the motion and interactions. Each was rewritten in this site’s own markup and styles.'}</p>
+          <ul>
+            <li><a href="https://21st.dev/@jahed/components/spotlight-card" rel="noopener external">21st.dev, Spotlight Card</a>: {bn ? 'পয়েন্টার-অনুসারী আলো ও কিনারার গ্লো (কার্ড)।' : 'pointer-following glow and lit edge on cards.'}</li>
+            <li><a href="https://21st.dev/@rafa-porto/components/command-palette" rel="noopener external">21st.dev, Command Palette</a>: {bn ? 'Ctrl K অনুসন্ধান প্যালেট, বিভাগ ও কীবোর্ড নেভিগেশন।' : 'the Ctrl K search palette: sections and keyboard navigation.'}</li>
+            <li><a href="https://21st.dev/@educalvolpz/components/animated-tabs" rel="noopener external">21st.dev, Animated Tabs</a>: {bn ? 'স্লাইডিং ট্যাব সূচক (শেয়ার্ড লেআউট)।' : 'the sliding tab indicator (shared layout).'}</li>
+            <li><a href="https://github.com/WatermelonCorp/watermelon-platform" rel="noopener external">Watermelon animate-ui</a> (MIT): {bn ? 'নেভিগেশনে গ্লাইড হাইলাইট ও স্প্রিং স্ক্রল-প্রগ্রেস।' : 'the gliding highlight in the navigation and the spring scroll-progress bar.'}</li>
+            <li><a href="https://gsap.com/" rel="noopener external">GSAP</a> + ScrollTrigger, <a href="https://motion.dev/" rel="noopener external">Motion</a>, <a href="https://threejs.org/" rel="noopener external">three.js</a> (MIT).</li>
+          </ul>
+          <p>{bn
+            ? 'Uiverse.io থেকে কোনো উপাদান নেওয়া হয়নি: সাইটটি স্বয়ংক্রিয় অনুরোধে সাড়া দেয়নি, তাই লাইসেন্স পড়া যায়নি।'
+            : 'Nothing was taken from Uiverse.io: the site refused automated requests, so its licence could not be read.'}</p>
           <h2 id="photo-credits">{bn ? 'ছবির উৎস ও লাইসেন্স' : 'Photo sources and licences'}</h2>
           <p>{bn
             ? 'সব ছবি উইকিমিডিয়া কমন্স থেকে নেওয়া আসল আলোকচিত্র, উন্মুক্ত লাইসেন্সে। আকার ছোট করা ও কাটা (ক্রপ) হয়েছে; পরিবর্তিত ছবিও একই লাইসেন্সে। কোনো ছবি এআই দিয়ে তৈরি নয়, এবং এনবিআরের লোগো ব্যবহার করা হয়নি।'
