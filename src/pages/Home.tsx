@@ -42,19 +42,16 @@ export function Home() {
     { n: DOCUMENTS.length, bn: 'আইন, এসআরও ও আদেশ', en: 'Acts, SROs and orders', to: 'documents' },
     { n: OFFICES.length, bn: 'মাঠ অফিসের ঠিকানা', en: 'Field office addresses', to: 'contact' },
   ];
+  const latest = NOTICES.filter((n) => !isStaffNotice(n)).slice(0, 3);
   const popular = bn ? ['ই-রিটার্ন', 'টিআইএন', 'কর পরিশোধ', 'ভ্যাট'] : ['e-Return', 'TIN', 'Tax payment', 'VAT'];
 
   return (
     <div className="home">
       <section className="hero" aria-labelledby="start-h" data-fc="Hero">
-        <div className="hero-media">
-          <Photo id="nbrHero" className="hero-photo" sizes="(min-width: 1024px) 60vw, 100vw" priority credit="none" />
-          <div className="hero-shade" aria-hidden="true" />
-        </div>
-        <div className="wrap hero-inner">
+        <div className="hero-field">
           <div className="hero-copy">
-            <motion.span className="gold-bar" aria-hidden="true" {...(reduce ? {} : { initial: { scaleX: 0 }, animate: { scaleX: 1 }, transition: { duration: DUR.base, ease: EASE_OUT } })} />
-            <motion.h1 id="start-h" {...rise(0.04)}>{bn ? 'আপনি কী করতে চান?' : 'What do you need to do?'}</motion.h1>
+            <motion.p className="hero-kicker" {...rise(0)}>{bn ? 'জাতীয় রাজস্ব বোর্ড · আয়কর, ভ্যাট ও কাস্টমস' : 'National Board of Revenue · Income tax, VAT and customs'}</motion.p>
+            <motion.h1 id="start-h" {...rise(0.05)}>{bn ? 'আপনি কী করতে চান?' : 'What do you need to do?'}</motion.h1>
             <motion.p className="lede" {...rise(0.1)}>{bn
               ? 'আয়কর, ভ্যাট ও কাস্টমসের সেবা, ই-রিটার্ন, পরিশোধ, বিজ্ঞপ্তি ও তথ্য — এক জায়গায়। কোন বিভাগ বা পোর্টাল, তা জানার দরকার নেই।'
               : 'Find income tax, VAT and customs services, e-Return, payments, notices and information in one place — without needing to know which wing or portal handles it.'}</motion.p>
@@ -69,11 +66,35 @@ export function Home() {
             </motion.div>
           </div>
         </div>
-        <div className="hero-credit"><PhotoCredit id="nbrHero" /></div>
+        <div className="hero-stage">
+          <Photo id="nbrHero" className="hero-photo" sizes="(min-width: 1024px) 45vw, 100vw" priority credit="none" />
+          <motion.aside className="now-card" aria-labelledby="now-h" {...(reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: DUR.slow, ease: EASE_OUT, delay: 0.3 } })}>
+            <div className="now-head">
+              <h2 id="now-h">{bn ? 'এখন যা চলছে' : 'Right now'}</h2>
+              <Link className="more-link" to={`/${lang}/notices`}>{bn ? 'সব বিজ্ঞপ্তি' : 'All notices'} <IconArrow size={16} /></Link>
+            </div>
+            <ul className="now-list">
+              {latest.map((n) => {
+                const p = pick(n.title as { bn: string; en?: string }, lang);
+                return (
+                  <li key={n.id}>
+                    <Link to={`/${lang}/notices/${n.id}`} lang={p.lang}>{p.text}</Link>
+                    <span>{n.date && <time dateTime={n.date}>{fmtDate(n.date, lang)}</time>} · {NOTICE_KINDS[n.kind][lang]}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.aside>
+          <a className="hero-disc" href="tel:333" aria-label={bn ? 'আয়কর সহায়তা ৩৩৩' : 'Income tax help 333'}>
+            <small>{bn ? 'আয়কর সহায়তা' : 'Income tax help'}</small>{' '}
+            <b>{num(333, lang)}</b>
+          </a>
+          <div className="hero-credit"><PhotoCredit id="nbrHero" /></div>
+        </div>
       </section>
 
-      <section className="wrap section" aria-labelledby="tasks-h" data-fc="Most needed">
-        <div className="section-head">
+      <section className="wrap section tasks-section" aria-labelledby="tasks-h" data-fc="Most needed">
+        <div className="section-head side-head-col">
           <h2 id="tasks-h">{bn ? 'সবচেয়ে বেশি প্রয়োজনীয়' : 'Most needed'}</h2>
           <Link className="more-link" to={`/${lang}/services`}>{bn ? 'সব সেবা দেখুন' : 'View all services'} <IconArrow size={16} /></Link>
         </div>
@@ -174,7 +195,7 @@ export function Home() {
               ? 'ই-রিটার্ন দাখিল হয় এনবিআরের সরকারি সিস্টেম etaxnbr.gov.bd-তে। কী কী লাগবে আর কোন ধাপে কী করতে হবে, আগে দেখে নিন।'
               : 'e-Return is filed on NBR’s official system, etaxnbr.gov.bd. See what you need and each step before you start.'}</p>
             <div className="cluster">
-              <Link className="btn gold" to={`/${lang}/services/income-tax/e-return`}>{bn ? 'ই-রিটার্ন গাইড দেখুন' : 'Start the e-Return guide'} <IconArrow size={18} /></Link>
+              <Link className="btn red" to={`/${lang}/services/income-tax/e-return`}>{bn ? 'ই-রিটার্ন গাইড দেখুন' : 'Start the e-Return guide'} <IconArrow size={18} /></Link>
               <Link className="cta-sub" to={`/${lang}/portals`}>{bn ? 'সব সরকারি অনলাইন সিস্টেম' : 'All official online systems'}</Link>
             </div>
           </div>

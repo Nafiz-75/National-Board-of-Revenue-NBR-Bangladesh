@@ -84,7 +84,7 @@ src/
                 photos.ts (photo sources, authors, licences, alt text)
   assets/photos/ responsive WebP crops of Wikimedia Commons photographs (made by tools/photos.py)
   lib/          i18n (bn/en, digits, dates, language switch), page titles
-  styles/       tokens.css, base.css, pages.css, visual.css (design system v3: tokens, header and nav, hero, cards, tabs, sidebar, CTA band, footer)
+  styles/       tokens.css, base.css, pages.css, visual.css (design system v4 "Flag": flag green and red, hero with notices card and 333 disc, subject mosaic, cards, tabs, CTA band, footer)
 research/       live capture, extracted data, comparables, verified service facts, QA output
 docs/           case study, screen inventory, QA report, wireframes, screens, research instruments
 tools/          capture, extraction, inventory, wireframe and QA scripts

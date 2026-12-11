@@ -59,7 +59,7 @@ main { display: block; min-height: 60vh; padding-bottom: var(--s-16); }
 .concept-bar { background: var(--ink-900); color: #F2F2EC; font-size: var(--fs-xs); }
 .concept-bar .wrap { display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; padding-top: 6px; padding-bottom: 6px; flex-wrap: wrap; }
 .concept-bar a { color: #fff; display: inline-flex; align-items: center; min-height: 24px; }
-.concept-bar strong { color: #FFD27A; font-weight: 600; }
+.concept-bar strong { color: #FF8E9A; font-weight: 600; }
 
 /* ---------- Header ---------- */
 .site-header { background: var(--color-surface); border-bottom: 3px solid var(--color-action); position: relative; z-index: 20; }
@@ -146,7 +146,7 @@ main { display: block; min-height: 60vh; padding-bottom: var(--s-16); }
 /* ---------- Tags / status ---------- */
 .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; border: 1px solid currentColor; line-height: 1.6; white-space: nowrap; }
 .tag.it { color: #0B5D3B; background: #EEF7F2; }
-.tag.vat { color: #6A3A00; background: #FFF5DF; }
+.tag.vat { color: #0B4F63; background: #E1F1F5; }
 .tag.customs { color: #1D4E89; background: #EAF1FA; }
 .tag.general { color: var(--ink-700); background: var(--paper-2); }
 .tag.urgent { color: var(--color-urgent); background: var(--color-urgent-tint); }

@@ -12,11 +12,11 @@
   --green-600: #0E7A5A;
   --green-100: #DDEFE6;
   --green-050: #EEF7F2;
-  --red-700: #A4161A;     /* flag-red, darkened for text — 7.2:1 */
-  --red-600: #C8102E;
+  --red-700: #B5122A;     /* flag red darkened for text — 6.5:1 */
+  --red-600: #F42A41;     /* flag red (#F42A41) */
   --red-050: #FCEDEE;
-  --amber-700: #7A4A00;   /* 7.4:1 */
-  --amber-050: #FFF5DF;
+  --amber-700: #34495E;   /* caution = slate, no warm hues */
+  --amber-050: #EBF0F5;
   --blue-700: #1D4E89;    /* external links / handoff — 8.0:1 */
   --blue-050: #EAF1FA;
   --ink-900: #16201B;     /* body text — 15.6:1 */
@@ -25,8 +25,8 @@
   --ink-300: #A9B2AD;     /* borders only, never text */
   --ink-200: #CBD2CE;
   --ink-100: #E6EAE7;
-  --paper: #FBFAF5;
-  --paper-2: #F3F1E8;
+  --paper: #F4F8F6;
+  --paper-2: #E8EFEC;
   --white: #FFFFFF;
 
   /* Semantic */
@@ -72,9 +72,9 @@
   --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
 
   /* Layout */
-  --page-max: 1240px;
+  --page-max: 1680px;
   --read-max: 46rem;
-  --gutter: clamp(16px, 4vw, 32px);
+  --gutter: clamp(16px, 4vw, 56px);
   --radius: 4px;
   --radius-lg: 8px;
   --tap: 44px;         /* WCAG 2.2 target size (we exceed the 24px AA minimum) */
