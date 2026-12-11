@@ -1,23 +1,22 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, useReducedMotion } from 'motion/react';
-import { lazy, Suspense, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { CATEGORIES, DOCUMENTS, NOTICES, NOTICE_KINDS, DOC_TYPES, OFFICES, PORTALS, SERVICES } from '../data';
+import { motion } from 'motion/react';
+import { useRef, useState, type KeyboardEvent } from 'react';
+import { DOCUMENTS, NOTICES, NOTICE_KINDS, DOC_TYPES, OFFICES, PORTALS, SERVICES } from '../data';
 import type { NoticeKind, NoticeRecord } from '../data/types';
-import { CATEGORY_PHOTO, PHOTOS } from '../data/photos';
 import { isStaffNotice } from './Notices';
 import { SearchForm } from '../components/SearchForm';
 import { fileExt } from '../components/Rows';
-import { Photo, PhotoCredit } from '../components/Photo';
 import { CountUp, Reveal } from '../components/Motion';
 import { Intents } from '../components/Intents';
-import { SystemsTicker } from '../components/Marquee';
-import type { OrbitNode } from '../components/Hero3D';
-import { ScrollTrigger, useGsap, useMagnetic, prefersReduced } from '../lib/fx';
+import { PortalBand } from '../components/Marquee';
+import { Subjects } from '../components/Subjects';
+import heroArt from '../assets/art/hero-1962.webp';
+import heroArtSm from '../assets/art/hero-1200.webp';
+import weave from '../assets/art/weave.webp';
+import { ScrollTrigger, useGsap } from '../lib/fx';
 import { fmtDate, num, pick, t, useLang } from '../lib/i18n';
 import { usePageTitle } from '../lib/meta';
 import { IconArrow, IconDoc, IconExternal, IconPhone } from '../components/Icons';
-
-const Hero3D = lazy(() => import('../components/Hero3D'));
 
 /** Splits a line into words so GSAP can lift them one by one; the text stays whole for screen readers and without JS. */
 const Words = ({ text }: { text: string }) => (
@@ -30,7 +29,6 @@ export function Home() {
   const lang = useLang();
   const bn = lang === 'bn';
   const navigate = useNavigate();
-  const reduce = useReducedMotion() ?? false;
   const root = useRef<HTMLDivElement>(null);
   usePageTitle(bn ? 'প্রথম পাতা' : 'Home');
   const paripatra = DOCUMENTS.find((d) => d.type === 'paripatra');
@@ -45,86 +43,58 @@ export function Home() {
   const popular = bn ? ['ই-রিটার্ন', 'টিআইএন', 'কর পরিশোধ', 'ভ্যাট'] : ['e-Return', 'TIN', 'Tax payment', 'VAT'];
   const latest = NOTICES.filter((n) => !isStaffNotice(n)).slice(0, 3);
 
-  // Six subject areas, three rings, opposite sides of each ring
-  const SHORT: Record<string, { bn: string; en: string }> = {
-    'income-tax': { bn: 'আয়কর', en: 'Income tax' }, vat: { bn: 'ভ্যাট', en: 'VAT' }, customs: { bn: 'কাস্টমস', en: 'Customs' },
-    travel: { bn: 'ভ্রমণ', en: 'Travel' }, payments: { bn: 'পরিশোধ', en: 'Payments' }, help: { bn: 'সাহায্য', en: 'Help' },
-  };
-  const nodes: OrbitNode[] = useMemo(() => CATEGORIES.map((c, i) => ({
-    id: c.slug, label: (SHORT[c.slug] ?? c.title)[lang], to: `/${lang}/services/${c.slug}`, ring: (i % 3) as 0 | 1 | 2, phase: i * 1.9 + 0.4,
-  })), [lang]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useMagnetic(root);
-
-  // Hero: one timeline. Words lift out of their masks, the disc scales in, the nodes and notice cards follow.
+  // Hero: one timeline. Words lift out of their masks, then the search and the artwork settle in.
   useGsap(root, (g) => {
     const tl = g.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero-kicker', { opacity: 0, y: 14, duration: 0.5 })
-      .from('.hero h1 .wi', { yPercent: 115, duration: 0.8, stagger: 0.07 }, '-=0.25')
-      .from('.hero .lede', { opacity: 0, y: 18, duration: 0.6 }, '-=0.45')
-      .from('.hero .search-form', { opacity: 0, y: 22, scale: 0.98, duration: 0.6 }, '-=0.4')
-      .from('.hero .try > *', { opacity: 0, y: 10, duration: 0.4, stagger: 0.05 }, '-=0.35')
-      .from('.orbit-disc', { scale: 0.7, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.2)
-      .from('.hero-disc', { scale: 0, rotate: -40, duration: 0.8, ease: 'back.out(1.8)' }, 0.9)
-      .from('.orbit-node', { opacity: 0, scale: 0.6, duration: 0.5, stagger: 0.08 }, 1.0)
-      .from('.now-card', { opacity: 0, y: 46, duration: 0.7, stagger: 0.1 }, 0.9);
-    // the stage drifts slower than the page; the copy holds
-    g.to('.orbit-stage', { yPercent: -7, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    tl.from('.hero6-kicker', { opacity: 0, y: 14, duration: 0.5 })
+      .from('.hero6 h1 .wi', { yPercent: 115, duration: 0.8, stagger: 0.07 }, '-=0.25')
+      .from('.hero6 .lede', { opacity: 0, y: 18, duration: 0.6 }, '-=0.45')
+      .from('.hero6 .search-form', { opacity: 0, y: 22, duration: 0.6 }, '-=0.4')
+      .from('.hero6 .try > *', { opacity: 0, y: 10, duration: 0.4, stagger: 0.05 }, '-=0.35')
+      .from('.hero6-help', { opacity: 0, y: 10, duration: 0.4 }, '-=0.2')
+      .from('.hero6-art', { opacity: 0, scale: 1.04, duration: 1.2, ease: 'power2.out' }, 0.1)
+      .from('.notes6-item', { opacity: 0, y: 16, duration: 0.5, stagger: 0.08 }, 0.7);
     // section headings: a red rule draws under each, once
     g.utils.toArray<HTMLElement>('.section-head h2').forEach((h) => {
       g.fromTo(h, { '--rule': 0 }, { '--rule': 1, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
-    });
-    // photographs in the subject mosaic move a little against their frames
-    g.utils.toArray<HTMLElement>('.subject-img img').forEach((img) => {
-      g.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('li'), start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     return () => ScrollTrigger.getAll().forEach((s) => s.kill());
   }, []);
 
   return (
     <div className="home" ref={root}>
-      <section className="hero" aria-labelledby="start-h" data-fc="Hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="hero-kicker">{bn ? 'জাতীয় রাজস্ব বোর্ড · আয়কর, ভ্যাট ও কাস্টমস' : 'National Board of Revenue · Income tax, VAT and customs'}</p>
+      <section className="hero6" aria-labelledby="start-h" data-fc="Hero">
+        <img className="hero6-art" src={heroArt} srcSet={`${heroArtSm} 1200w, ${heroArt} 1962w`} sizes="100vw" width="1962" height="801" alt=""
+          fetchPriority="high" decoding="async" />
+        <div className="wrap hero6-grid">
+          <div className="hero6-copy">
+            <p className="hero6-kicker">{bn ? 'জাতীয় রাজস্ব বোর্ড · আয়কর, ভ্যাট ও কাস্টমস' : 'National Board of Revenue · Income tax, VAT and customs'}</p>
             <h1 id="start-h" aria-label={bn ? 'আপনি কী করতে চান?' : 'What do you need to do?'}><span aria-hidden="true"><Words text={bn ? 'আপনি কী করতে চান?' : 'What do you need to do?'} /></span></h1>
-            <p className="lede">{bn
-              ? 'আয়কর, ভ্যাট ও কাস্টমসের সেবা, ই-রিটার্ন, পরিশোধ, বিজ্ঞপ্তি ও তথ্য — এক জায়গায়। কোন বিভাগ বা পোর্টাল, তা জানার দরকার নেই।'
-              : 'Find income tax, VAT and customs services, e-Return, payments, notices and information in one place — without needing to know which wing or portal handles it.'}</p>
+            <p className="lede">{bn ? 'আয়কর, ভ্যাট ও কাস্টমসের সেবা এক জায়গায় খুঁজুন।' : 'Find income tax, VAT and customs services in one place.'}</p>
             <SearchForm big onSubmit={(v) => navigate(`/${lang}/search?q=${encodeURIComponent(v)}`)} />
             <p className="try">
               <span>{bn ? 'জনপ্রিয়:' : 'Popular:'}</span>
               {popular.map((q) => (<Link key={q} className="try-chip" to={`/${lang}/search?q=${encodeURIComponent(q)}`}>{q}</Link>))}
             </p>
-          </div>
-
-          <div className="orbit-stage">
-            <figure className="orbit-disc">
-              <Photo id="nbrHero" className="orbit-photo" sizes="(min-width: 1100px) 44vw, 90vw" priority credit="none" />
-            </figure>
-            <Suspense fallback={null}><Hero3D nodes={nodes} reduced={reduce || prefersReduced()} /></Suspense>
-            <a className="hero-disc" href="tel:333" data-magnet aria-label={bn ? 'আয়কর সহায়তা ৩৩৩' : 'Income tax help 333'}>
-              <small>{bn ? 'আয়কর সহায়তা' : 'Income tax help'}</small>{' '}
-              <b>{num(333, lang)}</b>
+            <a className="hero6-help" href="tel:333" aria-label={bn ? 'আয়কর সহায়তা ৩৩৩' : 'Income tax help 333'}>
+              <span>{bn ? 'আয়কর সহায়তা' : 'Income tax help'}</span> <b>{num(333, lang)}</b>
             </a>
-            <div className="hero-credit"><PhotoCredit id="nbrHero" /></div>
           </div>
-          <ul className="orbit-chips" aria-label={bn ? 'বিষয়' : 'Subjects'}>
-            {CATEGORIES.map((c) => (<li key={c.slug}><Link to={`/${lang}/services/${c.slug}`}>{c.title[lang]}</Link></li>))}
-          </ul>
         </div>
+      </section>
 
-        <div className="wrap now-band" aria-labelledby="now-h">
-          <div className="now-title">
-            <h2 id="now-h">{bn ? 'এখন যা চলছে' : 'Right now'}</h2>
-            <Link className="more-link" to={`/${lang}/notices`}>{bn ? 'সব বিজ্ঞপ্তি' : 'All notices'} <IconArrow size={16} /></Link>
+      <section className="notes6" aria-labelledby="now-h">
+        <div className="wrap notes6-grid">
+          <div className="notes6-title">
+            <h2 id="now-h"><span className="dot" aria-hidden="true" />{bn ? 'সর্বশেষ বিজ্ঞপ্তি' : 'Latest notices'}</h2>
+            <Link className="notes6-all" to={`/${lang}/notices`}>{bn ? 'সব বিজ্ঞপ্তি' : 'All notices'} <IconArrow size={16} /></Link>
           </div>
           {latest.map((n) => {
             const p = pick(n.title as { bn: string; en?: string }, lang);
             return (
-              <article key={n.id} className="now-card" data-spot>
-                <p className="now-meta">{n.date && <time dateTime={n.date}>{fmtDate(n.date, lang)}</time>}<span>{NOTICE_KINDS[n.kind][lang]}</span></p>
-                <Link to={`/${lang}/notices/${n.id}`} lang={p.lang} className="now-link">{p.text}</Link>
+              <article key={n.id} className="notes6-item">
+                {n.date && <time dateTime={n.date}>{fmtDate(n.date, lang)}</time>}
+                <Link to={`/${lang}/notices/${n.id}`} lang={p.lang}>{p.text}</Link>
               </article>
             );
           })}
@@ -132,44 +102,21 @@ export function Home() {
       </section>
 
       <section className="wrap section tasks-section" aria-labelledby="tasks-h" data-fc="Most needed">
-        <div className="section-head side-head-col">
+        <div className="section-head">
           <h2 id="tasks-h">{bn ? 'আপনার কাজ খুঁজুন' : 'Find your task'}</h2>
-          <p className="section-sub">{bn ? 'আপনি কে, সেটা বাছুন। সেই অনুযায়ী কাজগুলো দেখাবে।' : 'Pick who you are. The tasks for you appear.'}</p>
           <Link className="more-link" to={`/${lang}/services`}>{bn ? 'সব সেবা দেখুন' : 'View all services'} <IconArrow size={16} /></Link>
         </div>
         <Intents />
       </section>
 
-      <SystemsTicker />
+      <PortalBand />
 
-      <section className="wrap section" aria-labelledby="wings-h" data-fc="By subject">
+      <section className="wrap section subjects-section" aria-labelledby="wings-h" data-fc="By subject">
         <div className="section-head">
-          <h2 id="wings-h">{bn ? 'বিষয় অনুযায়ী' : 'By subject'}</h2>
-          <Link className="more-link" to={`/${lang}/about-this-concept#photo-credits`}>{bn ? 'ছবির উৎস ও লাইসেন্স' : 'Photo sources and licences'} <IconArrow size={16} /></Link>
+          <h2 id="wings-h">{bn ? 'বিষয় অনুযায়ী' : 'Browse by subject'}</h2>
         </div>
-        <ul className="subject-grid">
-          {CATEGORIES.map((c, i) => {
-            const ph = CATEGORY_PHOTO[c.slug];
-            return (
-              <Reveal as="li" key={c.slug} delay={reduce ? 0 : (i % 3) * 0.06}>
-                <Link to={`/${lang}/services/${c.slug}`} className="subject-card" data-figma="Subject card" data-spot>
-                  {ph && (
-                    <span className="subject-img">
-                      <img src={PHOTOS[ph].src} srcSet={PHOTOS[ph].srcSet} sizes="(min-width: 1280px) 640px, (min-width: 700px) 50vw, 100vw"
-                        width={PHOTOS[ph].width} height={PHOTOS[ph].height} alt="" loading="lazy" decoding="async" />
-                    </span>
-                  )}
-                  <span className="subject-text">
-                    <b>{c.title[lang]}</b>
-                    <span>{c.intro[lang]}</span>
-                    <span className="subject-more">{bn ? 'বিস্তারিত দেখুন' : 'Learn more'} <IconArrow size={16} /></span>
-                  </span>
-                </Link>
-                {ph && <p className="subject-credit">{PHOTOS[ph].place[lang]} · <span lang="en">{PHOTOS[ph].author}</span>, {PHOTOS[ph].license}</p>}
-              </Reveal>
-            );
-          })}
-        </ul>
+        <Subjects />
+        <p className="subjects-foot"><Link className="more-link" to={`/${lang}/about-this-concept#photo-credits`}>{bn ? 'ছবির উৎস ও লাইসেন্স' : 'Photo sources and licences'} <IconExternal size={14} /></Link></p>
       </section>
 
       <div className="wrap home-grid section">
@@ -219,18 +166,22 @@ export function Home() {
       </div>
 
       <section className="wrap section" aria-labelledby="cta-h">
-        <Reveal className="cta-band">
-          <div className="cta-copy">
-            <h2 id="cta-h">{bn ? 'আয়কর রিটার্ন অনলাইনে দাখিল করুন' : 'File your income-tax return online'}</h2>
-            <p>{bn
-              ? 'ই-রিটার্ন দাখিল হয় এনবিআরের সরকারি সিস্টেম etaxnbr.gov.bd-তে। কী কী লাগবে আর কোন ধাপে কী করতে হবে, আগে দেখে নিন।'
-              : 'e-Return is filed on NBR’s official system, etaxnbr.gov.bd. See what you need and each step before you start.'}</p>
+        <Reveal className="cta6">
+          <div className="cta6-copy">
+            <h2 id="cta-h">{bn ? 'আয়কর রিটার্ন অনলাইনে দাখিল করুন' : 'File your income tax return online'}</h2>
+            <p>{bn ? 'কী কী লাগবে আর কীভাবে দাখিল করবেন, এনবিআরের সরকারি ই-রিটার্ন সিস্টেমে দেখে নিন।' : 'See what you need and how to file on NBR’s official e-Return system.'}</p>
+            <p className="cta6-portal">{bn ? 'সরকারি পোর্টাল:' : 'Official portal:'} <b>etaxnbr.gov.bd</b></p>
             <div className="cluster">
-              <Link className="btn red" data-magnet to={`/${lang}/services/income-tax/e-return`}>{bn ? 'ই-রিটার্ন গাইড দেখুন' : 'Start the e-Return guide'} <IconArrow size={18} /></Link>
-              <Link className="cta-sub" to={`/${lang}/portals`}>{bn ? 'সব সরকারি অনলাইন সিস্টেম' : 'All official online systems'}</Link>
+              <Link className="btn red" to={`/${lang}/services/income-tax/e-return`}>{bn ? 'ই-রিটার্ন গাইড খুলুন' : 'Open the e-Return guide'} <IconArrow size={18} /></Link>
+              <Link className="cta6-sub" to={`/${lang}/portals`}>{bn ? 'সব সরকারি অনলাইন সিস্টেম' : 'All official online systems'}</Link>
             </div>
+            <ol className="cta6-steps">
+              <li>{bn ? 'তথ্য প্রস্তুত করুন' : 'Prepare your details'}</li>
+              <li>{bn ? 'রিটার্ন পূরণ করুন' : 'Complete your return'}</li>
+              <li>{bn ? 'যাচাই করে জমা দিন' : 'Review and submit'}</li>
+            </ol>
           </div>
-          <Photo id="laptop" className="cta-photo" sizes="(min-width: 900px) 520px, 100vw" />
+          <img className="cta6-art" src={weave} alt="" width="1456" height="840" loading="lazy" decoding="async" />
         </Reveal>
       </section>
     </div>

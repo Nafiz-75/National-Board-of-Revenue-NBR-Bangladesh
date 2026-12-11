@@ -102,7 +102,7 @@ export function Contact() {
           </dl>
           <p className="small">{bn ? 'উৎস: nbr.gov.bd প্রথম পাতার শিরোনাম ও স্ক্রলার, ৮ ডিসেম্বর ২০২৬।' : 'Source: nbr.gov.bd homepage header and news scroller, 8 Dec 2026.'}</p>
         </section>
-        <section className="section" aria-labelledby="off-h">
+        <section className="section" id="offices" aria-labelledby="off-h">
           <div className="section-head"><h2 id="off-h">{bn ? 'মাঠ অফিস' : 'Field offices'} <span className="result-count">({num(OFFICES.length, lang)})</span></h2></div>
           <div className="field" style={{ maxWidth: 420 }}>
             <label htmlFor="off-q">{bn ? 'অফিসের নাম বা শহর' : 'Office name or city'}</label>
@@ -494,11 +494,10 @@ export function AboutConcept() {
             ? 'অ্যানিমেশন ও ইন্টারঅ্যাকশনে এই কাজগুলো থেকে ধারণা ও কাঠামো নেওয়া হয়েছে এবং এই সাইটের নিজস্ব স্টাইলে নতুন করে লেখা হয়েছে।'
             : 'These sources supplied the patterns behind the motion and interactions. Each was rewritten in this site’s own markup and styles.'}</p>
           <ul>
-            <li><a href="https://21st.dev/@jahed/components/spotlight-card" rel="noopener external">21st.dev, Spotlight Card</a>: {bn ? 'পয়েন্টার-অনুসারী আলো ও কিনারার গ্লো (কার্ড)।' : 'pointer-following glow and lit edge on cards.'}</li>
             <li><a href="https://21st.dev/@rafa-porto/components/command-palette" rel="noopener external">21st.dev, Command Palette</a>: {bn ? 'Ctrl K অনুসন্ধান প্যালেট, বিভাগ ও কীবোর্ড নেভিগেশন।' : 'the Ctrl K search palette: sections and keyboard navigation.'}</li>
             <li><a href="https://21st.dev/@educalvolpz/components/animated-tabs" rel="noopener external">21st.dev, Animated Tabs</a>: {bn ? 'স্লাইডিং ট্যাব সূচক (শেয়ার্ড লেআউট)।' : 'the sliding tab indicator (shared layout).'}</li>
             <li><a href="https://github.com/WatermelonCorp/watermelon-platform" rel="noopener external">Watermelon animate-ui</a> (MIT): {bn ? 'নেভিগেশনে গ্লাইড হাইলাইট ও স্প্রিং স্ক্রল-প্রগ্রেস।' : 'the gliding highlight in the navigation and the spring scroll-progress bar.'}</li>
-            <li><a href="https://gsap.com/" rel="noopener external">GSAP</a> + ScrollTrigger, <a href="https://motion.dev/" rel="noopener external">Motion</a>, <a href="https://threejs.org/" rel="noopener external">three.js</a> (MIT).</li>
+            <li><a href="https://gsap.com/" rel="noopener external">GSAP</a> + ScrollTrigger, <a href="https://motion.dev/" rel="noopener external">Motion</a> (MIT).</li>
           </ul>
           <p>{bn
             ? 'Uiverse.io থেকে কোনো উপাদান নেওয়া হয়নি: সাইটটি স্বয়ংক্রিয় অনুরোধে সাড়া দেয়নি, তাই লাইসেন্স পড়া যায়নি।'

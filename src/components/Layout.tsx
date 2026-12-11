@@ -4,10 +4,11 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import { switchLangPath, t, useLang, type Lang } from '../lib/i18n';
 import { CATEGORIES, DOC_TYPES } from '../data';
 import { INFO_PAGES } from '../data/institution';
-import { ConceptMark, IconChevronDown, IconClose, IconFacebook, IconMenu, IconSearch, IconPhone, IconYoutube } from './Icons';
+import { ConceptMark, IconChevronDown, IconClose, IconMenu, IconSearch, IconPhone } from './Icons';
 import { Palette } from './Palette';
 import { useGlide } from './Glide';
-import { gsap, prefersReduced, usePointerSpotlight } from '../lib/fx';
+import { gsap, prefersReduced } from '../lib/fx';
+import skyline from '../assets/art/skyline.webp';
 import { DUR, EASE_OUT } from './Motion';
 
 type NavLinkItem = { label: string; to: string };
@@ -61,7 +62,6 @@ export function Layout() {
   const seenPath = useRef(loc.pathname);
   const navigated = useRef(false);
   if (seenPath.current !== loc.pathname) { seenPath.current = loc.pathname; navigated.current = true; }
-  usePointerSpotlight();
   const [openDrop, setOpenDrop] = useState<string | null>(null);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -247,64 +247,46 @@ export function Layout() {
 function Footer({ lang }: { lang: Lang }) {
   const bn = lang === 'bn';
   const L = (p: string) => `/${lang}/${p}`;
+  const cols: { h: string; links: [string, string][] }[] = [
+    { h: bn ? 'এনবিআর সম্পর্কে' : 'About NBR', links: [
+      [bn ? 'এনবিআর পরিচিতি' : 'About NBR', 'about'], [bn ? 'কার্যাবলি' : 'Functions', 'about/mandate'],
+      [bn ? 'সাংগঠনিক কাঠামো' : 'Organization', 'about/structure'], [bn ? 'নাগরিক সনদ' : 'Service charter', 'about/citizen-charter'], [bn ? 'যোগাযোগ' : 'Contact', 'contact'] ] },
+    { h: bn ? 'সরকারি পোর্টাল' : 'Official portals', links: [
+      [bn ? 'ই-রিটার্ন' : 'e-Return', 'services/income-tax/e-return'], [bn ? 'টিআইএন নিবন্ধন' : 'TIN registration', 'services/income-tax/e-tin'],
+      [bn ? 'ভ্যাট নিবন্ধন' : 'VAT registration', 'services/vat/registration'], [bn ? 'ব্যাগেজ রুলস' : 'Baggage rules', 'services/travel/baggage-rules'], [bn ? 'অনলাইন পেমেন্ট' : 'Online payments', 'services/payments/a-chalan'] ] },
+    { h: bn ? 'নীতিমালা' : 'Policies', links: [
+      [bn ? 'গোপনীয়তা ও শর্ত' : 'Privacy and terms', 'about/policies'], [bn ? 'তথ্য অধিকার (আরটিআই)' : 'Right to information (RTI)', 'about/right-to-information'],
+      [bn ? 'সাইট সম্পর্কে' : 'About this concept', 'about-this-concept'], [bn ? 'সাইটম্যাপ' : 'Site map', 'sitemap'] ] },
+    { h: bn ? 'যোগাযোগ' : 'Contact', links: [
+      [bn ? 'এনবিআর সদর দপ্তর' : 'NBR headquarters', 'contact'], [bn ? 'মাঠ অফিস' : 'Field offices', 'contact#offices'],
+      [bn ? 'সাহায্য ও সহায়তা' : 'Help and support', 'help'], [bn ? 'মতামত ও অভিযোগ' : 'Feedback', 'services/help/complaints'] ] },
+  ];
   return (
-    <footer className="site-footer" data-fc="Site footer">
+    <footer className="site-footer ft6" data-fc="Site footer">
       <div className="wrap">
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <Link to={`/${lang}`} className="brand on-dark">
-              <ConceptMark />
-              <span className="brand-name"><b>{t('siteName', lang)}</b><span>{bn ? 'স্বাধীন ইউএক্স রিডিজাইন ধারণা' : 'Independent UX redesign concept'}</span></span>
+        <div className="ft6-grid">
+          <div className="ft6-brand">
+            <Link to={`/${lang}`} className="ft6-logo">
+              <ConceptMark size={56} />
+              <span><b>{t('siteName', lang)}</b><small>{bn ? 'বাংলাদেশ — আয়কর, ভ্যাট ও কাস্টমস' : 'Bangladesh — Income Tax, VAT and Customs'}</small></span>
             </Link>
-            <p>{bn
-              ? 'আয়কর, ভ্যাট ও কাস্টমসের কাজ খুঁজে পাওয়া সহজ করার একটি প্রস্তাব। প্রতিটি লেনদেন সংশ্লিষ্ট সরকারি সিস্টেমে হয়।'
-              : 'A proposal to make income tax, VAT and customs tasks easier to find. Every transaction happens on the official system it names.'}</p>
-            <ul className="social" aria-label={bn ? 'এনবিআরের সামাজিক মাধ্যম (nbr.gov.bd থেকে লিংক করা)' : 'NBR on social media (as linked from nbr.gov.bd)'}>
-              <li><a href="https://www.facebook.com/nbr.bangladesh" rel="noopener external" aria-label={bn ? 'এনবিআর, ফেসবুক (facebook.com)' : 'NBR on Facebook (facebook.com)'}><IconFacebook /></a></li>
-              <li><a href="https://www.youtube.com/@nbr.bangladesh" rel="noopener external" aria-label={bn ? 'এনবিআর, ইউটিউব (youtube.com)' : 'NBR on YouTube (youtube.com)'}><IconYoutube /></a></li>
-            </ul>
+            <p>{bn ? 'জাতীয় রাজস্ব সংগ্রহ ও একটি শক্তিশালী বাংলাদেশের জন্য আয়কর, ভ্যাট ও কাস্টমস পরিচালনা।' : 'Administering income tax, VAT and customs to support national revenue and a stronger Bangladesh.'}</p>
           </div>
-          <div>
-            <h2>{bn ? 'দ্রুত লিংক' : 'Quick links'}</h2>
-            <ul>
-              <li><Link to={L('services/income-tax/e-return')}>{bn ? 'ই-রিটার্ন' : 'e-Return'}</Link></li>
-              <li><Link to={L('services/income-tax/e-tin')}>{bn ? 'টিআইএন নিবন্ধন' : 'TIN registration'}</Link></li>
-              <li><Link to={L('services/vat/registration')}>{bn ? 'ভ্যাট নিবন্ধন (বিআইএন)' : 'VAT registration (BIN)'}</Link></li>
-              <li><Link to={L('services/travel/baggage-rules')}>{bn ? 'ব্যাগেজ রুলস' : 'Baggage rules'}</Link></li>
-              <li><Link to={L('portals')}>{t('portals', lang)}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h2>{t('about', lang)}</h2>
-            <ul>
-              <li><Link to={L('about/mandate')}>{bn ? 'কার্যাবলি' : 'What NBR does'}</Link></li>
-              <li><Link to={L('about/structure')}>{bn ? 'সাংগঠনিক কাঠামো' : 'Organisation'}</Link></li>
-              <li><Link to={L('contact')}>{bn ? 'মাঠ অফিস' : 'Field offices'}</Link></li>
-              <li><Link to={L('about/citizen-charter')}>{bn ? 'নাগরিক সনদ' : 'Citizen charter'}</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h2>{bn ? 'সহায়তা' : 'Support'}</h2>
-            <ul>
-              <li><Link to={L('help')}>{bn ? 'সাহায্য' : 'Help'}</Link></li>
-              <li>{bn ? 'আয়কর' : 'Income tax'}: <a href="tel:333">333</a></li>
-              <li>{bn ? 'ভ্যাট' : 'VAT'}: <a href="tel:16555">16555</a> · BSW: <a href="tel:16139">16139</a></li>
-              <li><Link to={L('services/help/complaints')}>{bn ? 'অভিযোগ (জিআরএস)' : 'Complaints (GRS)'}</Link></li>
-            </ul>
-          </div>
+          {cols.map((c) => (
+            <nav key={c.h} className="ft6-col" aria-label={c.h}>
+              <h2>{c.h}</h2>
+              <ul>{c.links.map(([label, to]) => (<li key={label}><Link to={L(to)}>{label}</Link></li>))}</ul>
+            </nav>
+          ))}
         </div>
-        <div className="footer-base">
-          <p>{bn
-            ? 'স্বাধীন ইউএক্স রিডিজাইন ধারণা, জাতীয় রাজস্ব বোর্ডের অনুমোদিত নয়। নথির লিংক nbr.gov.bd ও অন্যান্য সরকারি উৎসে যায়। তথ্য সংগ্রহ: ৮ ডিসেম্বর ২০২৬।'
-            : 'Independent UX redesign concept, not approved by the National Board of Revenue. Document links go to nbr.gov.bd and other official sources. Content captured 8 Dec 2026.'}</p>
-          <ul className="footer-legal">
-            <li><Link to={L('about-this-concept')}>{t('aboutConcept', lang)}</Link></li>
-            <li><Link to={L('about/policies')}>{bn ? 'গোপনীয়তা ও শর্ত' : 'Privacy and terms'}</Link></li>
-            <li><Link to={L('sitemap')}>{t('sitemap', lang)}</Link></li>
-            <li><Link to={L('route-map')}>{t('routeMap', lang)}</Link></li>
-          </ul>
+        <div className="ft6-base">
+          <p><strong>{bn ? 'স্বাধীন রিডিজাইন ধারণা — জাতীয় রাজস্ব বোর্ডের সরকারি ওয়েবসাইট নয়।' : 'Independent redesign concept — not an official website of the National Board of Revenue.'}</strong></p>
+          <p className="ft6-note">{bn ? 'নথির লিংক nbr.gov.bd ও অন্যান্য সরকারি উৎসে যায়। তথ্য সংগ্রহ: ৮ ডিসেম্বর ২০২৬।' : 'Document links go to nbr.gov.bd and other official sources. Content captured 8 Dec 2026.'}</p>
+          <ul className="ft6-legal"><li><Link to={L('route-map')}>{t('routeMap', lang)}</Link></li>
+            <li><a href="https://www.facebook.com/nbr.bangladesh" rel="noopener external">Facebook</a></li><li><a href="https://www.youtube.com/@nbr.bangladesh" rel="noopener external">YouTube</a></li></ul>
         </div>
       </div>
+      <img className="ft6-sky" src={skyline} alt="" width="1060" height="171" loading="lazy" decoding="async" />
     </footer>
   );
 }

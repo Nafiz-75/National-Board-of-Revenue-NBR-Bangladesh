@@ -198,7 +198,7 @@ if (run('journeys')) {
       let clicks = 0; let ok = true; const trail = [];
       for (const [kind, arg] of j.steps) {
         try {
-          if (kind === 'task') { await page.click(`.task-grid a[href="/en/${arg}"]`); clicks++; }
+          if (kind === 'task') { await page.click(`.intents a[href="/en/${arg}"]`); clicks++; }
           else if (kind === 'nav' || kind === 'link') {
             const sel = `a[href="/en/${arg}"]`;
             if (kind === 'nav' && w < 900) { await page.click('.menu-toggle'); clicks++; await page.click(`#mobile-menu ${sel}`); }

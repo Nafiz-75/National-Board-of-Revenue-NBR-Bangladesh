@@ -22,28 +22,6 @@ export function useGsap(root: RefObject<HTMLElement | null>, setup: (g: typeof g
   }, deps);
 }
 
-/**
- * Pointer spotlight (adapted from the 21st.dev "Spotlight Card" pattern): one delegated listener writes the pointer's
- * position, relative to the card under it, into --mx / --my. The CSS paints the glow and the lit border from those.
- */
-export function usePointerSpotlight() {
-  useEffect(() => {
-    if (prefersReduced() || !window.matchMedia('(hover: hover)').matches) return;
-    let last: HTMLElement | null = null;
-    const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.('[data-spot]') as HTMLElement | null;
-      if (last && last !== el) { last.style.removeProperty('--mx'); last.style.removeProperty('--my'); }
-      last = el;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    };
-    document.addEventListener('pointermove', onMove, { passive: true });
-    return () => document.removeEventListener('pointermove', onMove);
-  }, []);
-}
-
 /** Magnetic pull for buttons: they lean toward the pointer within a small radius, then settle back. Pointer devices only. */
 export function useMagnetic(root: RefObject<HTMLElement | null>, selector = '[data-magnet]', strength = 0.28) {
   useEffect(() => {

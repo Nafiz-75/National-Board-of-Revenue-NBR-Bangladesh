@@ -1,43 +1,40 @@
-import { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { PORTALS } from '../data';
-import { gsap, ScrollTrigger, useGsap } from '../lib/fx';
 import { useLang } from '../lib/i18n';
 
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 
-/** Every task ends on an official system, on its own domain (live-site finding F2: users cannot tell where a link goes). This ticker names them. */
-export function SystemsTicker() {
+/** The eight official systems most tasks end on, each shown with its own domain (live-site finding F2: users cannot tell where a link goes). */
+const BAND: { id: string; bn: string; en: string }[] = [
+  { id: 'etaxnbr', bn: 'ই-রিটার্ন', en: 'e-Return' },
+  { id: 'vat-consultant', bn: 'ভ্যাট কনসালট্যান্ট', en: 'VAT Consultant' },
+  { id: 'vat-agents', bn: 'লাইসেন্সপ্রাপ্ত ভ্যাট এজেন্ট', en: 'Licensed VAT agents' },
+  { id: 'vat-calculator', bn: 'ভ্যাট ক্যালকুলেটর', en: 'VAT calculator' },
+  { id: 'asycuda', bn: 'অ্যাসাইকুডা ওয়ার্ল্ড', en: 'ASYCUDA World' },
+  { id: 'bsw', bn: 'বাংলাদেশ সিঙ্গেল উইন্ডো', en: 'Bangladesh Single Window' },
+  { id: 'bd-customs', bn: 'বাংলাদেশ কাস্টমস', en: 'Bangladesh Customs' },
+  { id: 'e-auction', bn: 'কাস্টমস ই-অকশন', en: 'Customs e-auction' },
+];
+
+export function PortalBand() {
   const lang = useLang();
   const bn = lang === 'bn';
-  const track = useRef<HTMLDivElement>(null);
-  const seen = new Set<string>();
-  const items = PORTALS.filter((p) => { const h = host(p.url); if (seen.has(h)) return false; seen.add(h); return true; }).slice(0, 16);
-
-  useGsap(track, (g) => {
-    const el = track.current!;
-    const tween = g.to(el, { xPercent: -50, duration: 70, ease: 'none', repeat: -1 });
-    // scrolling the page speeds the ticker up, then it eases back to its own pace
-    const st = ScrollTrigger.create({ onUpdate: (self) => { const v = Math.min(4, 1 + Math.abs(self.getVelocity()) / 500); g.to(tween, { timeScale: v, duration: 0.2, overwrite: true }); g.to(tween, { timeScale: 1, duration: 1, delay: 0.2, overwrite: false }); } });
-    const pause = () => g.to(tween, { timeScale: 0, duration: 0.4 });
-    const play = () => g.to(tween, { timeScale: 1, duration: 0.6 });
-    el.addEventListener('pointerenter', pause); el.addEventListener('pointerleave', play);
-    el.addEventListener('focusin', pause); el.addEventListener('focusout', play);
-    return () => { st.kill(); el.removeEventListener('pointerenter', pause); el.removeEventListener('pointerleave', play); el.removeEventListener('focusin', pause); el.removeEventListener('focusout', play); };
-  }, []);
-
-  const row = (hidden: boolean) => items.map((p) => (
-    <Link key={(hidden ? 'b' : 'a') + p.id} to={`/${lang}/portals`} className="sys-pill" tabIndex={hidden ? -1 : undefined} aria-hidden={hidden || undefined}>
-      <b>{host(p.url)}</b><span>{p.name[lang] ?? p.name.bn}</span>
-    </Link>
-  ));
   return (
-    <section className="systems" aria-label={bn ? 'সরকারি অনলাইন সিস্টেম' : 'Official online systems'}>
-      <p className="systems-label"><span>{bn ? 'প্রতিটি কাজ শেষ হয় এখানে' : 'Every task ends on one of these'}</span></p>
-      <div className="systems-viewport">
-        <div className="systems-track" ref={track}>{row(false)}{row(true)}</div>
+    <section className="portals6" aria-labelledby="portals6-h">
+      <div className="wrap portals6-grid">
+        <h2 id="portals6-h">{bn ? 'সরকারি সেবা পোর্টাল' : 'Official service portals'}</h2>
+        <ul>
+          {BAND.map((b) => {
+            const p = PORTALS.find((x) => x.id === b.id);
+            if (!p) return null;
+            const h = host(p.url);
+            return (
+              <li key={b.id}>
+                <a href={p.url} rel="noopener external"><b>{b[lang]}</b><span lang="en">{h}</span><span className="visually-hidden">{bn ? ' (সরকারি সাইট, নতুন সাইটে যাবে)' : ' (official site, leaves this concept)'}</span></a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
 }
-void gsap;

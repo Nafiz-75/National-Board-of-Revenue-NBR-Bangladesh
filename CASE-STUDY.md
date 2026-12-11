@@ -34,13 +34,13 @@ nbr.gov.bd is where people go to file income tax, register for VAT, pay duty and
 
 | Area | Decision |
 |---|---|
-| **Home** | One question, “What do you need to do?”, with search, popular tasks, the 333 helpline and a “Right now” band of the three newest public notices. |
-| **Orbit hero** | A three.js scene of six subject shortcuts circling a real photograph. The labels are ordinary links, so keyboard and screen-reader users get plain navigation. On phones and with reduced motion it becomes a photo disc with chips. |
+| **Home** | One question, “What do you need to do?”, with search, popular tasks, the 333 helpline and a “Latest notices” band of the three newest public notices. |
+| **Illustrated hero** | A full-width green field with an engraved illustration of a trader at her ledger in front of the port, the red disc rising behind the cranes. The headline, search box, popular searches and the income-tax helpline sit on solid green, so the text never competes with the picture. On phones the picture sits below the search. |
 | **Search everywhere** | A command palette (Ctrl/⌘ K or “/”) shows top tasks when empty and results as you type. |
 | **Task finder** | Audience tabs (individual, business, importer, traveller, documents) swap in the tasks that matter to that person. |
 | **Registers** | Notices and documents filter by type, wing, year and keyword, with counts and shareable URLs. |
 | **Online systems** | Every official portal, its domain and its last reachability check. |
-| **Motion** | GSAP for the entrance, scroll rules and the systems ticker; Motion for tabs, nav highlight and the page transition. Every effect has a reduced-motion twin. |
+| **Motion** | GSAP for the entrance and scroll rules; Motion for tabs, nav highlight and the page transition. Every effect has a reduced-motion twin. |
 | **Photography** | Real, credited photographs only; no NBR logo; no photos of officials. |
 
 | Command palette | Mobile home | Bangla, mobile |
@@ -81,4 +81,4 @@ Whether people find the right path faster, understand the hand-offs or trust the
 
 ## Credits
 
-Photographs are from Wikimedia Commons under open licences, with the author and licence shown beside each. Interaction patterns were studied from 21st.dev (Spotlight Card, Command Palette, Animated Tabs) and Watermelon animate-ui (MIT), then rewritten in this site's own code. Built with React, Vite, GSAP, Motion and three.js. The full credit list is on the site's “About this concept” page.
+Photographs are from Wikimedia Commons under open licences, with the author and licence shown beside each. Interaction patterns were studied from 21st.dev (Command Palette, Animated Tabs) and Watermelon animate-ui (MIT), then rewritten in this site's own code. Built with React, Vite, GSAP and Motion. The full credit list is on the site's “About this concept” page.

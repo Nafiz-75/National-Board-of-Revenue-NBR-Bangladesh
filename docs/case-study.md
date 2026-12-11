@@ -297,7 +297,7 @@ Tokens: `src/styles/tokens.css`, `visual.css`, `system.css`. Components: `src/co
 ### 10.1 The idea: flag as interface
 The Bangladesh flag is a green field with a red disc. The redesign uses it as a layout rule on every screen, not as decoration:
 - **Field:** flag green carries the hero, page heads and footer. Content sits on a cool neutral.
-- **Disc:** one red circle per screen. On the home page it is the 333 income-tax helpline and the centre of the orbit; on inner pages it is a disc that drifts as you scroll, or a circular photo ringed in red.
+- **Disc:** one red circle per screen. On the home page it is the sun behind the port in the hero illustration, and the 333 income-tax helpline sits beside it; on inner pages it is a disc that drifts as you scroll, or a circular photo ringed in red.
 - **No warm whites and no gold.** Every neutral is cool (a green-grey), and the earlier gold accent is gone. The old gold tokens now alias to flag red so nothing resolves to a warm colour.
 
 This replaces the first build's “gazette” look, which was tidy but generic: text-only, little depth and no idea that carried across screens.
@@ -322,11 +322,11 @@ All text pairs were checked at 4.5:1 or better by axe on every template; large d
 - All fonts are self-hosted.
 
 ### 10.4 Layout
-1920 px is the design reference, with a 1680 px content column and gutters up to 56 px. Below 1100 px the hero stacks, the orbit becomes a photo disc with shortcut chips, and cards fall to one column. The scale is a 4 px base (4, 8, 12, 16, 20, 24, 32, 40, 48, 64).
+1920 px is the design reference, with a 1680 px content column and gutters up to 56 px. Below 1100 px the hero stacks with the illustration below the search, and cards fall to one column. The scale is a 4 px base (4, 8, 12, 16, 20, 24, 32, 40, 48, 64).
 
 ### 10.5 Components
 - **Navigation:** concept bar, sticky header that condenses on scroll, nav with a gliding highlight, mobile menu, breadcrumbs, command palette.
-- **Home:** hero search and “Popular” chips, orbit of six subject shortcuts, “Right now” band (three newest public notices), audience-tabbed task finder, systems ticker, subject mosaic, notice tabs with a help sidebar, call-to-action band.
+- **Home:** illustrated hero with search, “Popular” chips and the 333 helpline; a “Latest notices” band (three newest public notices); the “Find your task” finder, with six audience tabs and an illustration on every task; a band of eight official portals with their domains; “Browse by subject”, a feature card that changes as a subject is chosen; notice tabs with a help sidebar; and an e-Return banner.
 - **Content:** register row (date, title, meta, file button), document “memo” header, service checklist, numbered steps, callouts for caution, urgent and external.
 - **Search and filters:** search form, filter panel whose state lives in the URL (shareable; Back works).
 - **Hand-off:** a box that names the destination in monospace and warns users to enter passwords and OTPs there, never here.
@@ -346,22 +346,20 @@ Motion is used to orient, confirm or show structure. Each effect has a defined f
 | Effect | Tool | Trigger | What it does | With reduced motion |
 |---|---|---|---|---|
 | Hero entrance | GSAP timeline | Page load | Headline words lift out of masks; search, chips and disc follow | Final state, no movement |
-| Orbit | three.js | Always; pointer | Three rings and six subject beads circle the photo disc. Pointer tilts the scene; hover or focus holds a node still; pauses off-screen. The labels are real links | One still frame; if WebGL is missing, the shortcut chips show |
 | Scroll rule and parallax | GSAP ScrollTrigger | Scroll | A red rule draws under each heading; photos drift within their frames; the page-head disc drifts | None |
-| Systems ticker | GSAP | Always; scroll; hover | Official-system names scroll and speed up with scrolling; hover or focus pauses it | Wrapped static list |
+| Subject browser | Motion | Click, tap or arrow keys | Choosing a subject swaps the feature card: photo cross-fades, title and link change. Only the feature card is a link | Instant swap |
 | Audience tabs | Motion | Click, arrow keys | One pill slides between tabs; task cards cross-fade in a 50 ms stagger | Instant |
 | Nav highlight | Motion spring | Hover, focus | A single highlight glides between menu items | Instant |
-| Spotlight cards | CSS + pointer | Hover (fine pointer) | Soft glow and a lit edge follow the pointer | Off |
 | Command palette | Motion | Ctrl/⌘ K, “/” | Opens with a spring; arrows move, Enter opens, Esc closes; shows top tasks when empty, results as you type | Instant |
 | Route change | Motion clip-path | Navigation | A green disc closes and opens (750 ms) between pages | None |
 | Header | CSS + spring | Scroll | Header condenses after 140 px; a red bar tracks reading position | Bar is static |
 
-**Performance:** the 3D scene is a separate chunk (130 kB gzipped) loaded after the first paint. The main bundle is 294 kB gzipped and the stylesheet 13.8 kB. Entrance and scroll effects change only opacity and transform.
+**Performance:** there is no 3D scene or WebGL. The main bundle is 287 kB gzipped and the stylesheet 16.7 kB; the hero illustration is a single 1962 px WebP. Entrance and scroll effects change only opacity and transform.
 
 **Component references.** The patterns below were studied and rewritten in this site's own markup and CSS; no third-party visual style was copied.
-- 21st.dev: [Spotlight Card](https://21st.dev/@jahed/components/spotlight-card), [Command Palette](https://21st.dev/@rafa-porto/components/command-palette), [Animated Tabs](https://21st.dev/@educalvolpz/components/animated-tabs)
+- 21st.dev: [Command Palette](https://21st.dev/@rafa-porto/components/command-palette), [Animated Tabs](https://21st.dev/@educalvolpz/components/animated-tabs)
 - Watermelon animate-ui (MIT): gliding highlight and spring scroll-progress patterns
-- Libraries: GSAP with ScrollTrigger, Motion, three.js
+- Libraries: GSAP with ScrollTrigger, Motion
 - Uiverse.io returned HTTP 403 to automated requests, so its licence could not be read and nothing was taken from it.
 
 ![Command palette open on the desktop home page](screens/v5-palette-1920.jpg)
@@ -432,13 +430,13 @@ Each row ties a finding in §3 to a change that can be seen and tested.
 | No search (F5) | Hero search, plus a palette on every page (Ctrl/⌘ K or “/”) that shows top tasks when empty and the best matches as you type | The most common way people look for things now works; keyboard users reach it in one key |
 | Tasks buried in hover menus; 4 taps on mobile (F6, F25) | A “Find your task” section with audience tabs (individual, business, importer, traveller, documents) and six top tasks on the home page | The first click is a task, not a department. Measured: 2 clicks or taps for the main journeys |
 | Menu mirrors NBR's org chart (F7, F10) | Services grouped by what people do; staff orders moved to their own section | People who do not know which wing handles a task can still find it |
-| Links leave the site without saying where (F2, F3, F8) | Every hand-off names the domain in monospace; a ticker and an Online systems page list each official system with its check date | Users know where they are going before they leave, and are told never to type passwords here |
+| Links leave the site without saying where (F2, F3, F8) | Every hand-off names the domain in monospace; a home-page band and an Online systems page list each official system with its domain and check date | Users know where they are going before they leave, and are told never to type passwords here |
 | Archives can only be paged (F9) | One register per content type, filterable by type, wing, year and keyword, with a result count; filters live in the URL | A customs SRO takes two clicks instead of paging through 19 lists |
 | Empty, placeholder and broken pages (F12, F13, F19) | Every route has real content or says plainly that the source has none; 319 of 320 old URLs redirect to the matching page | No dead ends |
 | Hidden off-site link on every page (F1) | Not present | Removes a trust and security risk |
 | Accessibility gaps (F20–F24) | `lang` on every page, distinct titles, visible focus, labelled controls, targets of at least 24 px, no horizontal scroll | 0 axe violations on 252 page checks (§15) |
-| Mobile page ~8,000 px tall (F26) | Compact stacked layout, chips instead of a 3D scene, one-column cards | Less scrolling, and the primary actions stay within reach |
-| Nothing says what is new | A “Right now” band with the three newest public notices under the hero | Fresh information is visible without opening a menu |
+| Mobile page ~8,000 px tall (F26) | Compact stacked layout, a short stacked hero, one-column cards | Less scrolling, and the primary actions stay within reach |
+| Nothing says what is new | A “Latest notices” band with the three newest public notices under the hero | Fresh information is visible without opening a menu |
 | Bangla and English feel unequal | Bangla first; every page in both languages; the switch keeps path and filters | Same quality either way |
 | A generic look that says nothing | One idea, the flag, on every screen; real, credited photographs; purposeful motion | The site looks like a national service and is memorable, without pretending to be NBR |
 
@@ -518,7 +516,7 @@ All 16 scripted runs reached the expected official destination link without foll
 `docs/screen-inventory.csv` has 796 rows: 328 captured URLs, 259 external hosts, 41 document-register summaries, 13 interaction states and 155 discovered links that were not opened. Every row has a redesign route or an explicit disposition (merged, hand-off, retired, duplicate), so none is left unmapped.
 
 ### 15.5 Cost
-- JavaScript: 294 kB gzipped main bundle; the 3D scene (130 kB gzipped) loads separately after first paint. CSS: 13.8 kB gzipped.
+- JavaScript: 287 kB gzipped main bundle, no separate 3D chunk. CSS: 16.7 kB gzipped.
 - The home page downloads one hero photo of about 50–200 kB depending on screen width. Photos declare their size, so the layout does not shift.
 
 ---
