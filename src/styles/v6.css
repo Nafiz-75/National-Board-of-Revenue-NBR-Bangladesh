@@ -592,3 +592,23 @@ input:not([type='checkbox']):not([type='radio']):not([type='range']) { border-ra
   .ph-art-income-tax img, .ph-art-vat img, .ph-art-help img, .ph-art-payments img { -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.6) 5%, #000 14%) !important; mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.6) 5%, #000 14%) !important; }
   .page-head.has-art.compact .ph-text { max-width: min(46%, 660px); }
 }
+
+/* v11: selected task tab is a pill; the "All notices" link keeps its colour on hover */
+.intent-tabs { gap: clamp(6px, 1vw, 14px); padding-bottom: 12px; overflow-y: hidden; }
+.intent-tab { padding: 10px clamp(16px, 1.8vw, 26px); min-height: 48px; border-radius: 999px; transition: background-color .2s ease; }
+.intent-tab > span { z-index: 2; }
+.intent-line, .intent-line.red { inset: 0; left: 0; right: 0; bottom: 0; height: auto; border-radius: 999px; background: var(--hero-green); z-index: 1; }
+.intent-tab[aria-selected='true'], .intent-tab[aria-selected='true']:hover { color: #fff; }
+.intent-tab:hover:not([aria-selected='true']) { background: rgba(1, 85, 56, .08); color: var(--head-ink); }
+.notes6-all:hover, .notes6-all:focus-visible, .notes6-all:active { color: #fff; text-decoration: none; }
+.notes6-all:hover svg { transform: none; }
+
+/* v11: taller interior heroes (home hero untouched) */
+.page-head.has-art { min-height: clamp(330px, 24vw, 470px); }
+.page-head.has-art.compact { min-height: clamp(280px, 19vw, 400px); }
+.page-head.has-art.compact.roomy { min-height: clamp(340px, 23.5vw, 450px); }
+.page-head:not(.has-art):not(.with-photo), .wrap > .page-head:not(.has-art):not(.with-photo) { min-height: clamp(230px, 16vw, 300px); }
+@media (max-width: 899px) { .page-head.has-art, .page-head.has-art.compact, .page-head.has-art.compact.roomy { min-height: 0; } .page-head.has-art { padding-bottom: 12px; } .intent-tabs { padding-bottom: 8px; } }
+.intent-line, .intent-line.red { display: none; }
+.intent-tab[aria-selected='true'], .intent-tab[aria-selected='true']:hover { background: var(--hero-green); color: #fff; }
+@media (min-width: 900px) { .page-head.has-art .ph-text { max-width: min(50%, 760px); } .page-head.has-art.compact .ph-text { max-width: min(50%, 780px); } }

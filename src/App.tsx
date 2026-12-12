@@ -1,11 +1,26 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
-import { CategoryPage, ServicePage, ServicesIndex } from './pages/Services';
-import { DocumentPage, Documents } from './pages/Documents';
-import { NoticePage, Notices } from './pages/Notices';
-import { AboutConcept, AboutIndex, Contact, Help, InfoView, Policies, Portals, RouteMapPage, SearchPage, Sitemap } from './pages/Info';
 import { CatchAll } from './pages/NotFound';
+const named = <T extends Record<string, unknown>, K extends keyof T>(load: () => Promise<T>, k: K) => lazy(() => load().then((m) => ({ default: m[k] as React.ComponentType })));
+const CategoryPage = named(() => import('./pages/Services'), 'CategoryPage');
+const ServicePage = named(() => import('./pages/Services'), 'ServicePage');
+const ServicesIndex = named(() => import('./pages/Services'), 'ServicesIndex');
+const DocumentPage = named(() => import('./pages/Documents'), 'DocumentPage');
+const Documents = named(() => import('./pages/Documents'), 'Documents');
+const NoticePage = named(() => import('./pages/Notices'), 'NoticePage');
+const Notices = named(() => import('./pages/Notices'), 'Notices');
+const AboutConcept = named(() => import('./pages/Info'), 'AboutConcept');
+const AboutIndex = named(() => import('./pages/Info'), 'AboutIndex');
+const Contact = named(() => import('./pages/Info'), 'Contact');
+const Help = named(() => import('./pages/Info'), 'Help');
+const InfoView = named(() => import('./pages/Info'), 'InfoView');
+const Policies = named(() => import('./pages/Info'), 'Policies');
+const Portals = named(() => import('./pages/Info'), 'Portals');
+const RouteMapPage = named(() => import('./pages/Info'), 'RouteMapPage');
+const SearchPage = named(() => import('./pages/Info'), 'SearchPage');
+const Sitemap = named(() => import('./pages/Info'), 'Sitemap');
 import { isLang } from './lib/i18n';
 
 /** Only /bn/... and /en/... are site routes; anything else may be an old nbr.gov.bd path. */
@@ -22,6 +37,7 @@ function preferredLang() {
 export function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Navigate replace to={`/${preferredLang()}`} />} />
         <Route path=":lang" element={<LangGate />}>
@@ -47,6 +63,7 @@ export function App() {
         </Route>
         <Route path="*" element={<CatchAll />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

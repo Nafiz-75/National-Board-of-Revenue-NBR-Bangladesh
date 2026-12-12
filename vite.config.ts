@@ -5,6 +5,18 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: process.env.BASE ?? '/',
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes('node_modules/gsap')) return 'gsap';
+          if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) return 'motion';
+          if (id.includes('node_modules/react-router') || id.includes('node_modules/react-dom') || id.includes('node_modules/react/')) return 'react';
+          if (/src\/data\/.*\.json$/.test(id)) return 'data';
+        },
+      },
+    },
+  },
   // Only scan the app's own entry: research/ holds hundreds of captured nbr.gov.bd pages
   // whose <script> tags would otherwise be treated as dependencies.
   optimizeDeps: { entries: ['index.html'] },

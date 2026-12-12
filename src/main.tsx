@@ -17,5 +17,5 @@ createRoot(document.getElementById('root')!).render(
 const boot = document.getElementById('boot');
 if (boot) {
   const hide = () => { boot.classList.add('out'); window.setTimeout(() => boot.remove(), 600); };
-  requestAnimationFrame(() => requestAnimationFrame(() => window.setTimeout(hide, 250)));
+  requestAnimationFrame(() => requestAnimationFrame(() => window.setTimeout(hide, 80)));
 }
