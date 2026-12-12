@@ -1,6 +1,13 @@
+import { useState } from 'react';
 import { serviceArt } from '../data/art';
+import boxIncome from '../assets/art/box-income-tax.webp';
+import boxVat from '../assets/art/box-vat.webp';
+import boxCustoms from '../assets/art/box-customs.webp';
+import boxTravel from '../assets/art/box-travel.webp';
+import boxPayments from '../assets/art/box-payments.webp';
+import boxHelp from '../assets/art/box-help.webp';
 import { Link, useParams } from 'react-router-dom';
-import { CATEGORIES, DOCUMENTS, SERVICES } from '../data';
+import { CATEGORIES, DOCUMENTS, SERVICES, norm } from '../data';
 import { DocRow } from '../components/Rows';
 import { category, findService, portal, servicesIn } from '../data/services';
 import { Crumbs } from '../components/Crumbs';
@@ -8,37 +15,61 @@ import { Ext, HandoffButton, hostOf } from '../components/Ext';
 import { num, t, useLang } from '../lib/i18n';
 import { usePageTitle } from '../lib/meta';
 import { NotFound } from './NotFound';
-import { IconArrow, IconCheck, IconPhone } from '../components/Icons';
+import { IconArrow, IconCheck, IconPhone, IconSearch } from '../components/Icons';
 import { hostCheck } from '../components/HostStatus';
 import { HeroArt } from '../components/HeroArt';
+
+const BOX: Record<string, string> = { 'income-tax': boxIncome, vat: boxVat, customs: boxCustoms, travel: boxTravel, payments: boxPayments, help: boxHelp };
 
 export function ServicesIndex() {
   const lang = useLang();
   const bn = lang === 'bn';
+  const [q, setQ] = useState('');
   usePageTitle(t('services', lang));
+  const nq = norm(q);
+  const cards = CATEGORIES.map((c) => {
+    const all = servicesIn(c.slug);
+    const list = nq ? all.filter((s) => norm(`${s.title.bn ?? ''} ${s.title.en ?? ''}`).includes(nq)) : all;
+    return { c, list };
+  }).filter((x) => x.list.length);
   return (
     <>
       <Crumbs items={[{ label: t('services', lang) }]} />
       <div className="wrap">
-        <header className="page-head">
-          <h1>{bn ? 'সব সেবা' : 'All services'}</h1>
-          <p className="lede">{bn
-            ? `${num(SERVICES.length, lang)}টি সেবা, কাজ অনুযায়ী সাজানো। প্রতিটি সেবা বলে দেয় কী লাগবে এবং কোন সরকারি সিস্টেমে যেতে হবে।`
-            : `${SERVICES.length} services, organised by task. Each one says what you need and which official system to use.`}</p>
+        <header className="page-head has-art compact">
+          <div className="ph-text">
+            <h1>{bn ? 'সব সেবা' : 'All services'}</h1>
+            <p className="lede">{bn
+              ? `${num(SERVICES.length, lang)}টি সেবা, কাজ অনুযায়ী সাজানো। কী লাগবে এবং কোন সরকারি সিস্টেমে যেতে হবে, দেখে নিন।`
+              : `${SERVICES.length} services, organised by task. See what you need and which official system to use.`}</p>
+          </div>
+          <HeroArt k="services" />
         </header>
-        <div className="directory">
-          {CATEGORIES.map((c) => (
-            <section key={c.slug} aria-labelledby={`c-${c.slug}`} className="dir-group">
-              <h2 id={`c-${c.slug}`}><Link to={`/${lang}/services/${c.slug}`}>{c.title[lang]}</Link></h2>
-              <p className="small">{c.who[lang]}</p>
-              <ul className="dir-list">
-                {servicesIn(c.slug).map((s) => (
-                  <li key={s.slug}><Link to={`/${lang}/services/${c.slug}/${s.slug}`}>{s.title[lang] ?? s.title.bn}</Link></li>
+        <div className="dir-head">
+          <h2>{bn ? 'সেবা ব্রাউজ করুন' : 'Browse services'}<span className="dir-count">{num(SERVICES.length, lang)} {bn ? 'টি সেবা' : 'services'}</span></h2>
+          <div className="dir-search">
+            <IconSearch size={20} />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label={bn ? `${num(SERVICES.length, lang)}টি সেবায় খুঁজুন` : `Search all ${SERVICES.length} services`}
+              placeholder={bn ? `${num(SERVICES.length, lang)}টি সেবায় খুঁজুন` : `Search all ${SERVICES.length} services`} />
+          </div>
+        </div>
+        {cards.length === 0 && <p className="meta-note" role="status">{bn ? 'কোনো সেবা মেলেনি।' : 'No service matches.'}</p>}
+        <ul className="dir-cards">
+          {cards.map(({ c, list }) => (
+            <li key={c.slug} className="dir-card">
+              <div className="dir-card-head">
+                <h3 id={`c-${c.slug}`}><Link to={`/${lang}/services/${c.slug}`}>{c.title[lang]}</Link></h3>
+                {BOX[c.slug] && <img src={BOX[c.slug]} alt="" width="120" height="96" decoding="async" loading="lazy" />}
+              </div>
+              <p className="dir-who">{c.who[lang]}</p>
+              <ul className="dir-links" aria-labelledby={`c-${c.slug}`}>
+                {list.map((s) => (
+                  <li key={s.slug}><Link to={`/${lang}/services/${c.slug}/${s.slug}`}><span>{s.title[lang] ?? s.title.bn}</span><IconArrow size={18} /></Link></li>
                 ))}
               </ul>
-            </section>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </>
   );

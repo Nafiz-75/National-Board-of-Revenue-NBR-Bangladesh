@@ -12,3 +12,10 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
+
+// Hide the flag loading screen once the first frame of the app has painted.
+const boot = document.getElementById('boot');
+if (boot) {
+  const hide = () => { boot.classList.add('out'); window.setTimeout(() => boot.remove(), 600); };
+  requestAnimationFrame(() => requestAnimationFrame(() => window.setTimeout(hide, 250)));
+}

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { NOTICES, NOTICE_KINDS, expandQuery, noticeById, norm } from '../data';
 import type { NoticeKind } from '../data/types';
@@ -8,7 +8,8 @@ import { NoticeRow, fileExt } from '../components/Rows';
 import { Ext, hostOf } from '../components/Ext';
 import { fmtDate, num, pick, t, useLang } from '../lib/i18n';
 import { usePageTitle } from '../lib/meta';
-import { IconBack, IconDoc, IconFilter } from '../components/Icons';
+import { IconBack, IconDoc, IconSearch } from '../components/Icons';
+import { HeroArt } from '../components/HeroArt';
 import { NoResults } from './Documents';
 import { NotFound } from './NotFound';
 
@@ -20,7 +21,6 @@ export function Notices() {
   const lang = useLang();
   const bn = lang === 'bn';
   const [params, setParams] = useSearchParams();
-  const [open, setOpen] = useState(false);
   const kind = params.get('kind') as NoticeKind | null;
   const year = params.get('year');
   const q = params.get('q') ?? '';
@@ -47,69 +47,74 @@ export function Notices() {
   const set = (k: string, v: string | null) => { const n = new URLSearchParams(params); if (v) n.set(k, v); else n.delete(k); n.delete('page'); setParams(n); };
   const active = (['kind', 'year', 'q'] as const).filter((k) => params.get(k));
 
+  const sort = params.get('sort') === 'old' ? 'old' : 'new';
+  const ordered = useMemo(() => (sort === 'old' ? [...results].reverse() : results), [results, sort]);
   return (
     <>
       <Crumbs items={[{ label: t('notices', lang) }]} />
       <div className="wrap">
-        <header className="page-head">
-          <h1>{kind ? NOTICE_KINDS[kind][lang] : (bn ? 'বিজ্ঞপ্তি, প্রেস রিলিজ ও দরপত্র' : 'Notices, press releases and tenders')}</h1>
-          <p className="lede">{bn ? 'তারিখ অনুযায়ী সাজানো — সবচেয়ে নতুন আগে। প্রতিটি সারিতে তারিখ, ধরন ও ক্রমিক নম্বর একসঙ্গে।' : 'Newest first. Each row shows the date, type and serial number together.'}</p>
+        <header className="page-head has-art compact">
+          <div className="ph-text">
+            <h1>{kind ? NOTICE_KINDS[kind][lang] : (bn ? 'বিজ্ঞপ্তি, প্রেস রিলিজ ও দরপত্র' : 'Notices, press releases and tenders')}</h1>
+            <p className="lede">{bn ? 'তারিখ, ধরন বা ক্রমিক নম্বর দিয়ে বিজ্ঞপ্তি দেখুন।' : 'Browse notices by date, type or serial number.'}</p>
+          </div>
+          <HeroArt k="notices" />
         </header>
-        <div className="layout-filter">
-          <div>
-            <button type="button" className="btn quiet filter-toggle" aria-expanded={open} aria-controls="n-filters" onClick={() => setOpen((o) => !o)}>
-              <IconFilter size={18} /> {open ? t('hideFilters', lang) : t('showFilters', lang)}{active.length > 0 && ` (${num(active.length, lang)})`}
-            </button>
-            <form id="n-filters" className="filters" data-open={open} onSubmit={(e) => e.preventDefault()} aria-label={t('filters', lang)}>
-              <div className="field">
-                <label htmlFor="n-q">{bn ? 'শিরোনাম বা ক্রমিক' : 'Title or serial'}</label>
-                <input id="n-q" type="search" defaultValue={q} key={q}
-                  onKeyDown={(e) => { if (e.key === 'Enter') set('q', (e.target as HTMLInputElement).value.trim() || null); }}
-                  onBlur={(e) => { if (e.target.value.trim() !== q) set('q', e.target.value.trim() || null); }} />
-              </div>
-              <fieldset>
-                <legend>{t('type', lang)}</legend>
-                <label><input type="radio" name="kind" checked={!kind} onChange={() => set('kind', null)} /> {t('all', lang)}</label>
-                {(Object.keys(NOTICE_KINDS) as NoticeKind[]).filter((k) => NOTICES.some((n) => n.kind === k)).map((k) => (
-                  <label key={k}><input type="radio" name="kind" checked={kind === k} onChange={() => set('kind', k)} /> {NOTICE_KINDS[k][lang]}</label>
-                ))}
-              </fieldset>
-              <div className="field">
-                <label htmlFor="n-year">{t('year', lang)}</label>
-                <select id="n-year" value={year ?? ''} onChange={(e) => set('year', e.target.value || null)}>
-                  <option value="">{t('all', lang)}</option>
-                  {years.map((y) => <option key={y} value={y}>{num(y, lang)}</option>)}
-                </select>
-              </div>
-              <fieldset>
-                <legend>{bn ? 'কর্মী প্রশাসন' : 'Staff administration'}</legend>
-                <label><input type="checkbox" checked={staff} onChange={(e) => set('staff', e.target.checked ? '1' : null)} /> {bn ? `বদলি, পিআরএল, ছুটির আদেশও দেখান (${num(hiddenStaff, lang)})` : `Also show transfer, PRL and leave orders (${hiddenStaff})`}</label>
-              </fieldset>
+        <section className="find" aria-labelledby="nfind-h">
+          <div className="find-top">
+            <h2 id="nfind-h">{bn ? 'বিজ্ঞপ্তি খুঁজুন' : 'Find a notice'}</h2>
+            <form className="find-search" role="search" onSubmit={(e) => { e.preventDefault(); set('q', ((e.currentTarget.elements.namedItem('q') as HTMLInputElement).value || '').trim() || null); }}>
+              <span className="find-input">
+                <IconSearch size={20} />
+                <input name="q" type="search" defaultValue={q} key={q} aria-label={bn ? 'শিরোনাম বা ক্রমিক নম্বর' : 'Title or serial number'}
+                  placeholder={bn ? 'শিরোনাম বা ক্রমিক নম্বর দিয়ে খুঁজুন' : 'Search by title or serial number'} />
+              </span>
+              <button type="submit" className="btn find-btn">{t('search', lang)}</button>
             </form>
           </div>
-          <section aria-labelledby="nres-h" aria-live="polite">
+          <div className="find-filters nf" role="group" aria-label={t('filters', lang)}>
+            <div className="field">
+              <label htmlFor="n-kind">{t('type', lang)}</label>
+              <select id="n-kind" value={kind ?? ''} onChange={(e) => set('kind', e.target.value || null)}>
+                <option value="">{bn ? 'সব ধরন' : 'All types'}</option>
+                {(Object.keys(NOTICE_KINDS) as NoticeKind[]).filter((k) => NOTICES.some((n) => n.kind === k)).map((k) => <option key={k} value={k}>{NOTICE_KINDS[k][lang]}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="n-year">{t('year', lang)}</label>
+              <select id="n-year" value={year ?? ''} onChange={(e) => set('year', e.target.value || null)}>
+                <option value="">{bn ? 'সব বছর' : 'All years'}</option>
+                {years.map((y) => <option key={y} value={y}>{num(y, lang)}</option>)}
+              </select>
+            </div>
+            <label className="find-check"><input type="checkbox" checked={staff} onChange={(e) => set('staff', e.target.checked ? '1' : null)} /> {bn ? `কর্মী প্রশাসনের আদেশও দেখান (${num(hiddenStaff, lang)})` : `Include staff administration orders (${hiddenStaff})`}</label>
+            <button type="button" className="find-clear" onClick={() => setParams(new URLSearchParams())}>{bn ? 'ফিল্টার মুছুন' : 'Clear filters'}</button>
+          </div>
+        </section>
+        <section aria-labelledby="nres-h" aria-live="polite" className="res">
+          <div className="res-head">
             <h2 id="nres-h" className="result-count">{num(results.length, lang)} {t('results', lang)}</h2>
-            {active.length > 0 && (
-              <div className="active-filters">
-                {active.map((k) => (
-                  <button key={k} type="button" className="chip" onClick={() => set(k, null)}>
-                    {k === 'kind' ? NOTICE_KINDS[params.get(k) as NoticeKind]?.[lang] : k === 'year' ? num(params.get(k)!, lang) : `“${params.get(k)}”`} <span aria-hidden="true">×</span>
-                    <span className="visually-hidden">{bn ? ' সরান' : ' remove'}</span>
-                  </button>
-                ))}
-                <button type="button" className="linkish" onClick={() => setParams(new URLSearchParams())}>{t('clearFilters', lang)}</button>
-              </div>
-            )}
-            {results.length ? (
-              <ul className="register">{results.slice((page - 1) * PAGE, page * PAGE).map((n) => <NoticeRow key={n.id} n={n} />)}</ul>
-            ) : <NoResults lang={lang} q={q || null} onClear={() => setParams(new URLSearchParams())} />}
-            <Pager page={Math.min(page, pages)} pages={pages} total={results.length} />
-            <p className="meta-note">{bn
-              ? 'নমুনা: nbr.gov.bd-এর প্রথম পাতা ও বিজ্ঞপ্তি তালিকার প্রথম পৃষ্ঠাগুলো (৮ ডিসেম্বর ২০২৬)। পুরোনো বিজ্ঞপ্তি সরকারি আর্কাইভে:'
-              : 'Sample: nbr.gov.bd homepage and the first pages of its notice lists (8 Dec 2026). Older notices are in the official archive:'}{' '}
-              <Ext href="https://nbr.gov.bd/information-library/latest_updates/eng">latest_updates</Ext></p>
-          </section>
-        </div>
+            {active.map((k) => (
+              <button key={k} type="button" className="chip" onClick={() => set(k, null)}>
+                {k === 'kind' ? NOTICE_KINDS[params.get(k) as NoticeKind]?.[lang] : k === 'year' ? num(params.get(k)!, lang) : `“${params.get(k)}”`} <span aria-hidden="true">×</span>
+                <span className="visually-hidden">{bn ? ' সরান' : ' remove'}</span>
+              </button>
+            ))}
+            <span className="res-tools">
+              <Ext href="https://nbr.gov.bd/information-library/latest_updates/eng" showDomain={false}>{bn ? 'সরকারি বিজ্ঞপ্তি আর্কাইভ খুলুন' : 'Open official notice archive'}</Ext>
+              <label className="sort">{bn ? 'সাজান:' : 'Sort:'}
+                <select value={sort} onChange={(e) => set('sort', e.target.value === 'old' ? 'old' : null)}>
+                  <option value="new">{bn ? 'নতুন আগে' : 'Newest first'}</option>
+                  <option value="old">{bn ? 'পুরোনো আগে' : 'Oldest first'}</option>
+                </select>
+              </label>
+            </span>
+          </div>
+          {results.length ? (
+            <div className="reg"><ul className="register">{ordered.slice((page - 1) * PAGE, page * PAGE).map((n) => <NoticeRow key={n.id} n={n} />)}</ul></div>
+          ) : <NoResults lang={lang} q={q || null} onClear={() => setParams(new URLSearchParams())} />}
+          <Pager page={Math.min(page, pages)} pages={pages} total={results.length} />
+        </section>
       </div>
     </>
   );

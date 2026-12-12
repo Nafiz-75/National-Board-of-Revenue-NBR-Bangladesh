@@ -157,7 +157,7 @@ export function Home() {
           </aside>
         </div>
         <Reveal as="section" className="news6-glance" labelledBy="facts-h">
-          <h2 id="facts-h">{bn ? 'এই সাইটে এক নজরে' : 'This site at a glance'} <span>· {fmtDate('2026-12-08', lang)}</span></h2>
+          <h2 id="facts-h">{bn ? 'এই সাইটে এক নজরে' : 'This site at a glance'}</h2>
           <ul>
             {facts.map((f) => (
               <li key={f.to}><Link to={`/${lang}/${f.to}`} data-figma="Stat"><b><CountUp value={f.n} lang={lang} /></b><span>{bn ? f.bn : f.en}</span></Link></li>
@@ -255,8 +255,8 @@ function NoticeTabs() {
         </ol>
         {rows.length === 0 && <p className="meta-note">{bn ? 'এই ধরনের কোনো সাম্প্রতিক বিজ্ঞপ্তি নেই।' : 'No recent notices of this type.'}</p>}
         <p className="meta-note">{bn
-          ? `কর্মী প্রশাসনের আদেশ (বদলি, পিআরএল) এখানে নেই — বিজ্ঞপ্তি তালিকায় পাবেন। তথ্য সংগ্রহ: ${fmtDate('2026-12-08', lang)}।`
-          : `Staff administration orders (transfers, PRL) are not shown here — find them in the notices list. Captured ${fmtDate('2026-12-08', lang)}.`}</p>
+          ? `কর্মী প্রশাসনের আদেশ (বদলি, পিআরএল) এখানে নেই — বিজ্ঞপ্তি তালিকায় পাবেন।`
+          : `Staff administration orders (transfers, PRL) are not shown here — find them in the notices list.`}</p>
       </div>
     </>
   );

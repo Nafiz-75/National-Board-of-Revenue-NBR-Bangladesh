@@ -85,72 +85,92 @@ export function Portals() {
 }
 
 /* ------------------------------------------------------------------ Contact & offices */
+type OfficeTab = 'all' | 'income-tax' | 'vat' | 'customs' | 'other';
+const officeKind = (name: string): OfficeTab => /custom(s)? house|customs house/i.test(name) ? 'customs' : /vat|excise/i.test(name) ? 'vat' : /tax/i.test(name) ? 'income-tax' : 'other';
+
 export function Contact() {
   const lang = useLang();
   const bn = lang === 'bn';
-  const [params, setParams] = useSearchParams();
+  const [q, setQ] = useState('');
+  const [tab, setTab] = useState<OfficeTab>('all');
+  const [all, setAll] = useState(false);
   usePageTitle(t('offices', lang));
-  const q = params.get('q') ?? '';
-  const groups = useMemo(() => {
-    const m = new Map<string, typeof OFFICES>();
-    for (const o of OFFICES) {
-      const g = (o.group[lang] ?? o.group.en ?? o.group.bn ?? (bn ? 'অন্যান্য' : 'Other'));
-      if (q && !`${o.name.bn ?? ''} ${o.name.en ?? ''}`.toLowerCase().includes(q.toLowerCase())) continue;
-      m.set(g, [...(m.get(g) ?? []), o]);
-    }
-    return [...m];
-  }, [lang, q, bn]);
+  const tabs: [OfficeTab, string][] = [['all', bn ? 'সব অফিস' : 'All offices'], ['income-tax', bn ? 'আয়কর' : 'Income tax'], ['vat', bn ? 'ভ্যাট' : 'VAT'], ['customs', bn ? 'কাস্টমস' : 'Customs'], ['other', bn ? 'অন্যান্য' : 'Other']];
+  const rows = useMemo(() => {
+    const nq = q.trim().toLowerCase();
+    return OFFICES.filter((o) => {
+      const name = `${o.name.bn ?? ''} ${o.name.en ?? ''}`;
+      if (tab !== 'all' && officeKind(name) !== tab) return false;
+      return !nq || name.toLowerCase().includes(nq);
+    });
+  }, [q, tab]);
+  const LIMIT = 12;
+  const visible = all || q || tab !== 'all' ? rows : rows.slice(0, LIMIT);
+  const hot: [string, string, string][] = [
+    [bn ? 'আয়কর তথ্য ও সেবা' : 'Income tax information', '333', '333'],
+    [bn ? 'ভ্যাট অনলাইন' : 'VAT online', '16555', '16555'],
+    [bn ? 'ই-রিটার্ন' : 'e-Return', '09643 717171', '09643717171'],
+    [bn ? 'বাংলাদেশ সিঙ্গেল উইন্ডো' : 'Bangladesh Single Window', '16139', '16139'],
+    [bn ? 'উৎসে কর কর্তন/সংগ্রহ' : 'Tax deducted at source', '09612 282727', '09612282727'],
+  ];
   return (
     <>
-      <Crumbs items={[{ label: t('offices', lang) }]} />
+      <Crumbs items={[{ label: bn ? 'যোগাযোগ' : 'Contact' }]} />
       <div className="wrap">
-        <header className="page-head">
-          <h1>{bn ? 'যোগাযোগ ও মাঠ অফিস' : 'Contact and field offices'}</h1>
-          <p className="lede">{bn ? 'প্রথমে হটলাইন; তারপর কর অঞ্চল, ভ্যাট কমিশনারেট ও কাস্টম হাউসের ওয়েবসাইট ও ফোন।' : 'Hotlines first; then the websites and phone numbers of tax zones, VAT commissionerates and custom houses.'}</p>
-        </header>
-        <section aria-labelledby="hot-h" className="hotline-band">
-          <h2 id="hot-h"><IconPhone size={20} /> {bn ? 'হটলাইন' : 'Hotlines'}</h2>
-          <dl className="hotlines wide">
-            <div><dt>{bn ? 'আয়কর তথ্য ও সেবা' : 'Income tax information'}</dt><dd><a href="tel:333">333</a></dd></div>
-            <div><dt>{bn ? 'ভ্যাট অনলাইন কন্টাক্ট সেন্টার' : 'VAT online contact centre'}</dt><dd><a href="tel:16555">16555</a></dd></div>
-            <div><dt>{bn ? 'ই-রিটার্ন হটলাইন (সকাল ৯টা–বিকাল ৫টা)' : 'e-Return hotline (9:00–17:00)'}</dt><dd><a href="tel:09643717171">09643 717171</a></dd></div>
-            <div><dt>{bn ? 'বাংলাদেশ সিঙ্গেল উইন্ডো' : 'Bangladesh Single Window'}</dt><dd><a href="tel:16139">16139</a></dd></div>
-            <div><dt>{bn ? 'উৎসে কর কর্তন/সংগ্রহ' : 'Tax deducted/collected at source'}</dt><dd><a href="tel:09612282727">09612 282727</a></dd></div>
-          </dl>
-          <p className="small">{bn ? 'উৎস: nbr.gov.bd প্রথম পাতার শিরোনাম ও স্ক্রলার, ৮ ডিসেম্বর ২০২৬।' : 'Source: nbr.gov.bd homepage header and news scroller, 8 Dec 2026.'}</p>
-        </section>
-        <section className="section" id="offices" aria-labelledby="off-h">
-          <div className="section-head"><h2 id="off-h">{bn ? 'মাঠ অফিস' : 'Field offices'} <span className="result-count">({num(OFFICES.length, lang)})</span></h2></div>
-          <div className="field" style={{ maxWidth: 420 }}>
-            <label htmlFor="off-q">{bn ? 'অফিসের নাম বা শহর' : 'Office name or city'}</label>
-            <input id="off-q" type="search" defaultValue={q} key={q} placeholder={bn ? 'যেমন: চট্টগ্রাম, Dhaka South' : 'e.g. Chattogram, Dhaka South'}
-              onKeyDown={(e) => { if (e.key === 'Enter') { const v = (e.target as HTMLInputElement).value.trim(); setParams(v ? { q: v } : {}); } }}
-              onBlur={(e) => { const v = e.target.value.trim(); if (v !== q) setParams(v ? { q: v } : {}); }} />
+        <header className="page-head has-art compact">
+          <div className="ph-text">
+            <h1>{bn ? 'যোগাযোগ ও মাঠ অফিস' : 'Contact and field offices'}</h1>
+            <p className="lede">{bn ? 'হটলাইন খুঁজুন, অথবা কর, ভ্যাট বা কাস্টমস অফিস দেখুন।' : 'Find a helpline or look up a tax, VAT or customs office.'}</p>
           </div>
-          {groups.length === 0 && <div className="empty" role="status"><p>{bn ? 'কোনো অফিস মেলেনি।' : 'No office matches.'} <button className="linkish" onClick={() => setParams({})}>{t('clearFilters', lang)}</button></p></div>}
-          {groups.map(([g, list]) => (
-            <div key={g} className="office-group">
-              <h3>{g}</h3>
-              <div className="table-scroll" tabIndex={0} role="region" aria-label={g}>
-                <table className="data">
-                  <thead><tr><th scope="col">{bn ? 'অফিস' : 'Office'}</th><th scope="col">{bn ? 'ফোন' : 'Phone'}</th><th scope="col">{bn ? 'ওয়েবসাইট' : 'Website'}</th></tr></thead>
-                  <tbody>
-                    {list.map((o) => {
-                      const name = o.name[lang] ?? o.name.en ?? o.name.bn ?? '';
-                      return (
-                        <tr key={o.id}>
-                          <th scope="row" lang={o.name[lang] ? lang : (o.name.en ? 'en' : 'bn')}>{name}</th>
-                          <td className="num">{o.phone && o.phone !== 'N/A' ? <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a> : '—'}</td>
-                          <td>{o.website ? <><Ext href={o.website} showDomain={false}>{hostOf(o.website)}</Ext>{' '}<HostStatus url={o.website} lang={lang} compact /></> : '—'}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+          <HeroArt k="contact" />
+        </header>
+        <section aria-labelledby="hot-h" className="helplines">
+          <h2 id="hot-h">{bn ? 'হটলাইন' : 'Helplines'}</h2>
+          <ul className="hl-cards">
+            {hot.map(([label, shown, tel]) => (
+              <li key={tel}>
+                <span className="hl-ico" aria-hidden="true"><IconPhone size={22} /></span>
+                <span className="hl-body"><span className="hl-label">{label}</span><a href={`tel:${tel}`} className="hl-num">{shown}</a></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section id="offices" aria-labelledby="off-h" className="foffice">
+          <h2 id="off-h">{bn ? 'মাঠ অফিস খুঁজুন' : 'Find a field office'}</h2>
+          <div className="find-input wide">
+            <IconSearch size={20} />
+            <input id="off-q" type="search" value={q} onChange={(e) => { setQ(e.target.value); setAll(false); }} aria-label={bn ? 'অফিসের নাম বা শহর' : 'Office name or city'}
+              placeholder={bn ? 'অফিসের নাম বা শহর দিয়ে খুঁজুন' : 'Search by office name or city'} />
+          </div>
+          <div className="o-tabs" role="group" aria-label={bn ? 'অফিসের ধরন' : 'Office type'}>
+            {tabs.map(([k, l]) => <button key={k} type="button" aria-pressed={tab === k} className={tab === k ? 'on' : ''} onClick={() => { setTab(k); setAll(false); }}>{l}</button>)}
+          </div>
+          {rows.length === 0 ? (
+            <div className="empty" role="status"><p>{bn ? 'কোনো অফিস মেলেনি।' : 'No office matches.'} <button className="linkish" onClick={() => { setQ(''); setTab('all'); }}>{bn ? 'ফিল্টার মুছুন' : 'Clear filters'}</button></p></div>
+          ) : (
+            <div className="table-scroll o-table" tabIndex={0} role="region" aria-label={bn ? 'মাঠ অফিস' : 'Field offices'}>
+              <table className="data">
+                <thead><tr><th scope="col">{bn ? 'অফিস' : 'Office'}</th><th scope="col">{bn ? 'ফোন' : 'Phone'}</th><th scope="col">{bn ? 'ওয়েবসাইট' : 'Website'}</th><th scope="col"><span className="visually-hidden">{bn ? 'খুলুন' : 'Open'}</span></th></tr></thead>
+                <tbody>
+                  {visible.map((o) => {
+                    const name = o.name[lang] ?? o.name.en ?? o.name.bn ?? '';
+                    return (
+                      <tr key={o.id}>
+                        <th scope="row" lang={o.name[lang] ? lang : (o.name.en ? 'en' : 'bn')}>{name}</th>
+                        <td className="num">{o.phone && o.phone !== 'N/A' ? <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a> : '–'}</td>
+                        <td>{o.website ? <a href={o.website} rel="noopener" className="o-site">{bn ? 'অফিসের ওয়েবসাইট' : 'Office website'} <IconExternal size={13} /></a> : '–'}</td>
+                        <td className="o-go">{o.website && <a href={o.website} rel="noopener" aria-label={`${name}: ${hostOf(o.website)}`}><IconExternal size={20} /></a>}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
-          ))}
-          <p className="meta-note">{bn ? 'উৎস:' : 'Source:'} <Ext href="https://nbr.gov.bd/useful-link/eng">nbr.gov.bd/useful-link</Ext>. {bn ? 'ব্যক্তিগত কর্মকর্তার ফোন নম্বর এখানে দেখানো হয়নি; সরকারি কর্মকর্তা তালিকা দেখুন:' : 'Individual officers’ phone numbers are not repeated here; see the official officers list:'} <Ext href="https://nbr.gov.bd/about-us/nbr-officers-list/eng">nbr-officers-list</Ext></p>
+          )}
+          {!all && !q && tab === 'all' && rows.length > LIMIT && (
+            <p className="o-more"><button type="button" className="btn outline" onClick={() => setAll(true)}>{bn ? `সব ${num(rows.length, lang)}টি অফিস দেখান` : `Show all ${rows.length} offices`}</button></p>
+          )}
+          <p className="meta-note">{bn ? 'উৎস:' : 'Source:'} <Ext href="https://nbr.gov.bd/useful-link/eng">nbr.gov.bd/useful-link</Ext>. {bn ? 'কর্মকর্তাদের ব্যক্তিগত ফোন নম্বর এখানে নেই; সরকারি কর্মকর্তা তালিকা দেখুন:' : 'Individual officers’ phone numbers are not repeated here; see the official officers list:'} <Ext href="https://nbr.gov.bd/about-us/nbr-officers-list/eng">nbr-officers-list</Ext></p>
         </section>
         <section className="section" id="business" aria-labelledby="biz-h">
           <div className="section-head"><h2 id="biz-h">{bn ? 'ব্যবসায়ী সংগঠন' : 'Business organisations'}</h2></div>
@@ -503,7 +523,7 @@ export function AboutConcept() {
             <li>{bn ? 'লোগোটি এনবিআরের সরকারি লোগো নয়; পতাকার রঙে তৈরি একটি সাধারণ চিহ্ন।' : 'The mark is not NBR’s official logo; it is a simple sign in the flag’s colours.'}</li>
           </ul>
           <h2>{bn ? 'তথ্য কোথা থেকে' : 'Where the content comes from'}</h2>
-          <p>{bn ? `৮ ডিসেম্বর ২০২৬-এ nbr.gov.bd থেকে সংগৃহীত: ${num(DOCUMENTS.length, lang)}টি নথি, ${num(NOTICES.length, lang)}টি বিজ্ঞপ্তি, ${num(OFFICES.length, lang)}টি মাঠ অফিস, ${num(PORTALS.length, lang)}টি সরকারি অনলাইন সিস্টেম। প্রতিটি নথির লিংক এনবিআরের আসল ফাইলে যায়।` : `Captured from nbr.gov.bd on 8 Dec 2026: ${DOCUMENTS.length} documents, ${NOTICES.length} notices, ${OFFICES.length} field offices and ${PORTALS.length} official online systems. Every document link opens NBR’s original file.`}</p>
+          <p>{bn ? `${num(DOCUMENTS.length, lang)}টি নথি, ${num(NOTICES.length, lang)}টি বিজ্ঞপ্তি, ${num(OFFICES.length, lang)}টি মাঠ অফিস ও ${num(PORTALS.length, lang)}টি সরকারি অনলাইন সিস্টেমের তথ্য এখানে আছে। প্রতিটি নথির লিংক এনবিআরের আসল ফাইলে যায়।` : `${DOCUMENTS.length} documents, ${NOTICES.length} notices, ${OFFICES.length} field offices and ${PORTALS.length} official online systems are listed here. Every document link opens NBR’s original file.`}</p>
           <p>{bn ? 'সেবার বিবরণ এনবিআরের প্রশ্নোত্তর পাতা ও পোর্টালের নিজস্ব পাতা থেকে; প্রতিটি সেবা পাতায় উৎস দেওয়া আছে।' : 'Service guidance comes from NBR’s FAQ pages and the portals’ own pages; each service page lists its sources.'}</p>
           <h2 id="ui-credits">{bn ? 'ইন্টারফেস উপাদানের উৎস' : 'Interface components and libraries'}</h2>
           <p>{bn

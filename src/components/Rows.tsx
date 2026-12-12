@@ -53,7 +53,6 @@ export function NoticeRow({ n }: { n: NoticeRecord }) {
         <div className="r-meta">
           <span>{NOTICE_KINDS[n.kind][lang]}</span>
           {n.serial && <span className="doc-id">{lang === 'bn' ? 'ক্রমিক' : 'No.'} {num(n.serial, lang)}</span>}
-          <span className="doc-id">{fileExt(n.file)}</span>
         </div>
       </div>
       <div className="r-action">

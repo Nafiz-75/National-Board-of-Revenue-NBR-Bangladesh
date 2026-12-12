@@ -1,6 +1,6 @@
 [
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T01 Home",
   "route": "",
@@ -13,7 +13,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T02 Services index",
   "route": "services",
@@ -26,7 +26,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T03 Category",
   "route": "services/vat",
@@ -39,7 +39,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T04 Service guide",
   "route": "services/vat/registration",
@@ -52,7 +52,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T05 Document register",
   "route": "documents?type=sro&wing=customs",
@@ -65,7 +65,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T06 Document detail",
   "route": "documents/5b3efe8de0",
@@ -78,7 +78,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T07 Notice register",
   "route": "notices",
@@ -91,7 +91,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T08 Notice detail",
   "route": "notices/e050065b62",
@@ -104,7 +104,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T09 Online systems",
   "route": "portals",
@@ -117,7 +117,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T10 Contact & offices",
   "route": "contact",
@@ -125,12 +125,25 @@
   "htmlLang": "bn",
   "title": "অফিস ও যোগাযোগ — জাতীয় রাজস্ব বোর্ড (ধারণা)",
   "h1": 1,
-  "small": [],
+  "small": [
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Large Taxpayers Unit, Value Added Tax, D",
+   "Customs, Excise & VAT Commissionerate, C",
+   "Customs, Excise & VAT Commissionerate, R",
+   "Customs, Excise & VAT Commissionerate, J",
+   "Customs, Excise & VAT Commissionerate, R",
+   "Customs, Excise & VAT Commissionerate, C",
+   "Customs, Excise & VAT Commissionerate, S",
+   "Customs, Excise & VAT Commissionerate, K"
+  ],
   "consoleErrors": [],
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T11 Help",
   "route": "help",
@@ -143,7 +156,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T12 About index",
   "route": "about",
@@ -156,7 +169,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T13 Info page",
   "route": "about/mandate",
@@ -169,7 +182,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T14 Search",
   "route": "search?q=vat",
@@ -182,7 +195,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T14b Search (no results)",
   "route": "search?q=zzzqqq",
@@ -195,7 +208,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T15 Site map",
   "route": "sitemap",
@@ -208,7 +221,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T16 Route map",
   "route": "route-map",
@@ -221,7 +234,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T17 Not found",
   "route": "no-such-page",
@@ -234,7 +247,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T18 About concept",
   "route": "about-this-concept",
@@ -247,7 +260,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T19 Policies",
   "route": "about/policies",
@@ -260,7 +273,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "bn",
   "tpl": "T05b Register (empty filter)",
   "route": "documents?type=sro&q=zzzqqq",
@@ -273,7 +286,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T01 Home",
   "route": "",
@@ -286,7 +299,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T02 Services index",
   "route": "services",
@@ -299,7 +312,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T03 Category",
   "route": "services/vat",
@@ -312,7 +325,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T04 Service guide",
   "route": "services/vat/registration",
@@ -325,7 +338,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T05 Document register",
   "route": "documents?type=sro&wing=customs",
@@ -338,7 +351,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T06 Document detail",
   "route": "documents/5b3efe8de0",
@@ -351,7 +364,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T07 Notice register",
   "route": "notices",
@@ -364,7 +377,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T08 Notice detail",
   "route": "notices/e050065b62",
@@ -377,7 +390,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T09 Online systems",
   "route": "portals",
@@ -390,7 +403,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T10 Contact & offices",
   "route": "contact",
@@ -398,12 +411,25 @@
   "htmlLang": "en",
   "title": "Offices & contact — NBR (concept)",
   "h1": 1,
-  "small": [],
+  "small": [
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Large Taxpayers Unit, Value Added Tax, D",
+   "Customs, Excise & VAT Commissionerate, C",
+   "Customs, Excise & VAT Commissionerate, R",
+   "Customs, Excise & VAT Commissionerate, J",
+   "Customs, Excise & VAT Commissionerate, R",
+   "Customs, Excise & VAT Commissionerate, C",
+   "Customs, Excise & VAT Commissionerate, S",
+   "Customs, Excise & VAT Commissionerate, K"
+  ],
   "consoleErrors": [],
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T11 Help",
   "route": "help",
@@ -416,7 +442,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T12 About index",
   "route": "about",
@@ -429,7 +455,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T13 Info page",
   "route": "about/mandate",
@@ -442,7 +468,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T14 Search",
   "route": "search?q=vat",
@@ -455,7 +481,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T14b Search (no results)",
   "route": "search?q=zzzqqq",
@@ -468,7 +494,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T15 Site map",
   "route": "sitemap",
@@ -481,7 +507,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T16 Route map",
   "route": "route-map",
@@ -494,7 +520,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T17 Not found",
   "route": "no-such-page",
@@ -507,7 +533,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T18 About concept",
   "route": "about-this-concept",
@@ -520,7 +546,7 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
   "lang": "en",
   "tpl": "T19 Policies",
   "route": "about/policies",
@@ -533,7 +559,579 @@
   "axe": []
  },
  {
-  "w": 1920,
+  "w": 390,
+  "lang": "en",
+  "tpl": "T05b Register (empty filter)",
+  "route": "documents?type=sro&q=zzzqqq",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "SRO (notification) — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T01 Home",
+  "route": "",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "প্রথম পাতা — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T02 Services index",
+  "route": "services",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "সেবা — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T03 Category",
+  "route": "services/vat",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "ভ্যাট (মূসক) — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T04 Service guide",
+  "route": "services/vat/registration",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "ভ্যাট নিবন্ধন বা টার্নওভার কর তালিকাভুক্তি (বিআইএন) — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T05 Document register",
+  "route": "documents?type=sro&wing=customs",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "এসআরও (প্রজ্ঞাপন) — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T06 Document detail",
+  "route": "documents/5b3efe8de0",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "Internal Container Depo and container Freight station related rules, 2026 (Amendment) — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T07 Notice register",
+  "route": "notices",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "প্রজ্ঞাপন ও নোটিশ — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T08 Notice detail",
+  "route": "notices/e050065b62",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "LMP - ACCESS - Restructuring — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T09 Online systems",
+  "route": "portals",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "অনলাইন সিস্টেম — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T10 Contact & offices",
+  "route": "contact",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "অফিস ও যোগাযোগ — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Large Taxpayers Unit, Value Added Tax, D",
+   "Customs, Excise & VAT Commissionerate, C",
+   "Customs, Excise & VAT Commissionerate, R",
+   "Customs, Excise & VAT Commissionerate, J",
+   "Customs, Excise & VAT Commissionerate, R",
+   "Customs, Excise & VAT Commissionerate, C",
+   "Customs, Excise & VAT Commissionerate, S",
+   "Customs, Excise & VAT Commissionerate, K"
+  ],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T11 Help",
+  "route": "help",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "সাহায্য — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T12 About index",
+  "route": "about",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "এনবিআর সম্পর্কে — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T13 Info page",
+  "route": "about/mandate",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "এনবিআর কী করে — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T14 Search",
+  "route": "search?q=vat",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "খুঁজুন: vat — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T14b Search (no results)",
+  "route": "search?q=zzzqqq",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "খুঁজুন: zzzqqq — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T15 Site map",
+  "route": "sitemap",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "সাইটম্যাপ — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T16 Route map",
+  "route": "route-map",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "পুরোনো লিংক ম্যাপ — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T17 Not found",
+  "route": "no-such-page",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "পাতা পাওয়া যায়নি — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T18 About concept",
+  "route": "about-this-concept",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "এই প্রকল্প সম্পর্কে — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T19 Policies",
+  "route": "about/policies",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "গোপনীয়তা ও ব্যবহারের শর্ত — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "bn",
+  "tpl": "T05b Register (empty filter)",
+  "route": "documents?type=sro&q=zzzqqq",
+  "overflow": 0,
+  "htmlLang": "bn",
+  "title": "এসআরও (প্রজ্ঞাপন) — জাতীয় রাজস্ব বোর্ড (ধারণা)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T01 Home",
+  "route": "",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Home — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T02 Services index",
+  "route": "services",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Services — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T03 Category",
+  "route": "services/vat",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "VAT — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T04 Service guide",
+  "route": "services/vat/registration",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "VAT registration or turnover-tax enlistment (BIN) — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T05 Document register",
+  "route": "documents?type=sro&wing=customs",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "SRO (notification) — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T06 Document detail",
+  "route": "documents/5b3efe8de0",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Internal Container Depo and container Freight station related rules, 2026 (Amendment) — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T07 Notice register",
+  "route": "notices",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Notices — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T08 Notice detail",
+  "route": "notices/e050065b62",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "LMP - ACCESS - Restructuring — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T09 Online systems",
+  "route": "portals",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Online systems — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T10 Contact & offices",
+  "route": "contact",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Offices & contact — NBR (concept)",
+  "h1": 1,
+  "small": [
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Customs, Excise & VAT Commissionerate, D",
+   "Large Taxpayers Unit, Value Added Tax, D",
+   "Customs, Excise & VAT Commissionerate, C",
+   "Customs, Excise & VAT Commissionerate, R",
+   "Customs, Excise & VAT Commissionerate, J",
+   "Customs, Excise & VAT Commissionerate, R",
+   "Customs, Excise & VAT Commissionerate, C",
+   "Customs, Excise & VAT Commissionerate, S",
+   "Customs, Excise & VAT Commissionerate, K"
+  ],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T11 Help",
+  "route": "help",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Help — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T12 About index",
+  "route": "about",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "About NBR — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T13 Info page",
+  "route": "about/mandate",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "What NBR does — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T14 Search",
+  "route": "search?q=vat",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Search: vat — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T14b Search (no results)",
+  "route": "search?q=zzzqqq",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Search: zzzqqq — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T15 Site map",
+  "route": "sitemap",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Site map — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T16 Route map",
+  "route": "route-map",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Old link map — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T17 Not found",
+  "route": "no-such-page",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Page not found — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T18 About concept",
+  "route": "about-this-concept",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "About this concept — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
+  "lang": "en",
+  "tpl": "T19 Policies",
+  "route": "about/policies",
+  "overflow": 0,
+  "htmlLang": "en",
+  "title": "Privacy and terms — NBR (concept)",
+  "h1": 1,
+  "small": [],
+  "consoleErrors": [],
+  "axe": []
+ },
+ {
+  "w": 1440,
   "lang": "en",
   "tpl": "T05b Register (empty filter)",
   "route": "documents?type=sro&q=zzzqqq",

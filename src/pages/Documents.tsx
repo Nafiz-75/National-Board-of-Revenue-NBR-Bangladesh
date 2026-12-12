@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { DOCUMENTS, DOC_TYPES, WINGS, docById, expandQuery, norm, wingTag } from '../data';
 import type { DocType, Wing } from '../data/types';
@@ -8,10 +8,22 @@ import { DocRow, fileExt } from '../components/Rows';
 import { Ext, hostOf } from '../components/Ext';
 import { fmtDate, num, pick, t, useLang, type Lang } from '../lib/i18n';
 import { usePageTitle } from '../lib/meta';
-import { IconBack, IconDoc, IconFilter } from '../components/Icons';
+import { IconBack, IconDoc, IconSearch } from '../components/Icons';
+import { HeroArt } from '../components/HeroArt';
 import { NotFound } from './NotFound';
 
 const PAGE = 20;
+const T2 = (en: string, bn: string) => ({ en, bn });
+const TYPE_TITLE: Partial<Record<DocType, { bn: string; en: string }>> = { act: T2('Acts', 'আইন'), form: T2('Forms', 'ফরম') };
+const TYPE_LEDE: Partial<Record<DocType, { bn: string; en: string }>> = {
+  act: T2('Find Acts by title or document number.', 'শিরোনাম বা নথির নম্বর দিয়ে আইন খুঁজুন।'),
+  rule: T2('Find rules by title or document number.', 'শিরোনাম বা নথির নম্বর দিয়ে বিধিমালা খুঁজুন।'),
+  sro: T2('Find notifications by title or SRO number.', 'শিরোনাম বা এসআরও নম্বর দিয়ে প্রজ্ঞাপন খুঁজুন।'),
+  go: T2('Find general orders by title or order number.', 'শিরোনাম বা আদেশের নম্বর দিয়ে সাধারণ আদেশ খুঁজুন।'),
+  paripatra: T2('Find circulars by title or document number.', 'শিরোনাম বা নথির নম্বর দিয়ে পরিপত্র খুঁজুন।'),
+  form: T2('Find forms by title or document number.', 'শিরোনাম বা নথির নম্বর দিয়ে ফরম খুঁজুন।'),
+};
+const ART_KEY: Partial<Record<DocType, string>> = { act: 'act', rule: 'rule', sro: 'sro', go: 'go', paripatra: 'paripatra', form: 'form' };
 
 export function useFilteredDocs(params: URLSearchParams) {
   const type = params.get('type') as DocType | null;
@@ -38,11 +50,9 @@ export function Documents() {
   const lang = useLang();
   const bn = lang === 'bn';
   const [params, setParams] = useSearchParams();
-  const [open, setOpen] = useState(false);
   const results = useFilteredDocs(params);
   const page = Math.max(1, Number(params.get('page') || 1));
   const pages = Math.max(1, Math.ceil(results.length / PAGE));
-  const shown = results.slice((page - 1) * PAGE, page * PAGE);
   const years = useMemo(() => [...new Set(DOCUMENTS.map((d) => d.date.slice(0, 4)).filter(Boolean))].sort().reverse(), []);
   const type = params.get('type') as DocType | null;
   usePageTitle(type ? DOC_TYPES[type][lang] : t('documents', lang));
@@ -56,76 +66,98 @@ export function Documents() {
   const active = (['type', 'wing', 'year', 'q'] as const).filter((k) => params.get(k));
   const label = (k: string, v: string) => k === 'type' ? DOC_TYPES[v as DocType]?.[lang] : k === 'wing' ? WINGS[v as Wing]?.[lang] : k === 'year' ? num(v, lang) : `“${v}”`;
 
+  const sort = params.get('sort') === 'old' ? 'old' : 'new';
+  const dated = results.some((d) => d.date);
+  const ordered = useMemo(() => (sort === 'old' ? [...results].reverse() : results), [results, sort]);
+  const shownRows = ordered.slice((page - 1) * PAGE, page * PAGE);
+  const title = type ? (TYPE_TITLE[type]?.[lang] ?? DOC_TYPES[type][lang]) : (bn ? 'আইন, বিধি, প্রজ্ঞাপন ও ফরম' : 'Laws, rules, notifications and forms');
+  const lede = type
+    ? (TYPE_LEDE[type]?.[lang] ?? (bn ? 'শিরোনাম বা নম্বর দিয়ে খুঁজুন।' : 'Find documents of this type by title or number.'))
+    : (bn ? 'শিরোনাম, তারিখ, নম্বর বা ধরন দিয়ে খুঁজুন। প্রতিটি নথি এনবিআরের সরকারি ফাইলে খোলে।' : 'Find by title, date, number or type. Every document opens the official NBR file.');
+  const art = type && ART_KEY[type] ? ART_KEY[type]! : 'docs';
+  const crumbs = type
+    ? [{ label: bn ? 'আইন, বিধি ও ফরম' : 'Laws, rules & forms', to: `/${lang}/documents` }, { label: title }]
+    : [{ label: bn ? 'আইন, বিধি ও ফরম' : 'Laws, rules & forms' }];
+
   return (
     <>
-      <Crumbs items={[{ label: t('documents', lang) }]} />
+      <Crumbs items={crumbs} />
       <div className="wrap">
-        <header className="page-head">
-          <h1>{type ? DOC_TYPES[type][lang] : (bn ? 'আইন, বিধি, প্রজ্ঞাপন ও ফরম' : 'Laws, rules, notifications and forms')}</h1>
-          <p className="lede">{bn
-            ? 'শিরোনাম, তারিখ, নম্বর বা ধরন দিয়ে খুঁজুন। প্রতিটি নথি এনবিআরের সরকারি ফাইলে খোলে।'
-            : 'Find by title, date, number or type. Every document opens the official NBR file.'}</p>
+        <header className="page-head has-art compact">
+          <div className="ph-text">
+            <h1>{title}</h1>
+            <p className="lede">{lede}</p>
+          </div>
+          <HeroArt k={art} />
         </header>
-        <p className="meta-note"><b>{t('sampleScope', lang)}:</b> {bn
-            ? `${num(DOCUMENTS.length, lang)}টি নথি — ৮ ডিসেম্বর ২০২৬-এ nbr.gov.bd-এর প্রতিটি তালিকার প্রথম পৃষ্ঠা থেকে নেওয়া। বড় আর্কাইভগুলো (যেমন কাস্টমস এসআরও প্রায় ৭২১–৭৬০টি) সম্পূর্ণ দেখতে সংশ্লিষ্ট সরকারি তালিকা খুলুন।`
-            : `${DOCUMENTS.length} documents — the first page of each nbr.gov.bd register, captured 8 Dec 2026. For complete archives (e.g. about 721–760 customs SROs) open the official register.`}</p>
-        <div className="layout-filter">
-          <div>
-            <button type="button" className="btn quiet filter-toggle" aria-expanded={open} aria-controls="doc-filters" onClick={() => setOpen((o) => !o)}>
-              <IconFilter size={18} /> {open ? t('hideFilters', lang) : t('showFilters', lang)}{active.length > 0 && ` (${num(active.length, lang)})`}
-            </button>
-            <form id="doc-filters" className="filters" data-open={open} onSubmit={(e) => e.preventDefault()} aria-label={t('filters', lang)}>
-              <div className="field">
-                <label htmlFor="doc-q">{bn ? 'শিরোনাম বা নম্বর' : 'Title or number'}</label>
-                <input id="doc-q" type="search" defaultValue={params.get('q') ?? ''} key={params.get('q') ?? ''}
-                  onKeyDown={(e) => { if (e.key === 'Enter') set('q', (e.target as HTMLInputElement).value.trim() || null); }}
-                  onBlur={(e) => { if (e.target.value.trim() !== (params.get('q') ?? '')) set('q', e.target.value.trim() || null); }}
-                  placeholder={bn ? 'যেমন: ১৪৭, স্টার্টআপ, IT-11' : 'e.g. 147, startup, IT-11'} />
-                <span className="hint">{bn ? 'বাংলা বা ইংরেজি সংখ্যা দুটোই চলে' : 'Bangla or English digits both work'}</span>
-              </div>
-              <fieldset>
-                <legend>{t('type', lang)}</legend>
-                <label><input type="radio" name="type" checked={!type} onChange={() => set('type', null)} /> {t('all', lang)}</label>
-                {(Object.keys(DOC_TYPES) as DocType[]).map((k) => (
-                  <label key={k}><input type="radio" name="type" checked={type === k} onChange={() => set('type', k)} /> {DOC_TYPES[k][lang]}</label>
-                ))}
-              </fieldset>
-              <fieldset>
-                <legend>{t('wing', lang)}</legend>
-                <label><input type="radio" name="wing" checked={!params.get('wing')} onChange={() => set('wing', null)} /> {t('all', lang)}</label>
-                {(Object.keys(WINGS) as Wing[]).map((k) => (
-                  <label key={k}><input type="radio" name="wing" checked={params.get('wing') === k} onChange={() => set('wing', k)} /> {WINGS[k][lang]}</label>
-                ))}
-              </fieldset>
-              <div className="field">
-                <label htmlFor="doc-year">{t('year', lang)}</label>
-                <select id="doc-year" value={params.get('year') ?? ''} onChange={(e) => set('year', e.target.value || null)}>
-                  <option value="">{t('all', lang)}</option>
-                  {years.map((y) => <option key={y} value={y}>{num(y, lang)}</option>)}
-                </select>
-              </div>
+        <section className="find" aria-labelledby="find-h">
+          <div className="find-top">
+            <h2 id="find-h">{bn ? 'নথি খুঁজুন' : 'Find a document'}</h2>
+            <form className="find-search" role="search" onSubmit={(e) => { e.preventDefault(); set('q', ((e.currentTarget.elements.namedItem('q') as HTMLInputElement).value || '').trim() || null); }}>
+              <span className="find-input">
+                <IconSearch size={20} />
+                <input name="q" type="search" defaultValue={params.get('q') ?? ''} key={params.get('q') ?? ''} aria-label={bn ? 'শিরোনাম বা নথির নম্বর' : 'Title or document number'}
+                  placeholder={bn ? 'শিরোনাম বা নথির নম্বর দিয়ে খুঁজুন' : 'Search by title or document number'} />
+              </span>
+              <button type="submit" className="btn find-btn">{t('search', lang)}</button>
             </form>
           </div>
-          <section aria-labelledby="res-h" aria-live="polite">
+          <div className="find-filters" role="group" aria-label={t('filters', lang)}>
+            <div className="field">
+              <label htmlFor="doc-type">{bn ? 'নথির ধরন' : 'Document type'}</label>
+              <select id="doc-type" value={type ?? ''} onChange={(e) => set('type', e.target.value || null)}>
+                <option value="">{bn ? 'সব ধরন' : 'All types'}</option>
+                {(Object.keys(DOC_TYPES) as DocType[]).map((k) => <option key={k} value={k}>{DOC_TYPES[k][lang]}</option>)}
+              </select>
+              <span className="hint">{bn ? 'বাংলা বা ইংরেজি সংখ্যা দুটোই চলে' : 'Search with Bangla or English digits.'}</span>
+            </div>
+            <div className="field">
+              <label htmlFor="doc-wing">{t('wing', lang)}</label>
+              <select id="doc-wing" value={params.get('wing') ?? ''} onChange={(e) => set('wing', e.target.value || null)}>
+                <option value="">{bn ? 'সব শাখা' : 'All wings'}</option>
+                {(Object.keys(WINGS) as Wing[]).map((k) => <option key={k} value={k}>{WINGS[k][lang]}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="doc-year">{t('year', lang)}</label>
+              <select id="doc-year" value={params.get('year') ?? ''} onChange={(e) => set('year', e.target.value || null)}>
+                <option value="">{bn ? 'সব বছর' : 'All years'}</option>
+                {years.map((y) => <option key={y} value={y}>{num(y, lang)}</option>)}
+              </select>
+            </div>
+            <button type="button" className="find-clear" onClick={() => setParams(new URLSearchParams())}>{bn ? 'ফিল্টার মুছুন' : 'Clear filters'}</button>
+          </div>
+        </section>
+        <section aria-labelledby="res-h" aria-live="polite" className="res">
+          <div className="res-head">
             <h2 id="res-h" className="result-count">{num(results.length, lang)} {t('results', lang)}</h2>
-            {active.length > 0 && (
-              <div className="active-filters">
-                {active.map((k) => (
-                  <button key={k} type="button" className="chip" onClick={() => set(k, null)} aria-label={`${bn ? 'সরান' : 'Remove'}: ${label(k, params.get(k)!)}`}>
-                    {label(k, params.get(k)!)} <span aria-hidden="true">×</span>
-                  </button>
-                ))}
-                <button type="button" className="linkish" onClick={() => setParams(new URLSearchParams())}>{t('clearFilters', lang)}</button>
-              </div>
-            )}
-            {shown.length ? (
-              <ul className="register">{shown.map((d) => <DocRow key={d.id} d={d} />)}</ul>
-            ) : (
-              <NoResults lang={lang} q={params.get('q')} onClear={() => setParams(new URLSearchParams())} />
-            )}
-            <Pager page={Math.min(page, pages)} pages={pages} total={results.length} />
-          </section>
-        </div>
+            {active.map((k) => (
+              <button key={k} type="button" className="chip" onClick={() => set(k, null)} aria-label={`${bn ? 'সরান' : 'Remove'}: ${label(k, params.get(k)!)}`}>
+                {label(k, params.get(k)!)} <span aria-hidden="true">×</span>
+              </button>
+            ))}
+            <span className="res-tools">
+              <Ext href="https://nbr.gov.bd/regulations/sros/vat-sros/eng" showDomain={false}>{bn ? 'সরকারি তালিকা খুলুন' : 'Open official registers'}</Ext>
+              <label className="sort">{bn ? 'সাজান:' : 'Sort:'}
+                {dated ? (
+                  <select value={sort} onChange={(e) => set('sort', e.target.value === 'old' ? 'old' : null)}>
+                    <option value="new">{bn ? 'নতুন আগে' : 'Newest first'}</option>
+                    <option value="old">{bn ? 'পুরোনো আগে' : 'Oldest first'}</option>
+                  </select>
+                ) : <b>{bn ? 'তালিকার ক্রম' : 'Register order'}</b>}
+              </label>
+            </span>
+          </div>
+          {shownRows.length ? (
+            <div className="reg">
+              {type !== 'form' && <div className="reg-head" aria-hidden="true"><span>{bn ? 'তারিখ' : 'Date'}</span><span>{bn ? 'নথির শিরোনাম' : 'Document title'}</span></div>}
+              <ul className="register">{shownRows.map((d) => <DocRow key={d.id} d={d} />)}</ul>
+            </div>
+          ) : (
+            <NoResults lang={lang} q={params.get('q')} onClear={() => setParams(new URLSearchParams())} />
+          )}
+          <Pager page={Math.min(page, pages)} pages={pages} total={results.length} />
+        </section>
       </div>
     </>
   );
@@ -140,7 +172,7 @@ export function NoResults({ lang, q, onClear }: { lang: Lang; q: string | null; 
         <li>{bn ? 'বানান বা সংখ্যা আবার দেখুন; বাংলা ও ইংরেজি দুটোই চেষ্টা করুন (যেমন “মূসক” ও “VAT”)।' : 'Check the spelling or number; try both Bangla and English (e.g. “মূসক” and “VAT”).'}</li>
         <li>{bn ? 'একটি ফিল্টার সরিয়ে দেখুন।' : 'Remove a filter.'} <button type="button" className="linkish" onClick={onClear}>{bn ? 'সব ফিল্টার মুছুন' : 'Clear all filters'}</button></li>
         {q && <li><Link to={`/${lang}/search?q=${encodeURIComponent(q)}`}>{bn ? `পুরো সাইটে “${q}” খুঁজুন` : `Search the whole site for “${q}”`}</Link></li>}
-        <li>{bn ? 'নথিটি পুরোনো হলে সরকারি আর্কাইভে থাকতে পারে:' : 'Older documents may be in the official archive:'} <Ext href="https://nbr.gov.bd/regulations/sros/vat-sros/eng">nbr.gov.bd</Ext></li>
+        <li>{bn ? 'নথিটি পুরোনো হলে সরকারি আর্কাইভে থাকতে পারে:' : 'Older documents may be in the official archive:'} <Ext href="https://nbr.gov.bd/regulations/sros/vat-sros/eng" showDomain={false}>nbr.gov.bd</Ext></li>
       </ul>
     </div>
   );

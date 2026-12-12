@@ -277,7 +277,7 @@ function Footer({ lang }: { lang: Lang }) {
         </div>
         <div className="ft6-base">
           <p><strong>{bn ? 'স্বাধীন রিডিজাইন ধারণা — জাতীয় রাজস্ব বোর্ডের সরকারি ওয়েবসাইট নয়।' : 'Independent redesign concept — not an official website of the National Board of Revenue.'}</strong></p>
-          <p className="ft6-note">{bn ? 'নথির লিংক nbr.gov.bd ও অন্যান্য সরকারি উৎসে যায়। তথ্য সংগ্রহ: ৮ ডিসেম্বর ২০২৬।' : 'Document links go to nbr.gov.bd and other official sources. Content captured 8 Dec 2026.'}</p>
+          <p className="ft6-note">{bn ? 'নথির লিংক nbr.gov.bd ও অন্যান্য সরকারি উৎসে যায়।' : 'Document links go to nbr.gov.bd and other official sources.'}</p>
           <ul className="ft6-legal"><li><Link to={L('route-map')}>{t('routeMap', lang)}</Link></li>
             <li><a href="https://www.facebook.com/nbr.bangladesh" rel="noopener external">Facebook</a></li><li><a href="https://www.youtube.com/@nbr.bangladesh" rel="noopener external">YouTube</a></li></ul>
         </div>

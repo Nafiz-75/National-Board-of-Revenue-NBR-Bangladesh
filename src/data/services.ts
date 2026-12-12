@@ -5,7 +5,7 @@ import type { Category, Portal, Service } from './types';
 const FAQ_IT = { label: 'NBR Income Tax FAQ', url: 'https://nbr.gov.bd/faq/income-tax-faq/eng' };
 const FAQ_VAT = { label: 'NBR VAT FAQ', url: 'https://nbr.gov.bd/faq/vat-faq/eng' };
 const ETAX = { label: 'etaxnbr.gov.bd landing page', url: 'https://etaxnbr.gov.bd/' };
-const HOME = { label: 'nbr.gov.bd main menu (8 Dec 2026)', url: 'https://nbr.gov.bd/' };
+const HOME = { label: 'nbr.gov.bd main menu', url: 'https://nbr.gov.bd/' };
 
 export const CATEGORIES: Category[] = [
   {
