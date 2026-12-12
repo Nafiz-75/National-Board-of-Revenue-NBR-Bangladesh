@@ -1,7 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { CATEGORIES, OFFICES, PORTALS, SERVICES, DOCUMENTS, NOTICES, search, DOC_TYPES, WINGS, NOTICE_KINDS } from '../data';
-import { INFO_GROUPS, INFO_PAGES, infoPage } from '../data/institution';
+import { INFO_GROUPS, INFO_PAGES, infoPage, type InfoLink } from '../data/institution';
+import boxOrg from '../assets/art/box-org.webp';
+import boxGov from '../assets/art/box-gov.webp';
+import boxProg from '../assets/art/box-prog.webp';
 import { ROUTE_MAP } from '../data/routeMap';
 import { HostStatus } from '../components/HostStatus';
 import { HeroArt } from '../components/HeroArt';
@@ -12,9 +15,8 @@ import { DocRow, NoticeRow } from '../components/Rows';
 import { Pager } from '../components/Pager';
 import { num, t, useLang } from '../lib/i18n';
 import { usePageTitle } from '../lib/meta';
-import { IconPhone } from '../components/Icons';
+import { IconArrow, IconPhone } from '../components/Icons';
 import { NotFound } from './NotFound';
-import { Photo } from '../components/Photo';
 import { PHOTOS } from '../data/photos';
 import { IconExternal, IconSearch } from '../components/Icons';
 
@@ -244,38 +246,83 @@ export function Help() {
 }
 
 /* ------------------------------------------------------------------ About */
+const boxArt: Record<string, string> = { structure: boxOrg, charter: boxGov, careers: boxProg };
+const GROUP_ART: Record<string, string> = { about: 'structure', governance: 'charter', programmes: 'careers' };
+const IconChevron = () => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>;
+const PAGE_ART: Record<string, string> = { mandate: 'mandate', leadership: 'leadership', structure: 'structure', media: 'media', careers: 'careers', 'citizen-charter': 'charter', 'right-to-information': 'rti' };
+const GROUP_PAGE_ART: Record<string, string> = { about: 'about', governance: 'charter', programmes: 'careers', staff: 'structure' };
+
 export function AboutIndex() {
   const lang = useLang();
   const bn = lang === 'bn';
   usePageTitle(t('about', lang));
+  const staff = INFO_PAGES.find((p) => p.group === 'staff');
   return (
     <>
       <Crumbs items={[{ label: t('about', lang) }]} />
       <div className="wrap">
-        <header className="page-head with-photo">
-          <div>
+        <header className="page-head has-art compact roomy">
+          <div className="ph-text">
             <h1>{bn ? 'জাতীয় রাজস্ব বোর্ড সম্পর্কে' : 'About the National Board of Revenue'}</h1>
-            <p className="lede">{bn ? 'বাংলাদেশের কর প্রশাসনের শীর্ষ সংস্থা — আয়কর, ভ্যাট ও কাস্টমস।' : 'The apex body of tax administration in Bangladesh — income tax, VAT and customs.'}</p>
+            <p className="lede">{bn ? 'বাংলাদেশের কর প্রশাসনের শীর্ষ সংস্থা — আয়কর, ভ্যাট ও কাস্টমস।' : 'The apex body of tax administration in Bangladesh, covering income tax, VAT and customs.'}</p>
           </div>
-          <Photo id="bhaban" className="square" sizes="(min-width: 900px) 420px, 100vw" />
+          <HeroArt k="about" />
         </header>
-        <div className="directory">
-          {INFO_GROUPS.map((g) => (
-            <section key={g.id} className="dir-group" aria-labelledby={`ig-${g.id}`}>
-              <h2 id={`ig-${g.id}`}>{g.title[lang]}</h2>
-              <p className="small">{g.intro[lang]}</p>
-              <ul className="dir-list">
-                {INFO_PAGES.filter((p) => p.group === g.id).map((p) => <li key={p.slug}><Link to={`/${lang}/about/${p.slug}`}>{p.title[lang]}</Link></li>)}
-                {g.id === 'about' && <li><Link to={`/${lang}/contact`}>{bn ? 'মাঠ অফিস ও যোগাযোগ' : 'Field offices and contact'}</Link></li>}
-                {g.id === 'about' && <li><Link to={`/${lang}/about/policies`}>{bn ? 'গোপনীয়তা ও ব্যবহারের শর্ত' : 'Privacy and terms'}</Link></li>}
+        <ul className="dir-cards about-cards">
+          {INFO_GROUPS.filter((g) => g.id !== 'staff').map((g) => (
+            <li key={g.id} className="dir-card">
+              <div className="dir-card-head">
+                <h2 id={`ig-${g.id}`}>{g.title[lang]}</h2>
+                <img src={boxArt[GROUP_ART[g.id]]} alt="" width="120" height="96" loading="lazy" decoding="async" />
+              </div>
+              <p className="dir-who">{g.intro[lang]}</p>
+              <ul className="dir-links" aria-labelledby={`ig-${g.id}`}>
+                {INFO_PAGES.filter((p) => p.group === g.id).map((p) => <li key={p.slug}><Link to={`/${lang}/about/${p.slug}`}><span>{p.title[lang]}</span><IconArrow size={18} /></Link></li>)}
+                {g.id === 'about' && <li><Link to={`/${lang}/contact`}><span>{bn ? 'মাঠ অফিস ও যোগাযোগ' : 'Field offices and contact'}</span><IconArrow size={18} /></Link></li>}
+                {g.id === 'about' && <li><Link to={`/${lang}/about/policies`}><span>{bn ? 'গোপনীয়তা ও ব্যবহারের শর্ত' : 'Privacy and terms'}</span><IconArrow size={18} /></Link></li>}
               </ul>
-            </section>
+            </li>
           ))}
-        </div>
+        </ul>
+        {staff && (
+          <section className="staff-band" aria-labelledby="staff-h">
+            <h2 id="staff-h">{bn ? 'কর্মকর্তা-কর্মচারীদের প্রশাসনিক আদেশ' : 'Staff administrative orders'}</h2>
+            <p>{bn ? 'বদলি-পদায়ন, অবসর-উত্তর ছুটি ও পাসপোর্ট এনওসি।' : 'Transfers, postings, post-retirement leave and passport NOCs.'}</p>
+            <Link to={`/${lang}/about/${staff.slug}`}><span>{staff.title[lang]}</span><IconArrow size={18} /></Link>
+          </section>
+        )}
       </div>
     </>
   );
 }
+
+function OfficialLink({ l, lang }: { l: InfoLink; lang: 'bn' | 'en' }) {
+  const host = hostOf(l.url);
+  return (
+    <a className="ol" href={l.url} rel="noopener external" data-external="true">
+      <span className="ol-label">{l.label[lang]}</span>
+      <span className="ol-src">{host} <IconExternal size={18} /></span>
+      <span className="visually-hidden"> ({t('opensOn', lang)} {host}, {t('officialSite', lang)})</span>
+    </a>
+  );
+}
+
+const WingIcon = ({ k }: { k: 'it' | 'vat' | 'customs' }) => (
+  <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {k === 'it' && <><path d="M12 8h22l8 8v32H12z" /><path d="M34 8v8h8M18 20h10M18 26h14" /><rect x="26" y="32" width="18" height="18" rx="2" /><path d="M30 37h10M30 42h2M34 42h2M38 42h2M30 46h2M34 46h2M38 46h2" /></>}
+    {k === 'vat' && <><ellipse cx="22" cy="18" rx="14" ry="5.5" /><path d="M8 18v8c0 3 6 5.5 14 5.5s14-2.500 14-5.500v-8M8 26v8c0 3 6 5.500 14 5.500" /><ellipse cx="36" cy="36" rx="12" ry="5" /><path d="M24 36v6c0 2.800 5.400 5 12 5s12-2.200 12-5v-6" /></>}
+    {k === 'customs' && <><path d="M6 38h44l-5 10H12z" /><path d="M14 38V28h26v10M20 28v-6h12v6M26 22v-8M26 14h8l-3 3 3 3h-8" /><path d="M22 33h2M28 33h2M34 33h2" /></>}
+  </svg>
+);
+
+const LAYOUT: Record<string, { groups?: { title: { bn: string; en: string }; idx: number[] }[]; tiles?: number[]; feature?: boolean; table?: boolean; rest?: boolean; social?: number[] }> = {
+  leadership: { groups: [{ title: { bn: 'অর্থমন্ত্রী', en: 'Finance Minister' }, idx: [0, 1] }, { title: { bn: 'এনবিআর চেয়ারম্যান', en: 'NBR Chairman' }, idx: [2, 3] }], rest: true },
+  careers: { groups: [{ title: { bn: 'নিয়োগ', en: 'Recruitment' }, idx: [0] }, { title: { bn: 'প্রশিক্ষণ', en: 'Training' }, idx: [1, 2] }] },
+  structure: { table: true },
+  media: { tiles: [0, 1], rest: true, social: [3, 4] },
+  'citizen-charter': { feature: true },
+  'right-to-information': { tiles: [0, 1], rest: true },
+};
 
 export function InfoView() {
   const lang = useLang();
@@ -285,32 +332,75 @@ export function InfoView() {
   usePageTitle(p ? p.title[lang] : '');
   if (!p) return <NotFound />;
   const g = INFO_GROUPS.find((x) => x.id === p.group)!;
+  const lay = LAYOUT[p.slug] ?? {};
+  const used = new Set<number>([...(lay.groups?.flatMap((x) => x.idx) ?? []), ...(lay.tiles ?? []), ...(lay.social ?? [])]);
+  const restLinks = p.links.map((l, i) => ({ l, i })).filter(({ i }) => !used.has(i) && !(lay.feature && i === 0));
+  const Note = ({ l }: { l: InfoLink }) => (l.note ? <p className="ol-note">{l.note[lang]}</p> : null);
+  const art = PAGE_ART[p.slug] ?? GROUP_PAGE_ART[p.group];
+  const mandate = p.slug === 'mandate';
+  const strip = (b: { bn: string; en: string }) => ({ bn: b.bn.replace(/^[^:]*:\s*/, ''), en: b.en.replace(/^[^:]*:\s*/, '') });
+  const wings: { k: 'it' | 'vat' | 'customs'; t: { bn: string; en: string } }[] = [
+    { k: 'it', t: { bn: 'আয়কর', en: 'Income Tax' } }, { k: 'vat', t: { bn: 'মূল্য সংযোজন কর (ভ্যাট)', en: 'Value Added Tax (VAT)' } }, { k: 'customs', t: { bn: 'কাস্টমস', en: 'Customs' } },
+  ];
   return (
     <>
       <Crumbs items={[{ label: t('about', lang), to: `/${lang}/about` }, { label: p.title[lang] }]} />
       <div className="wrap">
-        <header className="page-head">
-          <p className="kicker">{g.title[lang]}</p>
-          <h1>{p.title[lang]}</h1>
-          <p className="lede">{p.intro[lang]}</p>
+        <header className="page-head has-art compact roomy">
+          <div className="ph-text">
+            {p.group !== 'about' && <p className="ph-kicker">{g.title[lang]}</p>}
+            <h1>{p.title[lang]}</h1>
+            <p className="lede">{p.intro[lang]}</p>
+          </div>
+          <HeroArt k={art} />
         </header>
-        <div className="layout-split">
+        <div className="layout-split info-split">
           <article>
-            {p.body?.map((b, i) => <p key={i}>{b[lang]}</p>)}
-            <h2 className="h-small">{bn ? 'সরকারি পাতা ও নথি' : 'Official pages and documents'}</h2>
-            <ul className="link-list">
-              {p.links.map((l) => (
-                <li key={l.url}>
-                  <Ext href={l.url}>{l.label[lang]}</Ext>
-                  {l.note && <p className="small warn-text">{l.note[lang]}</p>}
-                </li>
-              ))}
-            </ul>
+            {mandate && p.body && (
+              <>
+                <h2 className="info-h">{bn ? 'এনবিআরের তিনটি প্রধান অনুবিভাগ' : 'NBR’s three main wings'}</h2>
+                <ul className="wing-cards">{wings.map((w) => <li key={w.k}><span className="wing-ico"><WingIcon k={w.k} /></span><b>{w.t[lang]}</b></li>)}</ul>
+                <p className="info-p">{bn ? 'আবগারি শুল্ক ও সারচার্জ সংক্রান্ত আইন-বিধিও এনবিআর প্রকাশ করে।' : 'NBR also publishes laws and rules on excise duty and surcharges.'}</p>
+                <dl className="vm"><div><dt>{bn ? 'রূপকল্প' : 'Vision'}</dt><dd>{strip(p.body[1])[lang]}</dd></div><div><dt>{bn ? 'অভিলক্ষ্য' : 'Mission'}</dt><dd>{strip(p.body[2])[lang]}</dd></div></dl>
+                <p className="info-p">{bn ? 'এখানে সেবা ও নথি খুঁজুন। রিটার্ন দাখিল, নিবন্ধন, শুল্কায়ন ও পরিশোধ আলাদা সরকারি সিস্টেমে হয়।' : 'Find services and documents here. Filing, registration, customs declarations and payments happen on separate official systems.'}</p>
+              </>
+            )}
+            {!mandate && p.body?.map((b, i) => <p key={i} className="info-p">{b[lang]}</p>)}
+            <h2 className="info-h">{bn ? 'সরকারি পাতা ও নথি' : 'Official pages and documents'}</h2>
+
+            {lay.feature && p.links[0] && <div className="ol-feature"><OfficialLink l={p.links[0]} lang={lang} /><Note l={p.links[0]} /></div>}
+            {lay.tiles && (
+              <div className="ol-tiles">{lay.tiles.map((i) => <div key={i} className="ol-tile"><OfficialLink l={p.links[i]} lang={lang} /><Note l={p.links[i]} /></div>)}</div>
+            )}
+            {lay.groups && (
+              <div className={`ol-groups${lay.groups.length > 1 && p.slug === 'leadership' ? ' two' : ''}`}>
+                {lay.groups.map((gr) => (
+                  <section key={gr.title.en} className="ol-group">
+                    <h3>{gr.title[lang]}</h3>
+                    <ul>{gr.idx.map((i) => <li key={i}><OfficialLink l={p.links[i]} lang={lang} /><Note l={p.links[i]} /></li>)}</ul>
+                  </section>
+                ))}
+              </div>
+            )}
+            {lay.table ? (
+              <div className="ol-table" role="table" aria-label={bn ? 'সরকারি নথি' : 'Official documents'}>
+                <div className="ol-thead" role="row"><span role="columnheader">{bn ? 'নথি' : 'Document'}</span><span role="columnheader">{bn ? 'সরকারি উৎস' : 'Official source'}</span></div>
+                {p.links.map((l) => <div key={l.url} role="row" className="ol-trow"><OfficialLink l={l} lang={lang} /><Note l={l} /></div>)}
+              </div>
+            ) : restLinks.length > 0 && (
+              <ul className="ol-list">{restLinks.map(({ l }) => <li key={l.url}><OfficialLink l={l} lang={lang} /><Note l={l} /></li>)}</ul>
+            )}
+            {lay.social && (
+              <>
+                <h2 className="info-h sm">{bn ? 'সামাজিক মাধ্যম' : 'Social channels'}</h2>
+                <ul className="ol-social">{lay.social.map((i) => <li key={i}><Ext href={p.links[i].url}>{p.links[i].label[lang]}</Ext></li>)}</ul>
+              </>
+            )}
           </article>
           <aside className="service-side">
-            <section className="side-box">
-              <h2>{bn ? 'এই অংশে আরও' : 'More in this section'}</h2>
-              <ul>{INFO_PAGES.filter((x) => x.group === p.group && x.slug !== p.slug).map((x) => <li key={x.slug}><Link to={`/${lang}/about/${x.slug}`}>{x.title[lang]}</Link></li>)}</ul>
+            <section className="side-card" aria-labelledby="more-h">
+              <h2 id="more-h">{bn ? 'এই অংশে আরও' : 'More in this section'}</h2>
+              <ul>{INFO_PAGES.filter((x) => x.group === p.group && x.slug !== p.slug).map((x) => <li key={x.slug}><Link to={`/${lang}/about/${x.slug}`}><IconChevron /><span>{x.title[lang]}</span></Link></li>)}</ul>
             </section>
           </aside>
         </div>
