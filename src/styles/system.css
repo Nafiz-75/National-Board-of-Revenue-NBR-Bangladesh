@@ -166,7 +166,7 @@ html { scroll-padding-top: 120px; }
 
 /* ---------- Page transition: the disc closes over the old page, then opens ---------- */
 .iris { position: fixed; inset: 0; z-index: 90; background: var(--green-700); pointer-events: none; }
-.iris::after { content: ''; position: absolute; left: 50%; top: 22%; width: 160px; aspect-ratio: 1; border-radius: 50%; background: var(--red-500); transform: translate(-50%, -50%); }
+.iris::after { content: ''; position: absolute; left: 50%; top: 50%; width: clamp(96px, 16vw, 160px); aspect-ratio: 1; border-radius: 50%; background: var(--red-500); transform: translate(-50%, -50%); }
 
 /* ---------- Page heads (every interior screen): the flag's green field with the red disc at the hoist side ---------- */
 .crumbs { position: relative; isolation: isolate; padding-bottom: var(--s-1); }

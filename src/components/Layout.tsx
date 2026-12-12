@@ -231,7 +231,7 @@ export function Layout() {
         </motion.div>
         {!reduce && navigated.current && (
           <motion.div key={`iris-${loc.pathname}`} className="iris" aria-hidden="true"
-            initial={{ clipPath: 'circle(150% at 50% 22%)' }} animate={{ clipPath: 'circle(0% at 50% 22%)' }} transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }} />
+            initial={{ clipPath: 'circle(150% at 50% 50%)' }} animate={{ clipPath: 'circle(0% at 50% 50%)' }} transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }} />
         )}
       </main>
       <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />

@@ -556,3 +556,9 @@ input:not([type='checkbox']):not([type='radio']):not([type='range']) { border-ra
 .o-table table.data { font-size: 1.0625rem; } .o-table table.data thead th { border-bottom: 1px solid var(--card-line); background: var(--tile, #E8F4EE); } .o-table table.data th[scope=row] { font-weight: 500; box-shadow: none; position: static; }
 @media (max-width: 719px) { .o-table table.data, .o-table table.data th, .o-table table.data td { font-size: 1rem !important; } }
 .o-go a { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+/* illustrations are shown in full: no edge fade */
+.ph-art img, .ph-art-income-tax img { -webkit-mask-image: none !important; mask-image: none !important; }
+.page-head.has-art.compact.roomy { min-height: clamp(260px, 18vw, 310px); padding-top: var(--s-4); padding-bottom: var(--s-7); }
+.find-btn { white-space: nowrap; }
+@media (max-width: 599px) { .find-search { flex-wrap: wrap; gap: 12px; } .find-search .find-input { flex: 1 1 100%; } .find-btn { width: 100%; } }
+@media (max-width: 899px) { .page-head.has-art.compact .ph-text, .page-head.has-art.compact.roomy .ph-text { max-width: none; } .page-head.has-art.compact.roomy { min-height: 0; } .dir-count { white-space: nowrap; } .dir-head h2 { gap: 12px; flex-wrap: nowrap; } }

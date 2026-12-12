@@ -83,7 +83,7 @@ export function Documents() {
     <>
       <Crumbs items={crumbs} />
       <div className="wrap">
-        <header className="page-head has-art compact">
+        <header className="page-head has-art compact roomy">
           <div className="ph-text">
             <h1>{title}</h1>
             <p className="lede">{lede}</p>
