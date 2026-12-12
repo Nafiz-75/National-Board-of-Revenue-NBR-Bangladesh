@@ -67,7 +67,6 @@ export function Layout() {
   const navRef = useRef<HTMLElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const lastPath = useRef(loc.pathname);
-  const other: Lang = lang === 'bn' ? 'en' : 'bn';
   const reduce = useReducedMotion();
   const nav = useNav(lang);
   const bn = lang === 'bn';
@@ -125,7 +124,6 @@ export function Layout() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick); };
   }, [menuOpen, openDrop]);
 
-  const switchHref = switchLangPath(loc.pathname, loc.search, other);
   const seg = loc.pathname.split('/')[2] ?? '';
   const path = loc.pathname.replace(/^\/(bn|en)\/?/, '');
   const isCurrent = (n: NavItem) => {
@@ -133,27 +131,25 @@ export function Layout() {
     const target = n.to.replace(/^\/(bn|en)\//, '');
     return path === target || (n.id === 'epay' && path.startsWith('services/payments'));
   };
-  const langLink = (cls: string) => (
-    <Link to={switchHref} className={cls} lang={other} hrefLang={other} aria-label={t('switchToLabel', lang)}>
-      <b>{t('switchTo', lang)}</b>
-    </Link>
+  const hrefFor = (l: Lang) => (l === lang ? loc.pathname + loc.search : switchLangPath(loc.pathname, loc.search, l));
+  const langToggle = (
+    <div className="lang-toggle" role="group" aria-label={t('switchToLabel', lang)} data-figma="Language toggle">
+      {(['bn', 'en'] as Lang[]).map((l) => {
+        const on = l === lang;
+        return (
+          <Link key={l} to={hrefFor(l)} lang={l} hrefLang={l} className={on ? 'on' : undefined} aria-current={on ? 'true' : undefined}
+            >
+            {on && <motion.span layoutId="lang-thumb" className="lang-thumb" aria-hidden="true" transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 460, damping: 36 }} />}
+            <span aria-hidden="true">{l === 'bn' ? 'বাংলা' : 'EN'}</span><span className="visually-hidden">{l === 'bn' ? 'বাংলা' : 'English'}</span>
+          </Link>
+        );
+      })}
+    </div>
   );
 
   return (
     <>
       <a className="skip-link" href="#main">{t('skip', lang)}</a>
-      <div className="topbar" role="note" data-fc="Top bar">
-        <div className="wrap topbar-inner">
-          <p className="topbar-note"><strong>{bn ? 'ধারণা' : 'Concept'}</strong><span aria-hidden="true" className="topbar-sep">|</span><span>{t('conceptBar', lang)}</span></p>
-          <div className="topbar-links">
-            <Link to={`/${lang}/about-this-concept`}>{t('aboutConcept', lang)}</Link>
-            <span aria-hidden="true" className="topbar-sep">|</span>
-            <Link to={`/${lang}/help`}>{bn ? 'সাহায্য ও সহায়তা' : 'Help & Support'}</Link>
-            <span aria-hidden="true" className="topbar-sep hide-mobile">|</span>
-            {langLink('topbar-lang')}
-          </div>
-        </div>
-      </div>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} data-fc="Site header">
         <motion.div className="scroll-progress" aria-hidden="true" style={{ scaleX: progress }} />
         <div className="wrap bar">
@@ -169,7 +165,7 @@ export function Layout() {
               onClick={() => setPaletteOpen(true)}>
               <IconSearch /> <span className="search-toggle-label">{t('search', lang)}</span> <kbd aria-hidden="true">Ctrl K</kbd>
             </button>
-            {langLink('lang-switch')}
+            {langToggle}
             <button ref={menuBtn} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu"
               onClick={() => setMenuOpen((o) => !o)}>
               {menuOpen ? <IconClose /> : <IconMenu />} <span>{menuOpen ? t('close', lang) : t('menu', lang)}</span>

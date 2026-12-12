@@ -4,6 +4,7 @@ import { CATEGORIES, OFFICES, PORTALS, SERVICES, DOCUMENTS, NOTICES, search, DOC
 import { INFO_GROUPS, INFO_PAGES, infoPage } from '../data/institution';
 import { ROUTE_MAP } from '../data/routeMap';
 import { HostStatus } from '../components/HostStatus';
+import { HeroArt } from '../components/HeroArt';
 import { Crumbs } from '../components/Crumbs';
 import { Ext, hostOf } from '../components/Ext';
 import { SearchForm } from '../components/SearchForm';
@@ -15,7 +16,7 @@ import { IconPhone } from '../components/Icons';
 import { NotFound } from './NotFound';
 import { Photo } from '../components/Photo';
 import { PHOTOS } from '../data/photos';
-import { IconExternal } from '../components/Icons';
+import { IconExternal, IconSearch } from '../components/Icons';
 
 
 /* ------------------------------------------------------------------ Online systems */
@@ -27,38 +28,54 @@ export function Portals() {
     { id: 'income-tax', title: WINGS['income-tax'][lang] }, { id: 'vat', title: WINGS.vat[lang] },
     { id: 'customs', title: WINGS.customs[lang] }, { id: 'general', title: bn ? 'পরিশোধ, অভিযোগ ও অন্যান্য' : 'Payment, complaints and other' },
   ];
+  const tabs = [{ id: 'all', title: bn ? 'সব সিস্টেম' : 'All systems' }, ...groups];
+  const [tab, setTab] = useState('all');
+  const [pq, setPq] = useState('');
+  const rows = PORTALS.filter((p) => (tab === 'all' || p.wing === tab)
+    && (!pq || `${p.name.bn ?? ''} ${p.name.en ?? ''} ${p.url}`.toLowerCase().includes(pq.toLowerCase())));
   return (
     <>
       <Crumbs items={[{ label: t('portals', lang) }]} />
       <div className="wrap">
-        <header className="page-head">
-          <h1>{bn ? 'সরকারি অনলাইন সিস্টেম' : 'Official online systems'}</h1>
-          <p className="lede">{bn
-            ? 'এনবিআরের লেনদেন এই আলাদা সাইটগুলোতে হয়। ঠিকানা মিলিয়ে নিন — এর বাইরে কোনো সাইটে পাসওয়ার্ড বা টাকা দেবেন না।'
-            : 'NBR transactions happen on these separate sites. Check the address — do not give passwords or money to any site not listed here.'}</p>
+        <header className="page-head has-art">
+          <div className="ph-text">
+            <h1>{bn ? 'সরকারি অনলাইন সিস্টেম' : 'Official online systems'}</h1>
+            <p className="lede">{bn ? 'এনবিআরের লেনদেন এই আলাদা সাইটগুলোতে হয়।' : 'NBR transactions happen on these separate sites.'}</p>
+          </div>
+          <HeroArt k="portals" />
         </header>
-        {groups.map((g) => (
-          <section key={g.id} className="section" aria-labelledby={`pg-${g.id}`}>
-            <div className="section-head"><h2 id={`pg-${g.id}`}>{g.title}</h2></div>
-            <div className="table-scroll" tabIndex={0} role="region" aria-labelledby={`pg-${g.id}`}>
-              <table className="data">
-                <thead><tr><th scope="col">{bn ? 'সিস্টেম' : 'System'}</th><th scope="col">{bn ? 'যা করা যায়' : 'What you can do'}</th><th scope="col">{bn ? 'ঠিকানা' : 'Address'}</th><th scope="col">{bn ? '৮ ডিসে. পরীক্ষা' : 'Checked 8 Dec'}</th></tr></thead>
-                <tbody>
-                  {PORTALS.filter((p) => p.wing === g.id).map((p) => {
-                    return (
-                      <tr key={p.id} id={p.id}>
-                        <th scope="row">{p.name[lang] ?? p.name.bn}</th>
-                        <td>{p.does[lang] ?? p.does.bn}</td>
-                        <td><Ext href={p.url}>{bn ? 'খুলুন' : 'Open'}</Ext></td>
-                        <td><HostStatus url={p.url} lang={lang} /></td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        ))}
+        <p className="addr-check"><strong>{bn ? 'পাসওয়ার্ড দেওয়া বা টাকা পাঠানোর আগে ঠিকানা মিলিয়ে নিন।' : 'Check the address before entering passwords or making payments.'}</strong></p>
+        <section className="section portal-find" aria-labelledby="pf-h">
+          <div className="pf-head">
+            <h2 id="pf-h">{bn ? 'একটি অনলাইন সিস্টেম খুঁজুন' : 'Find an online system'}</h2>
+            <label className="pf-search">
+              <span className="visually-hidden">{bn ? 'নাম বা ওয়েব ঠিকানা দিয়ে খুঁজুন' : 'Search by name or web address'}</span>
+              <IconSearch size={20} />
+              <input type="search" value={pq} onChange={(e) => setPq(e.target.value)} placeholder={bn ? 'নাম বা ওয়েব ঠিকানা দিয়ে খুঁজুন' : 'Search by name or web address'} />
+            </label>
+          </div>
+          <div className="pf-tabs" role="tablist" aria-label={bn ? 'ধরন' : 'Type'}>
+            {tabs.map((g) => (
+              <button key={g.id} type="button" role="tab" aria-selected={tab === g.id} className={tab === g.id ? 'on' : undefined} onClick={() => setTab(g.id)}>{g.title}</button>
+            ))}
+          </div>
+          <div className="table-scroll pf-panel" tabIndex={0} role="region" aria-labelledby="pf-h">
+            <table className="data pf-table">
+              <thead><tr><th scope="col">{bn ? 'সিস্টেম' : 'System'}</th><th scope="col">{bn ? 'যা করা যায়' : 'What you can do'}</th><th scope="col">{bn ? 'ঠিকানা' : 'Address'}</th><th scope="col"><span className="visually-hidden">{bn ? 'খুলুন' : 'Open'}</span></th></tr></thead>
+              <tbody>
+                {rows.map((p) => (
+                  <tr key={p.id} id={p.id}>
+                    <th scope="row">{p.name[lang] ?? p.name.bn}</th>
+                    <td>{p.does[lang] ?? p.does.bn}</td>
+                    <td><span className="domain pf-domain">{hostOf(p.url)}</span> <HostStatus url={p.url} lang={lang} compact /></td>
+                    <td className="pf-open"><Ext href={p.url} showDomain={false} className="btn outline pf-btn">{bn ? 'খুলুন' : 'Open'}</Ext></td>
+                  </tr>
+                ))}
+                {!rows.length && <tr><td colSpan={4}>{bn ? 'কিছু পাওয়া যায়নি।' : 'No systems match.'}</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </section>
         <p className="meta-note">{bn
           ? '“৮ ডিসে. পরীক্ষা” মানে ৮ ডিসেম্বর ২০২৬-এ স্বয়ংক্রিয়ভাবে ঠিকানাটি খোলার চেষ্টা (ব্যর্থ হলে আরেকবার)। “সনদ-শৃঙ্খল অসম্পূর্ণ” মানে সাইটটি খোলে, তবে সার্ভার পূর্ণ নিরাপত্তা সনদ পাঠায় না; সাধারণ ব্রাউজার সাধারণত তা নিজে পূরণ করে। “সাড়া দেয়নি” মানে পরীক্ষার স্থান থেকে সে সময়ে সংযোগ হয়নি — সেবাটি বন্ধ, তা নয়।'
           : '“Checked 8 Dec” means an automated attempt to open the address on 8 Dec 2026 (retried once on failure). “Incomplete certificate chain” means the site loads but the server does not send its full certificate chain; ordinary browsers usually complete it themselves. “No response” means no connection from the test location at that moment — not that the service is closed.'}</p>
@@ -196,7 +213,7 @@ export function Help() {
             </ul>
           </section>
         </div>
-        <div className="callout caution"><p>{bn
+        <div className="fraud-note"><p>{bn
           ? 'সতর্কতা: এনবিআর প্রতারণা নিয়ে প্রেস বিজ্ঞপ্তি দিয়েছে। কেউ ফোনে বা মেসেজে পাসওয়ার্ড, ওটিপি বা টাকা চাইলে দেবেন না। শুধু সরকারি অনলাইন সিস্টেমের তালিকার ঠিকানা ব্যবহার করুন।'
           : 'Warning: NBR has issued press releases about fraud. Never give a password, OTP or money to someone who asks by phone or message. Use only the addresses in the official online systems list.'}</p>
           <p><Link to={`/${lang}/notices?q=Fraud`}>{bn ? 'প্রতারণা বিষয়ক বিজ্ঞপ্তি' : 'Fraud alert notices'}</Link> · <Link to={`/${lang}/portals`}>{bn ? 'সরকারি অনলাইন সিস্টেম' : 'Official online systems'}</Link></p>
@@ -269,7 +286,6 @@ export function InfoView() {
                 </li>
               ))}
             </ul>
-            {p.status && <div className={`callout ${p.status.tone === 'caution' ? 'caution' : ''}`}><p>{p.status.text[lang]}</p></div>}
           </article>
           <aside className="service-side">
             <section className="side-box">

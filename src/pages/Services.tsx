@@ -8,10 +8,9 @@ import { Ext, HandoffButton, hostOf } from '../components/Ext';
 import { num, t, useLang } from '../lib/i18n';
 import { usePageTitle } from '../lib/meta';
 import { NotFound } from './NotFound';
-import { IconCheck, IconPhone } from '../components/Icons';
+import { IconArrow, IconCheck, IconPhone } from '../components/Icons';
 import { hostCheck } from '../components/HostStatus';
-import { Photo } from '../components/Photo';
-import { CATEGORY_PHOTO } from '../data/photos';
+import { HeroArt } from '../components/HeroArt';
 
 export function ServicesIndex() {
   const lang = useLang();
@@ -57,30 +56,35 @@ export function CategoryPage() {
     <>
       <Crumbs items={[{ label: t('services', lang), to: `/${lang}/services` }, { label: c.title[lang] }]} />
       <div className="wrap">
-        <header className={`page-head${CATEGORY_PHOTO[c.slug] ? ' with-photo' : ''}`}>
-          <div>
+        <header className="page-head has-art">
+          <div className="ph-text">
             <h1>{c.title[lang]}</h1>
             <p className="lede">{c.intro[lang]}</p>
           </div>
-          {CATEGORY_PHOTO[c.slug] && <Photo id={CATEGORY_PHOTO[c.slug]!} sizes="(min-width: 900px) 420px, 100vw" priority />}
+          <HeroArt k={c.slug} />
         </header>
-        <ul className="service-list">
-          {list.map((s) => {
-            const p = portal(s.portalId);
-            return (
-              <li key={s.slug}>
-                <h2><Link to={`/${lang}/services/${c.slug}/${s.slug}`}>{s.title[lang] ?? s.title.bn}</Link></h2>
-                <p>{s.summary[lang] ?? s.summary.bn}</p>
-                {p && <p className="small">{bn ? 'যেখানে করবেন:' : 'Where you do it:'} <span className="domain">{hostOf(p.url)}</span></p>}
-              </li>
-            );
-          })}
-        </ul>
+        <section className="svc-section" aria-labelledby="svc-h">
+          <h2 id="svc-h">{bn ? `${c.title.bn} সংক্রান্ত সেবা` : `${c.title.en} services`}</h2>
+          <ul className="svc-cards">
+            {list.map((s, n) => {
+              const p = portal(s.portalId);
+              return (
+                <li key={s.slug} className="svc-card">
+                  <h3><Link to={`/${lang}/services/${c.slug}/${s.slug}`}>{s.title[lang] ?? s.title.bn}</Link></h3>
+                  <p>{s.summary[lang] ?? s.summary.bn}</p>
+                  {p && <p className="svc-where">{bn ? 'যেখানে করবেন:' : 'Where you do it:'} <span className="domain">{hostOf(p.url)}</span></p>}
+                  <Link className={`btn svc-btn${n === 0 ? ' red' : ' outline'}`} to={`/${lang}/services/${c.slug}/${s.slug}`}>
+                    {bn ? 'গাইড দেখুন' : 'View guide'} <IconArrow size={16} />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       </div>
     </>
   );
 }
-
 const VER_TEXT = {
   'official-faq': { bn: 'এনবিআরের প্রশ্নোত্তর (এফএকিউ) পাতা থেকে যাচাই করা', en: 'Checked against NBR’s FAQ pages' },
   'official-portal': { bn: 'সরকারি পোর্টালের নিজস্ব পাতা থেকে যাচাই করা', en: 'Checked against the official portal’s own page' },
@@ -126,10 +130,13 @@ export function ServicePage() {
     <>
       <Crumbs items={[{ label: t('services', lang), to: `/${lang}/services` }, { label: c.title[lang], to: `/${lang}/services/${c.slug}` }, { label: L(s.title) }]} />
       <div className="wrap">
-        <header className="page-head service-head">
-          <p className="kicker">{c.title[lang]}</p>
-          <h1>{L(s.title)}</h1>
-          <p className="lede">{L(s.summary)}</p>
+        <header className="page-head service-head has-art">
+          <div className="ph-text">
+            <p className="kicker">{c.title[lang]}</p>
+            <h1>{L(s.title)}</h1>
+            <p className="lede">{L(s.summary)}</p>
+          </div>
+          <HeroArt k={c.slug} />
         </header>
         <div className="layout-split">
           <article className="service-main">
@@ -176,11 +183,8 @@ export function ServicePage() {
                 </ol>
               </section>
             )}
-            {s.notes?.map((n, i) => (
-              <div key={i} className={`callout ${n.tone === 'caution' ? 'caution' : ''}`}><p>{L(n.text)}</p></div>
-            ))}
             {!s.before && p && (
-              <div className="callout"><p>{bn
+              <div className="plain-note"><p>{bn
                 ? 'কী কী কাগজ বা তথ্য লাগবে, তা এনবিআরের ওয়েবসাইটে আমরা খুঁজে পাইনি। পোর্টালে দেখুন অথবা নিচের হেল্পলাইনে ফোন করুন।'
                 : 'We could not find on NBR’s website which documents or details you need. Check on the portal, or call the helpline below.'}</p></div>
             )}

@@ -331,7 +331,7 @@ All text pairs were checked at 4.5:1 or better by axe on every template; large d
 1920 px is the design reference, with a 1680 px content column and gutters up to 56 px. Below 1100 px the hero stacks with the illustration below the search, and cards fall to one column. The scale is a 4 px base (4, 8, 12, 16, 20, 24, 32, 40, 48, 64).
 
 ### 10.5 Components
-- **Navigation:** concept bar, sticky header that condenses on scroll, nav with a gliding highlight, mobile menu, breadcrumbs, command palette.
+- **Navigation:** sticky header with a Bangla/English toggle that condenses on scroll, nav with a gliding highlight, mobile menu, breadcrumbs, command palette.
 - **Home:** illustrated hero with search, “Popular” chips and the 333 helpline; a “Latest notices” band (three newest public notices); the “Find your task” finder, with six audience tabs and an illustration on every task; a band of eight official portals with their domains; “Browse by subject”, a raised feature card that changes as a subject is chosen, beside a list of subject cards; a “Latest notices” panel with a dated timeline, a help-by-phone card and a site-at-a-glance strip; and an e-Return banner.
 - **Content:** register row (date, title, meta, file button), document “memo” header, service checklist, numbered steps, callouts for caution, urgent and external.
 - **Search and filters:** search form, filter panel whose state lives in the URL (shareable; Back works).

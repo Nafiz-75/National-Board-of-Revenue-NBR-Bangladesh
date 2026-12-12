@@ -147,7 +147,6 @@ export function NoticePage() {
             <a className="btn" href={n.file} rel="noopener"><IconDoc size={18} /> {t('openDoc', lang)} ({fileExt(n.file)})</a>
             <Link className="btn quiet" to={`/${lang}/notices?kind=${n.kind}`}>{bn ? 'একই ধরনের বিজ্ঞপ্তি' : 'More of this type'}</Link>
           </div>
-          {isStaffNotice(n) && <div className="callout"><p>{bn ? 'এটি কর্মী প্রশাসন সংক্রান্ত আদেশ।' : 'This is a staff administration order.'}</p></div>}
           <h2 className="h-small">{bn ? 'যে সরকারি পাতায় পাওয়া গেছে' : 'Listed on these official pages'}</h2>
           <ul>{n.sources.map((s) => <li key={s}><Ext href={s}>{s.replace('https://nbr.gov.bd/', '') || 'nbr.gov.bd'}</Ext></li>)}</ul>
         </article>

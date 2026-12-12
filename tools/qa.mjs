@@ -11,7 +11,7 @@ const app = JSON.parse(fs.readFileSync('research/extracted/app-data.json', 'utf8
 const docs = JSON.parse(fs.readFileSync('src/data/documents.json', 'utf8'));
 const notices = JSON.parse(fs.readFileSync('src/data/notices.json', 'utf8'));
 const pages = JSON.parse(fs.readFileSync('research/live-capture/2026-12-08/pages.json', 'utf8'));
-const WIDTHS = [360, 390, 768, 1024, 1440, 1920];
+const WIDTHS = process.env.QA_WIDTHS ? process.env.QA_WIDTHS.split(',').map(Number) : [360, 390, 768, 1024, 1440, 1920];
 const only = process.argv[2]; // optional: run one section
 const run = (name) => !only || only === name;
 

@@ -66,11 +66,9 @@ export function Documents() {
             ? 'শিরোনাম, তারিখ, নম্বর বা ধরন দিয়ে খুঁজুন। প্রতিটি নথি এনবিআরের সরকারি ফাইলে খোলে।'
             : 'Find by title, date, number or type. Every document opens the official NBR file.'}</p>
         </header>
-        <div className="callout scope">
-          <p><b>{t('sampleScope', lang)}:</b> {bn
+        <p className="meta-note"><b>{t('sampleScope', lang)}:</b> {bn
             ? `${num(DOCUMENTS.length, lang)}টি নথি — ৮ ডিসেম্বর ২০২৬-এ nbr.gov.bd-এর প্রতিটি তালিকার প্রথম পৃষ্ঠা থেকে নেওয়া। বড় আর্কাইভগুলো (যেমন কাস্টমস এসআরও প্রায় ৭২১–৭৬০টি) সম্পূর্ণ দেখতে সংশ্লিষ্ট সরকারি তালিকা খুলুন।`
             : `${DOCUMENTS.length} documents — the first page of each nbr.gov.bd register, captured 8 Dec 2026. For complete archives (e.g. about 721–760 customs SROs) open the official register.`}</p>
-        </div>
         <div className="layout-filter">
           <div>
             <button type="button" className="btn quiet filter-toggle" aria-expanded={open} aria-controls="doc-filters" onClick={() => setOpen((o) => !o)}>
@@ -183,11 +181,6 @@ export function DocumentPage() {
           <div className="doc-actions">
             <a className="btn" href={d.file} rel="noopener"><IconDoc size={18} /> {t('openDoc', lang)} ({ext})</a>
             <Link className="btn quiet" to={`/${lang}/documents?type=${d.type}&wing=${d.wing}`}>{bn ? 'একই ধরনের আরও নথি' : 'More like this'}</Link>
-          </div>
-          <div className="callout caution small-callout">
-            <p>{bn
-              ? 'ফাইলটি nbr.gov.bd থেকে খোলে। ফাইল না খুললে বা সরানো হলে নিচের সরকারি তালিকা পাতায় দেখুন। আইনগত ব্যবহারের আগে সর্বশেষ সংশোধনী যাচাই করুন।'
-              : 'The file opens from nbr.gov.bd. If it does not open or has moved, check the official list page below. Check for later amendments before relying on it.'}</p>
           </div>
           <h2 className="h-small">{bn ? 'যে সরকারি তালিকায় পাওয়া গেছে' : 'Listed on these official pages'}</h2>
           <ul>{d.sources.map((s) => <li key={s}><Ext href={s}>{s.replace('https://nbr.gov.bd/', '')}</Ext></li>)}</ul>

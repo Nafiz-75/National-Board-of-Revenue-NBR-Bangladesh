@@ -10,7 +10,7 @@ import { CountUp, Reveal } from '../components/Motion';
 import { Intents } from '../components/Intents';
 import { PortalBand } from '../components/Marquee';
 import { Subjects } from '../components/Subjects';
-import { PhoneArt } from '../components/Art';
+import phone from '../assets/art/phone.webp';
 import heroArt from '../assets/art/hero-1962.webp';
 import heroArtSm from '../assets/art/hero-1200.webp';
 import weave from '../assets/art/weave.webp';
@@ -133,7 +133,7 @@ export function Home() {
           </Reveal>
           <aside className="news6-side" aria-label={bn ? 'সাহায্য ও নথি' : 'Help and documents'}>
             <Reveal as="section" className="news6-help" delay={0.06} labelledBy="help-h">
-              <PhoneArt className="news6-phone" />
+              <img className="news6-phone" src={phone} width="640" height="438" alt="" loading="lazy" decoding="async" />
               <h2 id="help-h">{bn ? 'ফোনে সাহায্য' : 'Help by phone'}</h2>
               <p className="side-label">{bn ? 'আয়কর তথ্য ও সেবা' : 'Income tax information'}</p>
               <p className="big-number"><IconPhone size={30} /><a href="tel:333">{num(333, lang)}</a></p>

@@ -27,7 +27,13 @@
    },
    {
     "tag": "A",
-    "text": "Switch to English",
+    "text": "বাংলাবাংলা",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ENEnglish",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -180,12 +186,6 @@
     "text": "অ্যাসাইকুডা ওয়ার্ল্ডcustoms.gov.bd (সরকারি সাইট, ",
     "visibleFocus": true,
     "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "বাংলাদেশ সিঙ্গেল উইন্ডোbswnbr.gov.bd (সরকারি সাইট,",
-    "visibleFocus": true,
-    "onScreen": true
    }
   ],
   "allVisible": true,
@@ -213,24 +213,6 @@
    },
    {
     "tag": "A",
-    "text": "এই প্রকল্প সম্পর্কে",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "সাহায্য ও সহায়তা",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
-    "text": "Switch to English",
-    "visibleFocus": true,
-    "onScreen": true
-   },
-   {
-    "tag": "A",
     "text": "জাতীয় রাজস্ব বোর্ডবাংলাদেশ · আয়কর, ভ্যাট ও কাস্ট",
     "visibleFocus": true,
     "onScreen": true
@@ -238,6 +220,18 @@
    {
     "tag": "BUTTON",
     "text": "খুঁজুন Ctrl K",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "বাংলাবাংলা",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ENEnglish",
     "visibleFocus": true,
     "onScreen": true
    },
@@ -382,6 +376,12 @@
    {
     "tag": "A",
     "text": "কর পরিশোধএ-চালান ও ই-পেমেন্ট",
+    "visibleFocus": true,
+    "onScreen": true
+   },
+   {
+    "tag": "A",
+    "text": "ব্যাগেজ রুলসবিদেশ থেকে কী আনা যায়",
     "visibleFocus": true,
     "onScreen": true
    }
