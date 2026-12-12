@@ -581,3 +581,14 @@ input:not([type='checkbox']):not([type='radio']):not([type='range']) { border-ra
 .ph-art-income-tax img { -webkit-mask-composite: initial; mask-composite: initial; }
 @media (min-width: 900px) { .page-head.has-art .ph-text { max-width: min(46%, 640px); } .page-head.has-art.compact .ph-text { max-width: min(52%, 740px); } }
 .wrap > .page-head:not(.has-art):not(.with-photo) { padding-top: var(--s-6); padding-bottom: clamp(48px, 4.6vw, 72px); min-height: clamp(190px, 14vw, 230px); }
+
+/* v10: never crop a cut-out illustration; only the opaque income-tax scene is cropped (with a soft edge) */
+@media (min-width: 900px) {
+  .ph-art img { object-fit: contain; object-position: right bottom; }
+  .ph-art-income-tax img { object-fit: cover; }
+}
+@media (min-width: 900px) {
+  .ph-art img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%) !important; mask-image: linear-gradient(90deg, transparent 0, #000 7%) !important; }
+  .ph-art-income-tax img, .ph-art-vat img, .ph-art-help img, .ph-art-payments img { -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.6) 5%, #000 14%) !important; mask-image: linear-gradient(90deg, transparent 0, rgba(0,0,0,.6) 5%, #000 14%) !important; }
+  .page-head.has-art.compact .ph-text { max-width: min(46%, 660px); }
+}
