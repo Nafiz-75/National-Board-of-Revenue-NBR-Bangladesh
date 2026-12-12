@@ -684,3 +684,7 @@ input:not([type='checkbox']):not([type='radio']):not([type='range']) { border-ra
   .ph-art-rti img, .ph-art-media img, .ph-art-leadership img, .ph-art-careers img { height: 82%; max-width: min(48vw, 800px); }
   .ph-art-rti img { height: 78%; }
 }
+/* v13: pill label vertically centred */
+.intent-tabs { align-items: center; }
+.intent-tab { display: inline-flex; align-items: center; justify-content: center; height: 48px; min-height: 48px; padding-top: 0; padding-bottom: 0; line-height: 1.2; }
+.intent-tab > span { display: block; }
