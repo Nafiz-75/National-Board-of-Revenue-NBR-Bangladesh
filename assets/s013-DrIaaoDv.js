@@ -1,0 +1,1 @@
+var e=`013`,t=`none`,n=[{type:`h`,t:`Honorable Minister's Profile`}],r={id:`013`,empty:t,blocks:n};export{n as blocks,r as default,t as empty,e as id};

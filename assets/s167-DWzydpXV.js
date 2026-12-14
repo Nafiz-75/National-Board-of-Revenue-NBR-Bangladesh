@@ -1,0 +1,1 @@
+var e=`167`,t=null,n=[{type:`links`,items:[{t:`PMIS`,h:`http://103.48.17.204/pmis/`}]}],r={id:`167`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

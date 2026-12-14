@@ -1,0 +1,1 @@
+var e=`014`,t=`none`,n=[],r={id:`014`,empty:t,blocks:n};export{n as blocks,r as default,t as empty,e as id};

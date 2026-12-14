@@ -1,0 +1,1 @@
+var e=`003`,t=null,n=[{type:`groups`,compact:!0,groups:[]}],r={id:`003`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

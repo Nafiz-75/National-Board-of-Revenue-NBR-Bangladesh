@@ -1,0 +1,1 @@
+var e=`011`,t=null,n=[{type:`rows`,rows:[{t:`জাতীয় রাজস্ব বোর্ডের সদস্যগণের কার্যবন্ঠন`,h:`https://nbr.gov.bd/uploads/work_distribution/NBR_20240529_0001.pdf`,d:`2024-05-29`}]}],r={id:`011`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

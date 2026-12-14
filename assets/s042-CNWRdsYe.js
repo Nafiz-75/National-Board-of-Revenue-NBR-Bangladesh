@@ -1,0 +1,1 @@
+var e=`042`,t=`none`,n=[{type:`h`,t:`Benefits of online VAT`}],r={id:`042`,empty:t,blocks:n};export{n as blocks,r as default,t as empty,e as id};

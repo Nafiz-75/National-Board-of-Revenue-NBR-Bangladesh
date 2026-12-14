@@ -1,0 +1,1 @@
+var e=`045`,t=`soon`,n=[{type:`h`,t:`Coming Soon`}],r={id:`045`,empty:t,blocks:n};export{n as blocks,r as default,t as empty,e as id};

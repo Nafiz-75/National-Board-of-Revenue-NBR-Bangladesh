@@ -1,0 +1,1 @@
+var e=`119`,t=null,n=[{type:`rows`,rows:[{t:`Focal Point Officer and Alternative Officer on Service Commitment`,h:`https://nbr.gov.bd/uploads/fpomc/NBR_20260601_0001.pdf`,d:`2026-06-01`}]}],r={id:`119`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

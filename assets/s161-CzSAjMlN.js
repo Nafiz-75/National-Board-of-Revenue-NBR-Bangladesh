@@ -1,0 +1,1 @@
+var e=`161`,t=null,n=[{type:`h`,t:`Customs Modernization and Infrastructure Development Project`},{type:`p`,t:`Total Procurement Plan`},{type:`p`,t:`Annual Plan`},{type:`p`,t:`Tender Notice`}],r={id:`161`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

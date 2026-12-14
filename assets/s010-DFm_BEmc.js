@@ -1,0 +1,2 @@
+var e=`010`,t=null,n=[{type:`p`,t:`Vision
+Establishing people-friendly, creative, technology-rich sustainable revenue administration.`},{type:`p`,t:`Mission`},{type:`p`,t:`To contribute to national development through participatory national budget formulation, development of skilled human resources through best practices and training and expansion of information technology.`}],r={id:`010`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

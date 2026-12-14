@@ -1,0 +1,1 @@
+var e=`006`,t=null,n=[{type:`links`,items:[{t:`To know about old mail recovery process please read the following document. Documentation`,h:`https://nbr.gov.bd/uploads/nbr_webmail_recovery.pdf`},{t:`Old web-mail`,h:`http://192.254.232.149/webmail`}]}],r={id:`006`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

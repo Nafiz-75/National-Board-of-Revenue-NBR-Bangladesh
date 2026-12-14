@@ -1,0 +1,1 @@
+var e=`038`,t=null,n=[{type:`links`,items:[{t:`VAT Strategic Statement 2013-2018`,h:`https://nbr.gov.bd/uploads/vat-strategic-statment/VAT_Strategic_Statement_2013-2018.pdf`}]}],r={id:`038`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

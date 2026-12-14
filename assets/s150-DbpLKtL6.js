@@ -1,0 +1,1 @@
+var e=`150`,t=null,n=[{type:`table`,heading:null,head:[`Sl.`,`Project Title`,`Project Cost`,`Status`],rows:[[{t:`1`},{t:`Bond Management Automation Project`,h:`https://nbr.gov.bd/project/bmap/project-overview/3/eng`},{t:`BDT 9301.98 Lac`},{t:`Active`}]]}],r={id:`150`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

@@ -1,0 +1,1 @@
+var e=`149`,t=null,n=[{type:`table`,heading:null,head:[`Sl.`,`Project Title`,`Project Cost`,`Status`],rows:[[{t:`1`},{t:`Customs Modernization and Infrastructure Development Project`,h:`https://nbr.gov.bd/project/cmid/project-overview/14/eng`},{t:`1686.4668 Crore Tk.`},{t:`Active`}]]}],r={id:`149`,empty:null,blocks:n};export{n as blocks,r as default,t as empty,e as id};

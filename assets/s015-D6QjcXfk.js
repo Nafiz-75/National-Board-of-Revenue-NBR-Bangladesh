@@ -1,0 +1,1 @@
+var e=`015`,t=`soon`,n=[{type:`h`,t:`Honorable Minister's Message`},{type:`p`,t:`Updating...`}],r={id:`015`,empty:t,blocks:n};export{n as blocks,r as default,t as empty,e as id};
