@@ -18,6 +18,7 @@ import { usePageTitle } from '../lib/meta';
 import { IconArrow, IconPhone } from '../components/Icons';
 import { NotFound } from './NotFound';
 import { PHOTOS } from '../data/photos';
+import { GROUPS, SCREENS, localPath } from '../data/screenList';
 import { IconExternal, IconSearch } from '../components/Icons';
 
 
@@ -78,6 +79,11 @@ export function Portals() {
             </table>
           </div>
         </section>
+        <p className="sc-actions">
+          <Link className="btn secondary" to={`/${lang}/portals/all`}>{bn ? 'অনুবিভাগ অনুযায়ী সব ই-সেবা' : 'All e-services by wing'}</Link>
+          <Link className="btn quiet" to={`/${lang}/tools/vat-calculator`}>{bn ? 'ভ্যাট ক্যালকুলেটর' : 'VAT calculator'}</Link>
+          <Link className="btn quiet" to={`/${lang}/tools/bin-check`}>{bn ? 'বিআইএন যাচাই' : 'BIN check'}</Link>
+        </p>
         <p className="meta-note">{bn
           ? '“৮ ডিসে. পরীক্ষা” মানে ৮ ডিসেম্বর ২০২৬-এ স্বয়ংক্রিয়ভাবে ঠিকানাটি খোলার চেষ্টা (ব্যর্থ হলে আরেকবার)। “সনদ-শৃঙ্খল অসম্পূর্ণ” মানে সাইটটি খোলে, তবে সার্ভার পূর্ণ নিরাপত্তা সনদ পাঠায় না; সাধারণ ব্রাউজার সাধারণত তা নিজে পূরণ করে। “সাড়া দেয়নি” মানে পরীক্ষার স্থান থেকে সে সময়ে সংযোগ হয়নি — সেবাটি বন্ধ, তা নয়।'
           : '“Checked 8 Dec” means an automated attempt to open the address on 8 Dec 2026 (retried once on failure). “Incomplete certificate chain” means the site loads but the server does not send its full certificate chain; ordinary browsers usually complete it themselves. “No response” means no connection from the test location at that moment — not that the service is closed.'}</p>
@@ -93,8 +99,10 @@ const officeKind = (name: string): OfficeTab => /custom(s)? house|customs house/
 export function Contact() {
   const lang = useLang();
   const bn = lang === 'bn';
-  const [q, setQ] = useState('');
-  const [tab, setTab] = useState<OfficeTab>('all');
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get('q') ?? '');
+  const group = params.get('group') as OfficeTab | null;
+  const [tab, setTab] = useState<OfficeTab>(group && ['income-tax', 'vat', 'customs', 'other'].includes(group) ? group : 'all');
   const [all, setAll] = useState(false);
   usePageTitle(t('offices', lang));
   const tabs: [OfficeTab, string][] = [['all', bn ? 'সব অফিস' : 'All offices'], ['income-tax', bn ? 'আয়কর' : 'Income tax'], ['vat', bn ? 'ভ্যাট' : 'VAT'], ['customs', bn ? 'কাস্টমস' : 'Customs'], ['other', bn ? 'অন্যান্য' : 'Other']];
@@ -175,12 +183,14 @@ export function Contact() {
           <p className="meta-note">{bn ? 'উৎস:' : 'Source:'} <Ext href="https://nbr.gov.bd/useful-link/eng">nbr.gov.bd/useful-link</Ext>. {bn ? 'কর্মকর্তাদের ব্যক্তিগত ফোন নম্বর এখানে নেই; সরকারি কর্মকর্তা তালিকা দেখুন:' : 'Individual officers’ phone numbers are not repeated here; see the official officers list:'} <Ext href="https://nbr.gov.bd/about-us/nbr-officers-list/eng">nbr-officers-list</Ext></p>
         </section>
         <section className="section" id="business" aria-labelledby="biz-h">
-          <div className="section-head"><h2 id="biz-h">{bn ? 'ব্যবসায়ী সংগঠন' : 'Business organisations'}</h2></div>
-          <ul>
-            <li><Ext href="http://fbcci.org/">FBCCI</Ext></li>
-            <li><Ext href="http://www.bgmea.com.bd/">BGMEA</Ext></li>
-            <li><Ext href="http://www.mccibd.org/">MCCI Dhaka</Ext></li>
-            <li><Ext href="https://nbr.gov.bd/business-org/eng">{bn ? 'পূর্ণ তালিকা' : 'Full list'}</Ext></li>
+          <div className="section-head"><h2 id="biz-h">{bn ? 'আরও যোগাযোগ' : 'More contacts'}</h2></div>
+          <ul className="ol-list">
+            {([['contact/useful-links', bn ? 'মাঠ কার্যালয়ের ওয়েবসাইট, ফেসবুক ও দরকারি লিংক' : 'Field office websites, Facebook pages and useful links'],
+              ['contact/airport-customs', bn ? 'বিমানবন্দর কাস্টমস' : 'Airport customs'],
+              ['about/officers', bn ? 'এনবিআরের কর্মকর্তাবৃন্দ' : 'NBR officers'],
+              ['about/business-organisations', bn ? 'ব্যবসায়ী সংগঠন' : 'Business organisations']] as const).map(([to, label]) => (
+              <li key={to}><Link className="ol" to={`/${lang}/${to}`}><span className="ol-label">{label}</span><IconArrow size={16} /></Link></li>
+            ))}
           </ul>
         </section>
       </div>
@@ -225,12 +235,15 @@ export function Help() {
             </ul>
           </section>
           <section className="side-box" id="faq">
-            <h2>{bn ? 'এনবিআরের প্রশ্নোত্তর (এফএকিউ)' : 'NBR’s frequently asked questions'}</h2>
-            <p className="small">{bn ? 'দীর্ঘ এফএকিউ পাতাগুলো সরকারি সাইটে রাখা হয়েছে। আয়কর এফএকিউর ইংরেজি পাতাতেও বিষয়বস্তু বাংলায়।' : 'The long FAQ pages stay on the official site. The English income-tax FAQ page is also in Bangla.'}</p>
+            <h2>{bn ? 'প্রশ্নোত্তর ও নির্দেশিকা' : 'Questions and guides'}</h2>
             <ul>
-              <li><Ext href="https://nbr.gov.bd/faq/income-tax-faq/ban">{bn ? 'আয়কর প্রশ্নোত্তর' : 'Income tax FAQ'}</Ext></li>
-              <li><Ext href={bn ? 'https://nbr.gov.bd/faq/vat-faq/ban' : 'https://nbr.gov.bd/faq/vat-faq/eng'}>{bn ? 'ভ্যাট প্রশ্নোত্তর' : 'VAT FAQ'}</Ext></li>
-              <li><Ext href={bn ? 'https://nbr.gov.bd/faq/customs-faq/ban' : 'https://nbr.gov.bd/faq/customs-faq/eng'}>{bn ? 'কাস্টমস প্রশ্নোত্তর' : 'Customs FAQ'}</Ext></li>
+              <li><Link to={`/${lang}/help/faq`}>{bn ? 'সব প্রশ্ন খুঁজুন' : 'Search all questions'}</Link></li>
+              <li><Link to={`/${lang}/help/faq/income-tax`}>{bn ? 'আয়কর প্রশ্নোত্তর' : 'Income tax FAQ'}</Link></li>
+              <li><Link to={`/${lang}/help/faq/vat`}>{bn ? 'ভ্যাট প্রশ্নোত্তর' : 'VAT FAQ'}</Link></li>
+              <li><Link to={`/${lang}/help/faq/customs`}>{bn ? 'কাস্টমস প্রশ্নোত্তর' : 'Customs FAQ'}</Link></li>
+              <li><Link to={`/${lang}/help/vat-guides`}>{bn ? 'ভ্যাট পরিপালন নির্দেশিকা' : 'VAT compliance guides'}</Link></li>
+              <li><Link to={`/${lang}/help/dispute-resolution`}>{bn ? 'বিরোধ নিষ্পত্তি (এডিআর)' : 'Dispute resolution (ADR)'}</Link></li>
+              <li><Link to={`/${lang}/tools/e-return-training`}>{bn ? 'ই-রিটার্ন প্রশিক্ষণ নিবন্ধন' : 'e-Return training registration'}</Link></li>
               <li><Ext href="https://nbr.gov.bd/uploads/news-scroller/FAQ_e-Return_-_2026.pdf">{bn ? 'ই-রিটার্ন প্রশ্নোত্তর ২০২৬ (পিডিএফ)' : 'e-Return FAQ 2026 (PDF)'}</Ext></li>
             </ul>
           </section>
@@ -238,7 +251,7 @@ export function Help() {
         <div className="fraud-note"><p>{bn
           ? 'সতর্কতা: এনবিআর প্রতারণা নিয়ে প্রেস বিজ্ঞপ্তি দিয়েছে। কেউ ফোনে বা মেসেজে পাসওয়ার্ড, ওটিপি বা টাকা চাইলে দেবেন না। শুধু সরকারি অনলাইন সিস্টেমের তালিকার ঠিকানা ব্যবহার করুন।'
           : 'Warning: NBR has issued press releases about fraud. Never give a password, OTP or money to someone who asks by phone or message. Use only the addresses in the official online systems list.'}</p>
-          <p><Link to={`/${lang}/notices?q=Fraud`}>{bn ? 'প্রতারণা বিষয়ক বিজ্ঞপ্তি' : 'Fraud alert notices'}</Link> · <Link to={`/${lang}/portals`}>{bn ? 'সরকারি অনলাইন সিস্টেম' : 'Official online systems'}</Link></p>
+          <p><Link to={`/${lang}/notices?q=${encodeURIComponent('প্রতারক')}`}>{bn ? 'প্রতারণা বিষয়ক বিজ্ঞপ্তি' : 'Fraud alert notices'}</Link> · <Link to={`/${lang}/portals`}>{bn ? 'সরকারি অনলাইন সিস্টেম' : 'Official online systems'}</Link></p>
         </div>
       </div>
     </>
@@ -298,6 +311,15 @@ export function AboutIndex() {
 
 function OfficialLink({ l, lang }: { l: InfoLink; lang: 'bn' | 'en' }) {
   const host = hostOf(l.url);
+  const local = localPath(l.url);
+  if (local) {
+    return (
+      <Link className="ol" to={`/${lang}/${local}`}>
+        <span className="ol-label">{l.label[lang]}</span>
+        <span className="ol-src">{lang === 'bn' ? 'এই সাইটে' : 'On this site'} <IconArrow size={16} /></span>
+      </Link>
+    );
+  }
   return (
     <a className="ol" href={l.url} rel="noopener external" data-external="true">
       <span className="ol-label">{l.label[lang]}</span>
@@ -384,7 +406,7 @@ export function InfoView() {
             )}
             {lay.table ? (
               <div className="ol-table" role="table" aria-label={bn ? 'সরকারি নথি' : 'Official documents'}>
-                <div className="ol-thead" role="row"><span role="columnheader">{bn ? 'নথি' : 'Document'}</span><span role="columnheader">{bn ? 'সরকারি উৎস' : 'Official source'}</span></div>
+                <div className="ol-thead" role="row"><span role="columnheader">{bn ? 'নথি' : 'Document'}</span><span role="columnheader">{bn ? 'কোথায়' : 'Where'}</span></div>
                 {p.links.map((l) => <div key={l.url} role="row" className="ol-trow"><OfficialLink l={l} lang={lang} /><Note l={l} /></div>)}
               </div>
             ) : restLinks.length > 0 && (
@@ -422,8 +444,8 @@ export function Policies() {
         <p>{bn ? 'এই সাইট কোনো ফর্ম জমা নেয় না, কুকি বা অ্যানালিটিক্স ব্যবহার করে না, এবং কোনো ব্যক্তিগত তথ্য সংরক্ষণ করে না। খোঁজার শব্দ শুধু ঠিকানার (URL) অংশ হিসেবে আপনার ব্রাউজারে থাকে।' : 'This site submits no forms, uses no cookies or analytics, and stores no personal data. Search terms live only in the address (URL) in your browser.'}</p>
         <h2>{bn ? 'এনবিআরের সরকারি নীতি' : 'NBR’s official policies'}</h2>
         <ul>
-          <li><Ext href="https://nbr.gov.bd/privacy-policy/eng">{bn ? 'গোপনীয়তা নীতি' : 'Privacy policy'}</Ext></li>
-          <li><Ext href="https://nbr.gov.bd/terms-of-use/eng">{bn ? 'ব্যবহারের শর্তাবলী' : 'Terms of use'}</Ext></li>
+          <li><Link to={`/${lang}/about/privacy-policy`}>{bn ? 'গোপনীয়তা নীতি' : 'Privacy policy'}</Link></li>
+          <li><Link to={`/${lang}/about/terms-of-use`}>{bn ? 'ব্যবহারের শর্তাবলী' : 'Terms of use'}</Link></li>
         </ul>
       </div>
     </>
@@ -446,7 +468,7 @@ export function SearchPage() {
   const PAGE = 20;
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE));
   const shown = filtered.slice((page - 1) * PAGE, page * PAGE);
-  const tabs: [string, string][] = [['all', t('all', lang)], ['service', t('services', lang)], ['document', bn ? 'নথি' : 'Documents'], ['notice', bn ? 'বিজ্ঞপ্তি' : 'Notices'], ['office', bn ? 'অফিস' : 'Offices']];
+  const tabs: [string, string][] = [['all', t('all', lang)], ['service', bn ? 'সেবা ও পাতা' : 'Services and pages'], ['document', bn ? 'নথি' : 'Documents'], ['notice', bn ? 'বিজ্ঞপ্তি' : 'Notices'], ['office', bn ? 'অফিস' : 'Offices']];
   const go = (nq: string) => navigate(`/${lang}/search?q=${encodeURIComponent(nq)}`);
   const services = shown.filter((h) => h.kind === 'service');
 
@@ -543,6 +565,19 @@ export function Sitemap() {
             <ul className="dir-list">{INFO_PAGES.map((p) => <li key={p.slug}><Link to={`/${lang}/about/${p.slug}`}>{p.title[lang]}</Link></li>)}
               <li><Link to={`/${lang}/about/policies`}>{bn ? 'গোপনীয়তা ও শর্ত' : 'Privacy and terms'}</Link></li></ul>
           </section>
+          {GROUPS.map((g) => (
+            <section key={g.id} className="dir-group"><h2><Link to={`/${lang}/explore/${g.id}`}>{g.title[lang]}</Link></h2>
+              <ul className="dir-list">{SCREENS.filter((x) => x.group === g.id).map((x) => <li key={x.id}><Link to={`/${lang}/${x.path}`}>{x.title[lang]}</Link></li>)}</ul>
+            </section>
+          ))}
+          <section className="dir-group"><h2>{bn ? 'টুল' : 'Tools'}</h2>
+            <ul className="dir-list">
+              <li><Link to={`/${lang}/tools/bin-check`}>{bn ? 'বিআইএন যাচাই' : 'BIN check'}</Link></li>
+              <li><Link to={`/${lang}/tools/vat-calculator`}>{bn ? 'ভ্যাট ক্যালকুলেটর' : 'VAT calculator'}</Link></li>
+              <li><Link to={`/${lang}/tools/e-return-training`}>{bn ? 'ই-রিটার্ন প্রশিক্ষণ নিবন্ধন' : 'e-Return training registration'}</Link></li>
+              <li><Link to={`/${lang}/tools/taxpayer-survey`}>{bn ? 'করদাতা জরিপ' : 'Taxpayer survey'}</Link></li>
+            </ul>
+          </section>
           <section className="dir-group"><h2>{bn ? 'অন্যান্য' : 'Other'}</h2>
             <ul className="dir-list">
               <li><Link to={`/${lang}/portals`}>{t('portals', lang)}</Link></li>
@@ -550,6 +585,7 @@ export function Sitemap() {
               <li><Link to={`/${lang}/help`}>{t('help', lang)}</Link></li>
               <li><Link to={`/${lang}/search`}>{t('search', lang)}</Link></li>
               <li><Link to={`/${lang}/route-map`}>{t('routeMap', lang)}</Link></li>
+              <li><Link to={`/${lang}/explore`}>{bn ? 'সব বিভাগ' : 'All sections'}</Link></li>
               <li><Link to={`/${lang}/about-this-concept`}>{t('aboutConcept', lang)}</Link></li>
             </ul>
           </section>

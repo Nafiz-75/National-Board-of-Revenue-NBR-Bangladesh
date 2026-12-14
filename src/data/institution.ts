@@ -61,7 +61,7 @@ export const INFO_PAGES: InfoPage[] = [
     links: [
       { label: { bn: 'এনবিআর অর্গানোগ্রাম', en: 'NBR organogram' }, url: nbr('about-us/organogram') },
       { label: { bn: 'এনবিআরের কর্মকর্তাগণের তালিকা (ফোন ও ই-মেইল)', en: 'List of NBR officers (phone and email)' }, url: nbr('about-us/nbr-officers-list') },
-      { label: { bn: 'কর্মবণ্টন', en: 'Work distribution' }, url: nbr('about-us/work-distribution'), note: { bn: '৮ ডিসেম্বর ২০২৬-এ পাতাটিতে সার্ভার ত্রুটি (PHP error) দেখা গেছে।', en: 'On 8 Dec 2026 this page showed a server error (PHP error).' } },
+      { label: { bn: 'কর্মবণ্টন', en: 'Work distribution' }, url: nbr('about-us/work-distribution') },
     ],
     oldUrls: [nbr('about-us/organogram'), nbr('about-us/nbr-officers-list'), nbr('about-us/work-distribution')],
   },
@@ -72,7 +72,7 @@ export const INFO_PAGES: InfoPage[] = [
     links: [
       { label: { bn: 'ফটো অ্যালবাম', en: 'Photo album' }, url: nbr('about-us/photo-album') },
       { label: { bn: 'ভিডিও গ্যালারি', en: 'Video gallery' }, url: nbr('about-us/video-gallery') },
-      { label: { bn: 'অনুষ্ঠান', en: 'Events' }, url: nbr('events'), note: { bn: 'প্রথম পাতায় দেখানো সর্বশেষ অনুষ্ঠান ২০১৫ সালের।', en: 'The latest events shown on the homepage are from 2015.' } },
+      { label: { bn: 'অনুষ্ঠান', en: 'Events' }, url: nbr('events') },
       { label: { bn: 'এনবিআর ফেসবুক', en: 'NBR on Facebook' }, url: 'https://www.facebook.com/nbr.bangladesh' },
       { label: { bn: 'এনবিআর ইউটিউব', en: 'NBR on YouTube' }, url: 'https://www.youtube.com/@nbr.bangladesh' },
     ],
@@ -177,7 +177,7 @@ export const INFO_PAGES: InfoPage[] = [
     title: { bn: 'ইএফডি/এসডিসি (ইলেকট্রনিক ফিসক্যাল ডিভাইস)', en: 'EFD/SDC (electronic fiscal devices)' },
     intro: { bn: 'ইএফডি বা এসডিসি ব্যবহারকারী প্রতিষ্ঠানের তালিকা।', en: 'Lists of organisations using EFD or SDC devices.' },
     links: [
-      { label: { bn: 'প্রতিষ্ঠানের তালিকা (সরকারি পাতা)', en: 'List of organisations (official page)' }, url: 'https://nbr.gov.bd//frontend_controllers/efd_controller/index/eng', note: { bn: 'সতর্কতা: পাতাটি প্রায় ৪.৩ এমবি, একটি টেবিলে ৭,৫০০+ সারি। ধীর সংযোগে খুলতে দেরি হবে।', en: 'Warning: the page is about 4.3 MB with 7,500+ rows in one table. It is slow on weak connections.' } },
+      { label: { bn: 'প্রতিষ্ঠানের তালিকা (সরকারি পাতা)', en: 'List of organisations (official page)' }, url: 'https://nbr.gov.bd//frontend_controllers/efd_controller/index/eng' },
       { label: { bn: 'এনবিআর তালিকাভুক্ত সফটওয়্যার প্রতিষ্ঠান', en: 'NBR-enlisted software firms' }, url: 'https://nbr.gov.bd/nbr-enlisted/eng' },
       { label: { bn: 'জেনেক্স ডিভাইসের তালিকা (পিডিএফ)', en: 'Genex device list (PDF)' }, url: 'https://nbr.gov.bd/uploads/publications/BIN_Holder_List.pdf' },
     ],
@@ -206,7 +206,7 @@ export const INFO_PAGES: InfoPage[] = [
     intro: { bn: 'এগুলো মূলত এনবিআরের কর্মকর্তা-কর্মচারীদের আদেশ। পুরোনো সাইটে এগুলো সাধারণ নাগরিকের সেবার সঙ্গে একই তালিকায় ছিল; এখানে আলাদা রাখা হলো।', en: 'These are mainly orders for NBR staff. The old site listed them alongside public services; here they are kept separate.' },
     links: [
       { label: { bn: 'বদলি ও পদায়ন', en: 'Transfer and posting' }, url: 'https://nbr.gov.bd/nbr_transferposting/eng' },
-      { label: { bn: 'অবসর-উত্তর ছুটি (পিআরএল)', en: 'Post-retirement leave (PRL)' }, url: nbr('information-library/prlbd'), note: { bn: '৪৭ পৃষ্ঠার আর্কাইভ (প্রায় ৯২১–৯৪০টি রেকর্ড)।', en: 'Archive of 47 pages (about 921–940 records).' } },
+      { label: { bn: 'অবসর-উত্তর ছুটি (পিআরএল)', en: 'Post-retirement leave (PRL)' }, url: nbr('information-library/prlbd') },
       { label: { bn: 'পাসপোর্ট এনওসি', en: 'Passport NOC' }, url: nbr('information-library/passport') },
       { label: { bn: 'বহির্বাংলাদেশ ছুটি', en: 'Ex-Bangladesh leave' }, url: nbr('information-library/exbangladeshleave') },
       { label: { bn: 'শ্রান্তি ও বিনোদন ছুটি', en: 'Rest and recreation leave' }, url: nbr('information-library/rrlbd') },

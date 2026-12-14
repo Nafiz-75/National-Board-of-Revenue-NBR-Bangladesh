@@ -20,16 +20,18 @@ function useNav(lang: Lang): NavItem[] {
   const L = (p: string) => `/${lang}/${p}`;
   return [
     {
-      id: 'about', label: t('about', lang), to: L('about'), match: ['about', 'about-this-concept'],
+      id: 'about', label: t('about', lang), to: L('about'), match: ['about', 'about-this-concept', 'explore'],
       children: [
         { label: bn ? 'এনবিআর সম্পর্কে (সব)' : 'About NBR (overview)', to: L('about') },
         ...INFO_PAGES.filter((p) => p.group === 'about').map((p) => ({ label: p.title[lang], to: L(`about/${p.slug}`) })),
         { label: bn ? 'নাগরিক সনদ' : 'Citizen charter', to: L('about/citizen-charter') },
         { label: bn ? 'তথ্য অধিকার' : 'Right to information', to: L('about/right-to-information') },
+        { label: bn ? 'কর্মকর্তাবৃন্দ' : 'Officers', to: L('about/officers') },
+        { label: bn ? 'সব বিভাগ' : 'All sections', to: L('explore') },
       ],
     },
     {
-      id: 'services', label: t('services', lang), to: L('services'), match: ['services', 'portals'],
+      id: 'services', label: t('services', lang), to: L('services'), match: ['services', 'portals', 'tools'],
       children: [
         { label: bn ? 'সব সেবা' : 'All services', to: L('services') },
         ...CATEGORIES.map((c) => ({ label: c.title[lang], to: L(`services/${c.slug}`) })),
@@ -37,10 +39,12 @@ function useNav(lang: Lang): NavItem[] {
       ],
     },
     {
-      id: 'laws', label: bn ? 'আইন ও নীতি' : 'Laws & Policies', to: L('documents'), match: ['documents'],
+      id: 'laws', label: bn ? 'আইন ও নীতি' : 'Laws & Policies', to: L('documents'), match: ['documents', 'budget', 'publications', 'laws'],
       children: [
         { label: bn ? 'সব আইন, বিধি ও ফরম' : 'All laws, rules and forms', to: L('documents') },
         ...(['act', 'rule', 'sro', 'go', 'paripatra', 'form'] as const).map((k) => ({ label: DOC_TYPES[k][lang], to: L(`documents?type=${k}`) })),
+        { label: bn ? 'বাজেট ও ট্যারিফ' : 'Budget and tariff', to: L('budget') },
+        { label: bn ? 'প্রকাশনা' : 'Publications', to: L('publications/all') },
       ],
     },
     { id: 'ereturn', label: bn ? 'ই-রিটার্ন' : 'e-Return', to: L('services/income-tax/e-return') },
@@ -217,6 +221,7 @@ export function Layout() {
                   ))}
                   <li><NavLink to={`/${lang}/portals`}>{t('portals', lang)} <span aria-hidden="true">›</span></NavLink></li>
                   <li><NavLink to={`/${lang}/help`}>{t('help', lang)} <span aria-hidden="true">›</span></NavLink></li>
+                  <li><NavLink to={`/${lang}/explore`}>{bn ? 'সব বিভাগ' : 'All sections'} <span aria-hidden="true">›</span></NavLink></li>
                 </ul>
                 <p className="help-line"><IconPhone size={16} className="inline-ico" /> {bn ? 'আয়কর তথ্য: ৩৩৩ · ভ্যাট: ১৬৫৫৫' : 'Income tax info: 333 · VAT: 16555'}</p>
               </div>
@@ -252,7 +257,7 @@ function Footer({ lang }: { lang: Lang }) {
       [bn ? 'ভ্যাট নিবন্ধন' : 'VAT registration', 'services/vat/registration'], [bn ? 'ব্যাগেজ রুলস' : 'Baggage rules', 'services/travel/baggage-rules'], [bn ? 'অনলাইন পেমেন্ট' : 'Online payments', 'services/payments/a-chalan'] ] },
     { h: bn ? 'নীতিমালা' : 'Policies', links: [
       [bn ? 'গোপনীয়তা ও শর্ত' : 'Privacy and terms', 'about/policies'], [bn ? 'তথ্য অধিকার (আরটিআই)' : 'Right to information (RTI)', 'about/right-to-information'],
-      [bn ? 'সাইট সম্পর্কে' : 'About this concept', 'about-this-concept'], [bn ? 'সাইটম্যাপ' : 'Site map', 'sitemap'] ] },
+      [bn ? 'সাইট সম্পর্কে' : 'About this concept', 'about-this-concept'], [bn ? 'সব বিভাগ' : 'All sections', 'explore'], [bn ? 'সাইটম্যাপ' : 'Site map', 'sitemap'] ] },
     { h: bn ? 'যোগাযোগ' : 'Contact', links: [
       [bn ? 'এনবিআর সদর দপ্তর' : 'NBR headquarters', 'contact'], [bn ? 'মাঠ অফিস' : 'Field offices', 'contact#offices'],
       [bn ? 'সাহায্য ও সহায়তা' : 'Help and support', 'help'], [bn ? 'মতামত ও অভিযোগ' : 'Feedback', 'services/help/complaints'] ] },

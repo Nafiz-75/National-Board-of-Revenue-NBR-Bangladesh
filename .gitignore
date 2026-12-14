@@ -16,3 +16,7 @@ research/qa/*.log
 
 # Figma importer: generated, ~3.5 MB; kept local (see README)
 figma-plugin/
+
+# local capture (contains officials' contact details)
+research/live-capture/2026-12-14/
+research/extracted/screens-raw.json

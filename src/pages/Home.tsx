@@ -1,4 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { BinLookup } from '../components/screens/BinLookup';
 import { motion } from 'motion/react';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { DOCUMENTS, NOTICES, NOTICE_KINDS, DOC_TYPES, OFFICES, PORTALS, SERVICES } from '../data';
@@ -111,6 +112,23 @@ export function Home() {
       </section>
 
       <PortalBand />
+
+      <div className="wrap sc-home">
+        <BinLookup />
+        <section className="side-card" aria-labelledby="also-h">
+          <h2 id="also-h">{bn ? 'এনবিআর থেকে আরও' : 'Also from NBR'}</h2>
+          <ul>
+            {([['about/chairman-message', bn ? 'চেয়ারম্যানের বাণী' : 'Chairman’s message'],
+              ['records/announcements', bn ? 'প্রথম পাতার ঘোষণা ও ফাইল' : 'Announcements and files'],
+              ['media/events', bn ? 'অনুষ্ঠান' : 'Events'],
+              ['tools/vat-calculator', bn ? 'ভ্যাট ক্যালকুলেটর' : 'VAT calculator'],
+              ['tools/taxpayer-survey', bn ? 'করদাতা জরিপ' : 'Taxpayer survey'],
+              ['explore', bn ? 'সব বিভাগ দেখুন' : 'Browse all sections']] as const).map(([to, label]) => (
+              <li key={to}><Link to={`/${lang}/${to}`}><IconArrow size={16} /><span>{label}</span></Link></li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       <section className="wrap section subjects-section" aria-labelledby="wings-h" data-fc="By subject">
         <div className="section-head">

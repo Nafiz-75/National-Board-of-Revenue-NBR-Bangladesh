@@ -1,3 +1,4 @@
+import { SCREENS, groupOf } from './screenList';
 import documentsJson from './documents.json';
 import noticesJson from './notices.json';
 import officesJson from './offices.json';
@@ -108,6 +109,10 @@ export function search(q: string, _lang: Lang): Hit[] {
   for (const s of SERVICES) {
     const sc = scoreText(s.title.bn, nq, variants) * 2 + scoreText(s.title.en ?? '', nq, variants) * 2 + scoreText(s.keywords.join(' | '), nq, variants) * 1.5 + scoreText(s.summary.bn + ' ' + (s.summary.en ?? ''), nq, variants) * 0.5;
     if (sc > 0) hits.push({ kind: 'service', score: sc + 8, id: s.slug, title: s.title, summary: s.summary, to: `services/${s.category}/${s.slug}` });
+  }
+  for (const x of SCREENS) {
+    const sc = scoreText(x.title.bn, nq, variants) * 2 + scoreText(x.title.en, nq, variants) * 2;
+    if (sc > 0) hits.push({ kind: 'service', score: sc, id: `screen-${x.id}`, title: x.title, summary: groupOf(x.group).title, to: x.path });
   }
   for (const d of DOCUMENTS) {
     const sc = scoreText(`${d.title.bn ?? ''} ${d.title.en ?? ''}`, nq, variants) + scoreText(d.ref, nq, variants) * 1.5 + scoreText(`${DOC_TYPES[d.type].bn} ${DOC_TYPES[d.type].en}`, nq, variants) * 0.3;

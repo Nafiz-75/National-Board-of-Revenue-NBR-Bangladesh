@@ -387,8 +387,8 @@ export const SERVICES: Service[] = [
     keywords: ['a-chalan', 'achalan', 'এ-চালান', 'চালান', 'challan', 'chalan', 'payment', 'পরিশোধ', 'ibas'],
     actionLabel: { bn: 'এ-চালান খুলুন (ibas.finance.gov.bd)', en: 'Open A-Chalan (ibas.finance.gov.bd)' },
     before: [{ bn: 'আপনার কর অঞ্চল (টিআইএন সনদে লেখা থাকে)', en: 'Your tax zone (shown on your TIN certificate)' }],
-    help: [{ bn: 'এনবিআরের প্রকাশিত এ-চালান হেল্প ডেস্ক অফিস আদেশ দেখুন', en: 'See NBR’s published A-Chalan help desk office order' }],
-    related: [{ label: { bn: 'ই-পেমেন্ট সমস্যার নির্দেশনা', en: 'e-Payment troubleshooting instructions' }, to: 'notices?q=e-Payment' }],
+    help: [{ bn: 'এনবিআরের প্রকাশিত এ-চালান হেল্প ডেস্ক অফিস আদেশ নিচের ঘোষণা ও ফাইলের পাতায় আছে', en: 'NBR’s published A-Chalan help desk office order is on the announcements and files page' }],
+    related: [{ label: { bn: 'ই-পেমেন্ট নির্দেশনা ও হেল্প ডেস্ক আদেশ', en: 'e-Payment instructions and help desk order' }, to: 'records/announcements' }],
     sources: [FAQ_IT, HOME], oldUrls: ['menu: eServices › Payment and Chalan › a-Chalan'],
   },
   {
